@@ -1,0 +1,11 @@
+[package]
+name = "feature-mailer"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+config-kernel.workspace = true
+serde.workspace = true
+garde.workspace = true
+schemars.workspace = true

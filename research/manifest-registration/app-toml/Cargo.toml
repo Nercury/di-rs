@@ -1,0 +1,43 @@
+[package]
+name = "app-toml"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# One dependency per shape. main.rs never names a feature: build.rs (scan-toml) turns this
+# table into `extern crate` lines, so `cargo add`/`cargo remove` is the only edit needed.
+[dependencies]
+registry = { path = "../registry" }
+feat-plain = { path = "../features/feat-plain" }
+alias = { package = "feat-renamed", path = "../features/feat-renamed" }
+feat-libname = { path = "../features/feat-libname" }
+feat-ws.workspace = true
+feat-ws-libname.workspace = true
+feat-optional = { path = "../features/feat-optional", optional = true }
+feat-implicit = { path = "../features/feat-implicit", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+feat-windows = { path = "../features/feat-windows" }
+
+[target.'cfg(unix)'.dependencies]
+feat-unix = { path = "../features/feat-unix" }
+
+[target.x86_64-pc-windows-msvc.dependencies]
+feat-triple = { path = "../features/feat-triple" }
+
+[dev-dependencies]
+feat-dev = { path = "../features/feat-dev" }
+
+[build-dependencies]
+scan-toml = { path = "../scan-toml" }
+feat-build = { path = "../features/feat-build" }
+
+[features]
+# `dep:` hides the implicit feature `feat-optional`; feat-implicit keeps its implicit feature.
+extras = ["dep:feat-optional"]
+# Enables both optional dependencies only through other features.
+all = ["extras", "feat-implicit"]
+
+# Every active dependency must be named by some target. The generated lines satisfy this.
+[lints.cargo]
+unused_dependencies = "deny"

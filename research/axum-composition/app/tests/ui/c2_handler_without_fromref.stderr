@@ -1,0 +1,17 @@
+error[E0277]: the trait bound `fn(State<UsersState>) -> impl Future<Output = String> {users::fromref::list}: Handler<(axum_core::extract::private::ViaParts, State<UsersState>), AppState>` is not satisfied
+  --> tests/ui/c2_handler_without_fromref.rs:18:30
+   |
+18 |         .route("/users", get(users::fromref::list))
+   |                              ^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+   |
+   = help: the trait `Handler<(axum_core::extract::private::ViaParts, State<UsersState>), AppState>` is not implemented for fn item `fn(State<UsersState>) -> impl Future<Output = String> {users::fromref::list}`
+   = note: Consider using `#[axum::debug_handler]` to improve the error message
+note: required by a bound in `axum::routing::get`
+  --> $CARGO/axum-$VERSION/src/routing/method_routing.rs
+   |
+   |             H: Handler<T, S>,
+   |                ^^^^^^^^^^^^^ required by this bound in `get`
+...
+   | top_level_handler_fn!(get, GET);
+   | ------------------------------- in this macro invocation
+   = note: this error originates in the macro `top_level_handler_fn` (in Nightly builds, run with -Z macro-backtrace for more info)

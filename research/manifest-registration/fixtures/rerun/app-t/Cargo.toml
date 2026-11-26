@@ -1,0 +1,12 @@
+[package]
+name = "app-t"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+registry = { path = "../../../registry" }
+feat-plain = { path = "../../../features/feat-plain" }
+
+[build-dependencies]
+scan-toml = { path = "../../../scan-toml" }

@@ -1,0 +1,6 @@
+# Template for the proc-macro check (`cargo +stable run -p runner -- proc-macro`): can a
+# proc macro in a feature crate feed descriptors to the app's build script? The runner copies
+# this directory to target/proc-macro and builds the copy from scratch.
+[workspace]
+resolver = "3"
+members = ["pm-descriptor", "pm-feature", "pm-app"]

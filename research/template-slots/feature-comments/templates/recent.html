@@ -1,0 +1,1 @@
+<section class="recent-comments">Recent: {% for c in post.comments %}{{ c.author }}{% if not loop.last %}, {% endif %}{% endfor %}</section>

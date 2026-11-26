@@ -1,0 +1,11 @@
+[package]
+name = "hybrid-wiring"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+scan-metadata = { path = "../../scan-metadata" }
+b-wiring = { path = "../../route-b/b-wiring" }
+# The type of `[package.metadata]` values in cargo_metadata.
+serde_json = "1.0.154"

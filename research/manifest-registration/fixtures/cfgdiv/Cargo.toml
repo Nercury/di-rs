@@ -1,0 +1,6 @@
+# Separate workspace: Cargo warns about `debug_assertions` in a target key every time it loads
+# a workspace containing these packages, so they would add that warning to every command in
+# the main workspace. Built by `cargo +stable run -p runner -- route-a` in dev and release.
+[workspace]
+resolver = "3"
+members = ["cfgdiv-toml", "cfgdiv-metadata"]

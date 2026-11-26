@@ -1,0 +1,5 @@
+# Default askama config for templates compiled in the app. The second entry
+# reaches into feature-blog's source tree by a workspace-relative path: this
+# works only because both crates sit side by side in this workspace.
+[general]
+dirs = ["askama", "../feature-blog/askama"]

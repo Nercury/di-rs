@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "app"]
+# `probes` is a separate workspace: its builds are expected to fail (feature unification,
+# crate version split), so it must never be part of `cargo build --workspace` here.
+exclude = ["probes"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+axum = { version = "0.8.9", features = ["macros"] }
+tokio = { version = "1.54.1", features = ["macros", "rt", "time", "sync", "test-util"] }
+tower = { version = "0.5.3", features = ["util"] }
+trybuild = "1.0.125"
+
+db = { path = "crates/db" }
+audit = { path = "crates/audit" }
+users = { path = "crates/users" }
+users-audit = { path = "crates/users-audit" }
+users-optional-audit = { path = "crates/users-optional-audit" }

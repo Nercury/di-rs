@@ -1,0 +1,1 @@
+<section class="comments-compact" data-slot="{{ hookable.hook }}/{{ hookable.name }}">{% for c in post.comments %}{{ c.author }}: {{ c.text }}{% if not loop.last %} | {% endif %}{% endfor %}</section>

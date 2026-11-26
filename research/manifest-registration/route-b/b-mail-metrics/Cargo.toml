@@ -1,0 +1,21 @@
+[package]
+name = "b-mail-metrics"
+version = "0.1.0"
+edition = "2024"
+publish = false
+# At most one package per links value may exist in a dependency graph.
+links = "di-b-mail-metrics"
+build = "build.rs"
+
+[dependencies]
+b-contracts = { path = "../b-contracts" }
+registry = { path = "../../registry" }
+
+# The same descriptor as build.rs publishes, as static data for the hybrid route
+# (read through `cargo metadata`; the crate path comes from Cargo's resolve).
+[package.metadata.di]
+ty = "MailMetrics"
+ctor = "new"
+provides = []
+requires = ["Mail", "Metrics"]
+bridge = true

@@ -1,0 +1,6 @@
+# Control for links-versions: the same two semver-incompatible versions of feat-x without `links` resolve and build side by side.
+[workspace]
+resolver = "3"
+members = ["app", "feat-y"]
+# Two packages named feat-x cannot both be members; they are plain path dependencies.
+exclude = ["feat-x-v1", "feat-x-v2"]

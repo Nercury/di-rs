@@ -1,0 +1,19 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+audit = { workspace = true }
+axum = { workspace = true }
+db = { workspace = true }
+tokio = { workspace = true }
+tower = { workspace = true }
+# The app opts into bridge approach A by enabling the users feature.
+users = { workspace = true, features = ["audit"] }
+users-audit = { workspace = true }
+users-optional-audit = { workspace = true }
+
+[dev-dependencies]
+trybuild = { workspace = true }

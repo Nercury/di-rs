@@ -1,0 +1,4 @@
+# An app that registers the blog without the mailer (check 1).
+
+[blog]
+title = "Blog without a mailer"

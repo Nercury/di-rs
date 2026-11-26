@@ -1,0 +1,12 @@
+[package]
+name = "dup-const-fail"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+hooks-core.workspace = true
+feature-blog.workspace = true
+feature-comments.workspace = true
+feature-related.workspace = true
+feature-dup.workspace = true

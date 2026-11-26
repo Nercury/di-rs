@@ -1,0 +1,15 @@
+[package]
+name = "users"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum = { workspace = true }
+db = { workspace = true }
+tokio = { workspace = true }
+# Bridge approach A: users knows audit, but only when an app enables the `audit` feature.
+audit = { workspace = true, optional = true }
+
+[features]
+audit = ["dep:audit"]

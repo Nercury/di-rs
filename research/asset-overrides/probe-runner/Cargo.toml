@@ -1,0 +1,9 @@
+[package]
+name = "probe-runner"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# No dependencies: it only drives `rustup run <toolchain> cargo ...` and
+# inspects the results.
+[dependencies]

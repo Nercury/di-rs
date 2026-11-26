@@ -1,0 +1,13 @@
+[package]
+name = "toml-md5"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# toml-md5 and toml-md5-renamed differ only in how md-5 is listed.
+[dependencies]
+registry = { path = "../../registry" }
+md-5 = "0.11.0"
+
+[build-dependencies]
+scan-toml = { path = "../../scan-toml" }

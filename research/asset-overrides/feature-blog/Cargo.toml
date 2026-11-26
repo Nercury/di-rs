@@ -1,0 +1,20 @@
+[package]
+name = "feature-blog"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+# `links` is what lets build.rs pass metadata (cargo::metadata=KEY=VALUE) to
+# the build scripts of crates that depend on this one, as DEP_BLOG_<KEY>.
+# Cost: at most one package per dependency graph may claim a `links` name.
+links = "blog"
+
+[dependencies]
+asset-core = { path = "../asset-core" }
+linkme.workspace = true
+rust-embed.workspace = true
+include_dir.workspace = true
+askama = { workspace = true, optional = true }
+
+[features]
+# Compile-time (askama) templates are opt-in so the app does not pay for them.
+askama = ["dep:askama"]

@@ -1,0 +1,9 @@
+[package]
+name = "feature-a-inventory"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+kernel.workspace = true
+inventory.workspace = true

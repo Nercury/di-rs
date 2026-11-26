@@ -1,0 +1,15 @@
+[package]
+name = "cb-a"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+cb-b = { path = "../cb-b", optional = true }
+
+[features]
+# Turns on A's integration with B and pulls B in.
+b-integration = ["dep:cb-b"]
+# Weak dependency feature: enables B's `extras` only if A's optional dependency on B is
+# already enabled by something else.
+b-extras = ["cb-b?/extras"]

@@ -1,0 +1,13 @@
+[package]
+name = "cost-confique"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+confique.workspace = true
+
+[features]
+# Calls confique's TOML template; no extra dependencies.
+reference = []

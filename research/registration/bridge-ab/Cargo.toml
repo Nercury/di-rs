@@ -1,0 +1,11 @@
+[package]
+name = "bridge-ab"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Only the kernel: bridge-ab reaches A and B through kernel contracts, so linking it
+# never drags A or B in.
+[dependencies]
+kernel.workspace = true
+linkme.workspace = true

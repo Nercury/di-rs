@@ -1,0 +1,11 @@
+[package]
+name = "app-explicit"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+kernel.workspace = true
+feature-a.workspace = true
+feature-b.workspace = true
+bridge-ab.workspace = true

@@ -1,0 +1,15 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+config-kernel.workspace = true
+feature-mailer.workspace = true
+feature-blog.workspace = true
+feature-newsletter.workspace = true
+figment.workspace = true
+serde.workspace = true
+garde.workspace = true
+schemars.workspace = true

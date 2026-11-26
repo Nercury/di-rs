@@ -1,0 +1,9 @@
+[package]
+name = "hooks-core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+linkme.workspace = true
+minijinja.workspace = true

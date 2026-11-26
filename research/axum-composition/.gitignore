@@ -1,0 +1,2 @@
+# The repository ignores research/*/target/; the nested probes workspace has its own target dir.
+/probes/target/

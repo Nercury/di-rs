@@ -1,0 +1,9 @@
+# The blog's messages in rust-i18n's format: flat strings with %{name}
+# interpolation. No plural rules and no references between messages, so the
+# brand is an argument the caller passes.
+blog:
+  title: "%{brand} posts"
+  read_more: Read more
+  comments: "%{count} comments"
+  published: "Published by %{author}"
+  empty: No posts yet

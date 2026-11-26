@@ -1,0 +1,11 @@
+[package]
+name = "typed-missing-b"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+kernel = { path = "../../kernel" }
+feature-a = { path = "../../feature-a" }
+feature-b = { path = "../../feature-b" }
+bridge-ab = { path = "../../bridge-ab" }

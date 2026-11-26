@@ -1,0 +1,6 @@
+# Must not resolve: feat-x 1.0.0 and 2.0.0 both declare `links = "di-feat-x"`, and Cargo allows one package per links value. Identical to nolinks-versions except for the `links` lines.
+[workspace]
+resolver = "3"
+members = ["app", "feat-y"]
+# Two packages named feat-x cannot both be members; they are plain path dependencies.
+exclude = ["feat-x-v1", "feat-x-v2"]

@@ -1,0 +1,22 @@
+[package]
+name = "cost"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+default-run = "cost"
+
+# `cost` (src/main.rs) times formatting per library in one release process.
+# src/bin/size-*.rs format the same two blog messages with one library each
+# (size-catalogue: fluent-bundle through this build's catalogue::Stack;
+# size-baseline: std only), so `probe -- size` can compare binary sizes.
+[dependencies]
+catalogue = { path = "../catalogue" }
+feature-blog = { path = "../feature-blog" }
+feature-theme = { path = "../feature-theme" }
+fluent-bundle.workspace = true
+unic-langid.workspace = true
+fluent-templates-blog = { path = "../compare/fluent-templates/blog" }
+fluent-templates.workspace = true
+i18n-embed-blog = { path = "../compare/i18n-embed/blog" }
+i18n-embed.workspace = true
+rust-i18n-blog = { path = "../compare/rust-i18n/blog" }

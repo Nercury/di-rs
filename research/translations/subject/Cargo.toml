@@ -1,0 +1,18 @@
+[package]
+name = "subject"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# The blog feature as each library ships it; `probe` edits the locale files,
+# rebuilds this binary and compares what it prints.
+[dependencies]
+catalogue = { path = "../catalogue" }
+feature-blog = { path = "../feature-blog" }
+fluent-templates-blog = { path = "../compare/fluent-templates/blog" }
+fluent-templates.workspace = true
+i18n-embed-blog = { path = "../compare/i18n-embed/blog" }
+i18n-embed.workspace = true
+rust-i18n-blog = { path = "../compare/rust-i18n/blog" }
+rust-i18n-blog-tracked = { path = "../compare/rust-i18n/blog-tracked" }
+unic-langid.workspace = true

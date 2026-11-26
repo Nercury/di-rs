@@ -1,0 +1,18 @@
+error[E0277]: the trait bound `audit::AuditLog: FromRef<AppState>` is not satisfied
+  --> tests/ui/c4_feature_bridge_missing_log_turbofish.rs:16:48
+   |
+16 |         .merge(users::bridge_feature::routes::<AppState>())
+   |                                                ^^^^^^^^ the trait `FromRef<AppState>` is not implemented for `audit::AuditLog`
+   |
+help: the trait `FromRef<AppState>` is implemented for `UsersState`
+  --> tests/ui/c4_feature_bridge_missing_log_turbofish.rs:8:12
+   |
+ 8 |     users: users::UsersState,
+   |            ^^^^^
+note: required by a bound in `users::bridge_feature::routes`
+  --> $WORKSPACE/crates/users/src/lib.rs
+   |
+   |     pub fn routes<S>() -> Router<S>
+...
+   |         audit::AuditLog: FromRef<S>,
+   |                          ^^^^^^^^^^ required by this bound in `routes`

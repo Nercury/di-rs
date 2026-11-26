@@ -1,0 +1,9 @@
+[package]
+name = "scan-toml"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# Only what parsing a manifest into `toml::Table` needs (`display` would add the writer).
+toml = { version = "1.2.3", default-features = false, features = ["std", "parse", "serde"] }

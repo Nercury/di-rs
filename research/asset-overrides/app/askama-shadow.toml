@@ -1,0 +1,4 @@
+# Same idea, but the app ships its own post.html first in the search order:
+# it shadows the blog's file for templates compiled in the app only.
+[general]
+dirs = ["askama-shadow", "../feature-blog/askama"]

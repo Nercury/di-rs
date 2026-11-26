@@ -1,0 +1,17 @@
+[package]
+name = "b-pack-republish"
+version = "0.1.0"
+edition = "2024"
+publish = false
+# Needed to publish anything: metadata from a package without `links` is dropped.
+links = "di-b-pack"
+build = "build.rs"
+
+[dependencies]
+b-cache = { path = "../b-cache" }
+registry = { path = "../../registry" }
+
+# For the hybrid route: this pack re-exports its dependencies (`pub use`), so a generator
+# may name the features inside it through it.
+[package.metadata.di]
+pack = true

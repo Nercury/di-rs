@@ -1,0 +1,20 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+catalogue = { path = "../catalogue" }
+feature-blog = { path = "../feature-blog" }
+feature-theme = { path = "../feature-theme" }
+fluent-bundle.workspace = true
+fluent-syntax.workspace = true
+fluent-langneg.workspace = true
+fluent-langneg-icu.workspace = true
+unic-langid.workspace = true
+linkme.workspace = true
+# Check 2: the off-the-shelf per-message fallback layer, and what it needs.
+fluent-fallback.workspace = true
+rustc-hash.workspace = true
+futures-core.workspace = true

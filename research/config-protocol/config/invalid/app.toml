@@ -1,0 +1,16 @@
+# Each marked value breaks one rule; check 2 expects all of them in one report.
+
+[mailer]
+dsn = ""                         # length >= 1
+from = ""                        # allowed, but blog.comments.notify_author needs a sender
+reply_to = "not-an-email"        # custom email rule
+transports = ["smtp-main", ""]   # every entry length >= 1
+
+[blog]
+title = ""                       # length 1..=80
+
+[blog.comments]
+notify_author = true             # cross-section rule: needs mailer.from
+
+[newsletter]
+digest_days = 0                  # 1..=31

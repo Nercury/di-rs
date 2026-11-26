@@ -1,0 +1,16 @@
+[package]
+name = "b-pack-plain"
+version = "0.1.0"
+edition = "2024"
+publish = false
+# No `links`: b-queue's descriptor stops at this package's build script.
+build = "build.rs"
+
+[dependencies]
+b-queue = { path = "../b-queue" }
+registry = { path = "../../registry" }
+
+# For the hybrid route: this pack re-exports its dependencies (`pub use`), so a generator
+# may name the features inside it through it.
+[package.metadata.di]
+pack = true

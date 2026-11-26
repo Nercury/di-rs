@@ -1,0 +1,10 @@
+[package]
+name = "probe"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Drives nested cargo builds of this workspace and reads cargo's JSON
+# messages; it links none of the translation crates itself.
+[dependencies]
+serde_json.workspace = true

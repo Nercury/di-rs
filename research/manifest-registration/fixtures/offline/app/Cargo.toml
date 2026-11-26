@@ -1,0 +1,16 @@
+[package]
+name = "offline-app"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Neither package below is needed by `cargo build` on Windows, so neither is downloaded by
+# one; `cargo metadata` may still want both.
+[target.'cfg(unix)'.dependencies]
+xml = "1.4.0"
+
+[dev-dependencies]
+hex-literal = "1.1.0"
+
+[build-dependencies]
+scan-metadata = { path = "../../../scan-metadata" }

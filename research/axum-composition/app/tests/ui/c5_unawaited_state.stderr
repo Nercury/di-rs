@@ -1,0 +1,54 @@
+error[E0277]: the trait bound `impl Future<Output = Result<UsersState, UsersError>>: Clone` is not satisfied
+  --> tests/ui/c5_unawaited_state.rs:13:24
+   |
+13 |     let _app: Router = Router::new()
+   |                        ^^^^^^^^^^^^^ the trait `Clone` is not implemented for `impl Future<Output = Result<UsersState, UsersError>>`
+   |
+note: required by a bound in `Router::<S>::new`
+  --> $CARGO/axum-$VERSION/src/routing/mod.rs
+   |
+   | impl<S> Router<S>
+   | where
+   |     S: Clone + Send + Sync + 'static,
+   |        ^^^^^ required by this bound in `Router::<S>::new`
+...
+   |     pub fn new() -> Self {
+   |
+
+error[E0277]: the trait bound `impl Future<Output = Result<UsersState, UsersError>>: Clone` is not satisfied
+  --> tests/ui/c5_unawaited_state.rs:14:16
+   |
+14 |         .merge(users::fromref::routes())
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Clone` is not implemented for `impl Future<Output = Result<UsersState, UsersError>>`
+   |
+note: required by a bound in `users::fromref::routes`
+  --> $WORKSPACE/crates/users/src/lib.rs
+   |
+   |     pub fn routes<S>() -> Router<S>
+   |     where
+   |         S: Clone + Send + Sync + 'static,
+   |            ^^^^^ required by this bound in `routes`
+
+error[E0277]: the trait bound `UsersState: FromRef<impl Future<Output = Result<UsersState, UsersError>>>` is not satisfied
+  --> tests/ui/c5_unawaited_state.rs:14:16
+   |
+14 |         .merge(users::fromref::routes())
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^ the trait `FromRef<impl Future<Output = Result<UsersState, UsersError>>>` is not implemented for `UsersState`
+   |
+help: `UsersState` implements trait `FromRef<T>`
+  --> tests/ui/c5_unawaited_state.rs:8:12
+   |
+ 8 |     users: users::UsersState,
+   |            ^^^^^ `FromRef<AppState>`
+   |
+  ::: $WORKSPACE/crates/users/src/lib.rs
+   |
+   |             users: UsersState,
+   |                    ^^^^^^^^^^ `FromRef<router_with_events::BundleState>`
+note: required by a bound in `users::fromref::routes`
+  --> $WORKSPACE/crates/users/src/lib.rs
+   |
+   |     pub fn routes<S>() -> Router<S>
+...
+   |         UsersState: FromRef<S>,
+   |                     ^^^^^^^^^^ required by this bound in `routes`

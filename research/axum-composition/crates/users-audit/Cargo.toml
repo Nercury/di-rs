@@ -1,0 +1,10 @@
+[package]
+name = "users-audit"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Bridge crate for approaches C and D: the only crate that depends on both features.
+[dependencies]
+audit = { workspace = true }
+users = { workspace = true }

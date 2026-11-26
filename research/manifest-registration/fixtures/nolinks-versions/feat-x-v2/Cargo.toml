@@ -1,0 +1,7 @@
+[package]
+name = "feat-x"
+version = "2.0.0"
+edition = "2024"
+publish = false
+# no `links` key: the only difference from links-versions
+build = "build.rs"

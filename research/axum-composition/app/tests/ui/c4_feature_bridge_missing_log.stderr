@@ -1,0 +1,37 @@
+error[E0277]: the trait bound `UsersState: FromRef<audit::AuditLog>` is not satisfied
+  --> tests/ui/c4_feature_bridge_missing_log.rs:16:16
+   |
+16 |         .merge(users::bridge_feature::routes())
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `FromRef<audit::AuditLog>` is not implemented for `UsersState`
+   |
+help: `UsersState` implements trait `FromRef<T>`
+  --> tests/ui/c4_feature_bridge_missing_log.rs:8:12
+   |
+ 8 |     users: users::UsersState,
+   |            ^^^^^ `FromRef<AppState>`
+   |
+  ::: $WORKSPACE/crates/users/src/lib.rs
+   |
+   |             users: UsersState,
+   |                    ^^^^^^^^^^ `FromRef<router_with_events::BundleState>`
+note: required by a bound in `users::bridge_feature::routes`
+  --> $WORKSPACE/crates/users/src/lib.rs
+   |
+   |     pub fn routes<S>() -> Router<S>
+...
+   |         UsersState: FromRef<S>,
+   |                     ^^^^^^^^^^ required by this bound in `routes`
+
+error[E0308]: mismatched types
+  --> tests/ui/c4_feature_bridge_missing_log.rs:17:21
+   |
+17 |         .with_state(state);
+   |          ---------- ^^^^^ expected `AuditLog`, found `AppState`
+   |          |
+   |          arguments to this method are incorrect
+   |
+note: method defined here
+  --> $CARGO/axum-$VERSION/src/routing/mod.rs
+   |
+   |     pub fn with_state<S2>(self, state: S) -> Router<S2> {
+   |            ^^^^^^^^^^

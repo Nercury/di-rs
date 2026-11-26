@@ -1,0 +1,20 @@
+[package]
+name = "naive-build"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# naive-control, naive-dev, naive-build and lint-probe share this manifest; only build.rs
+# (the generator's options) or main.rs (whether it includes the generated file) differs.
+[dependencies]
+registry = { path = "../../registry" }
+feat-plain = { path = "../../features/feat-plain" }
+
+[dev-dependencies]
+feat-dev = { path = "../../features/feat-dev" }
+
+[build-dependencies]
+scan-toml = { path = "../../scan-toml" }
+
+[lints.cargo]
+unused_dependencies = "deny"

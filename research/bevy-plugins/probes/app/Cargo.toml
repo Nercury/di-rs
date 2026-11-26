@@ -1,0 +1,14 @@
+[package]
+name = "probe-app"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+bevy_app = { version = "0.20.1", default-features = false, features = ["std"] }
+bevy_ecs = { version = "0.20.1", default-features = false, features = ["std"] }
+
+[features]
+# The default features of both crates (bevy_reflect, async executor, backtraces,
+# error panic hook), measured against the same code without them.
+bevy-default = ["bevy_app/default", "bevy_ecs/default"]

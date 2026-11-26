@@ -1,0 +1,18 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+default-run = "app"
+
+[dependencies]
+hooks-core.workspace = true
+app-config.workspace = true
+feature-blog.workspace = true
+feature-comments.workspace = true
+feature-related.workspace = true
+# Named only by src/bin/dup_linked.rs; every other target leaves it unlinked.
+feature-dup.workspace = true
+linkme.workspace = true
+# The app's templates may use filters and other default features.
+minijinja = { workspace = true, features = ["default"] }

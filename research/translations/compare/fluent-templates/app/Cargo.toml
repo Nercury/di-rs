@@ -1,0 +1,9 @@
+[package]
+name = "fluent-templates-app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+fluent-templates-blog = { path = "../blog" }
+fluent-templates.workspace = true

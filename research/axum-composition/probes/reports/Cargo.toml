@@ -1,0 +1,10 @@
+[package]
+name = "reports"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum = { workspace = true }
+# A feature crate that upgraded to db 0.2 while `users` is still on 0.1.
+db = { path = "../db-v2" }

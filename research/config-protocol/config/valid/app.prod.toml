@@ -1,0 +1,15 @@
+# Loaded over app.toml when the profile is `prod` (check 1).
+
+[mailer]
+dsn = "smtp://mail.internal:25"
+timeout_secs = 5
+transports = ["smtp-backup"]
+
+[mailer.headers]
+X-Env = "prod"
+
+[blog]
+posts_per_page = 20
+
+[blog.feeds.rss]
+path = "/rss.xml"

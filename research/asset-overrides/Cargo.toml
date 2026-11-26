@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = [
+    "asset-core",
+    "feature-blog",
+    "feature-theme",
+    "app",
+    "transitive-probe",
+    "extra-mentioned",
+    "extra-unmentioned",
+    "askama-extern-fail",
+    "size-probe",
+    "probe-runner",
+]
+# askama-extern-fail must not compile; everything else builds by default.
+default-members = [
+    "asset-core",
+    "feature-blog",
+    "feature-theme",
+    "app",
+    "transitive-probe",
+    "extra-mentioned",
+    "extra-unmentioned",
+    "size-probe",
+    "probe-runner",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+linkme = "0.3.38"
+rust-embed = "8.14.0"
+include_dir = "0.7.4"
+minijinja = "3.1.0"
+askama = "0.16.1"
+
+# Check 3 under whole-program optimisation: the link-time registry must
+# survive fat LTO with a single codegen unit.
+[profile.release-lto]
+inherits = "release"
+lto = "fat"
+codegen-units = 1

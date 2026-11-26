@@ -1,0 +1,22 @@
+[package]
+name = "size-probe"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# One binary per mechanism, each embedding the same feature-blog files (or a
+# generated 1 MiB file) and nothing else, so size differences against
+# sz_baseline isolate the mechanism. Measured by `probe-runner size`.
+[dependencies]
+feature-blog = { path = "../feature-blog" }
+linkme.workspace = true
+include_dir.workspace = true
+# Minimal feature set (extends/include need multi_template); `probe-runner
+# size` also builds sz_minijinja with `--features minijinja-default`.
+minijinja = { version = "3.1.0", default-features = false, features = ["multi_template"] }
+askama.workspace = true
+# interpolate-folder-path lets rust-embed's folder name $OUT_DIR.
+rust-embed = { workspace = true, features = ["interpolate-folder-path"] }
+
+[features]
+minijinja-default = ["minijinja/default"]

@@ -1,0 +1,18 @@
+[package]
+name = "app-unlisted"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Control for app-toml: the same normal dependencies, no build script, and main.rs names
+# only `registry`. Cargo's unused-dependency lint keeps its default level (warn).
+[dependencies]
+registry = { path = "../registry" }
+feat-plain = { path = "../features/feat-plain" }
+alias = { package = "feat-renamed", path = "../features/feat-renamed" }
+feat-libname = { path = "../features/feat-libname" }
+feat-ws.workspace = true
+feat-ws-libname.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+feat-windows = { path = "../features/feat-windows" }

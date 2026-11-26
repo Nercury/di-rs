@@ -1,0 +1,6 @@
+# `blog.empty` is missing on purpose (fallback check).
+blog:
+  title: "%{brand}-Beiträge"
+  read_more: Weiterlesen
+  comments: "%{count} Kommentare"
+  published: "Veröffentlicht von %{author}"

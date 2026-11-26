@@ -1,0 +1,7 @@
+error[E0119]: conflicting implementations of trait `FromRef<AppState>` for type `Pool`
+ --> tests/ui/c3_duplicate_fromref_type.rs:8:14
+  |
+7 |     primary: db::Pool,
+  |              -- first implementation here
+8 |     replica: db::Pool,
+  |              ^^ conflicting implementation for `Pool`

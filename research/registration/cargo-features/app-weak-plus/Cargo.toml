@@ -1,0 +1,9 @@
+[package]
+name = "cb-app-weak-plus"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+cb-a = { path = "../cb-a", features = ["b-extras", "b-integration"] }
+cb-b = { path = "../cb-b" }

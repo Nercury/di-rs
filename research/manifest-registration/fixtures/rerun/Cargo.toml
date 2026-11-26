@@ -1,0 +1,6 @@
+# Template for the rerun check (`cargo +stable run -p runner -- rerun`). The runner copies
+# this directory to target/rerun (same depth, so the relative paths still resolve) and edits
+# the copy with `cargo add` / `cargo remove`; this template stays unchanged.
+[workspace]
+resolver = "3"
+members = ["app-t", "app-m", "app-stale"]

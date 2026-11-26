@@ -1,0 +1,71 @@
+[workspace]
+resolver = "3"
+members = [
+    "catalogue",
+    "feature-blog",
+    "feature-theme",
+    "app",
+    "compare/fluent-templates/blog",
+    "compare/fluent-templates/app",
+    "compare/i18n-embed/blog",
+    "compare/i18n-embed/app",
+    "compare/rust-i18n/blog",
+    "compare/rust-i18n/blog-tracked",
+    "compare/rust-i18n/theme",
+    "compare/rust-i18n/app",
+    "compare/i18n-embed/fl-control",
+    "compare/i18n-embed/fl-typo",
+    "cost",
+    "subject",
+    "probe",
+]
+# fl-typo must not compile (check 4: i18n-embed-fl validates message ids and
+# argument names at compile time); `probe -- fail` builds it on purpose.
+default-members = [
+    "catalogue",
+    "feature-blog",
+    "feature-theme",
+    "app",
+    "compare/fluent-templates/blog",
+    "compare/fluent-templates/app",
+    "compare/i18n-embed/blog",
+    "compare/i18n-embed/app",
+    "compare/rust-i18n/blog",
+    "compare/rust-i18n/blog-tracked",
+    "compare/rust-i18n/theme",
+    "compare/rust-i18n/app",
+    "compare/i18n-embed/fl-control",
+    "cost",
+    "subject",
+    "probe",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+fluent-bundle = "0.16.0"
+fluent-syntax = "0.12.0"
+# 0.13.1 is the line fluent-bundle 0.16, fluent-templates and i18n-embed use
+# (unic-langid types). 0.14.x switched to icu_locid; check 2 shows the split.
+fluent-langneg = "0.13.1"
+fluent-langneg-icu = { package = "fluent-langneg", version = "0.14.2" }
+unic-langid = { version = "0.9.6", features = ["macros"] }
+linkme = "0.3.38"
+fluent-fallback = "0.7.2"
+rustc-hash = "2.1.3"
+fluent-templates = "0.15.1"
+i18n-embed = { version = "0.16.0", features = ["fluent-system"] }
+i18n-embed-fl = "0.10.1"
+rust-embed = "8.14.0"
+rust-i18n = "4.2.4"
+futures-core = "0.3.34"
+serde_json = "1.0.154"
+
+# Check 5 also measures sizes under whole-program optimisation.
+[profile.release-lto]
+inherits = "release"
+lto = "fat"
+codegen-units = 1

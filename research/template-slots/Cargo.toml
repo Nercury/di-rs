@@ -1,0 +1,56 @@
+# Research workspace: several features contributing fragments to one named
+# template slot ("hook"), ordered by (priority, name), with app-level disable,
+# replace and add. The `[workspace]` table keeps cargo from walking up to the
+# repository root. Commands and findings: app/src/main.rs.
+[workspace]
+resolver = "3"
+members = [
+    "hooks-core",
+    "feature-blog",
+    "feature-comments",
+    "feature-related",
+    "feature-dup",
+    "app-config",
+    "app",
+    "size-probe",
+    "fixtures/dup-const-ok",
+    "fixtures/dup-const-fail",
+    "runner",
+]
+# fixtures/dup-const-fail must not compile (check 3); the runner builds it on
+# purpose. Everything else builds with a bare `cargo build`.
+default-members = [
+    "hooks-core",
+    "feature-blog",
+    "feature-comments",
+    "feature-related",
+    "feature-dup",
+    "app-config",
+    "app",
+    "size-probe",
+    "fixtures/dup-const-ok",
+    "runner",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+linkme = "0.3.38"
+# hooks-core needs no optional minijinja feature; apps add what their
+# templates use (the app takes the defaults, size-probe measures both).
+minijinja = { version = "3.1.0", default-features = false }
+hooks-core = { path = "hooks-core" }
+feature-blog = { path = "feature-blog" }
+feature-comments = { path = "feature-comments" }
+feature-related = { path = "feature-related" }
+feature-dup = { path = "feature-dup" }
+app-config = { path = "app-config" }
+
+# Check 2 under whole-program optimisation: fat LTO with one codegen unit.
+[profile.release-lto]
+inherits = "release"
+lto = "fat"
+codegen-units = 1

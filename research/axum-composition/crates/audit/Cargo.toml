@@ -1,0 +1,10 @@
+[package]
+name = "audit"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum = { workspace = true }
+db = { workspace = true }
+tokio = { workspace = true }

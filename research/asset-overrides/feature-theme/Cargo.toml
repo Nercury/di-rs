@@ -1,0 +1,16 @@
+[package]
+name = "feature-theme"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+# Needed only to re-publish feature-blog's metadata to crates that depend on
+# the theme but not on the blog (DEP_THEME_BLOG_TEMPLATES).
+links = "theme"
+
+[dependencies]
+asset-core = { path = "../asset-core" }
+feature-blog = { path = "../feature-blog" }
+linkme.workspace = true
+
+[dev-dependencies]
+rust-embed.workspace = true

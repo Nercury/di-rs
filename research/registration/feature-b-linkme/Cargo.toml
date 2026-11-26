@@ -1,0 +1,9 @@
+[package]
+name = "feature-b-linkme"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+kernel.workspace = true
+linkme.workspace = true

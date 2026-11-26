@@ -1,0 +1,20 @@
+[package]
+name = "lint-build-probe"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# naive-control's manifest plus one build-dependency (feat-build) that build.rs never names.
+[dependencies]
+registry = { path = "../../registry" }
+feat-plain = { path = "../../features/feat-plain" }
+
+[dev-dependencies]
+feat-dev = { path = "../../features/feat-dev" }
+
+[build-dependencies]
+scan-toml = { path = "../../scan-toml" }
+feat-build = { path = "../../features/feat-build" }
+
+[lints.cargo]
+unused_dependencies = "deny"

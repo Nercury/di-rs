@@ -1,0 +1,19 @@
+[package]
+name = "size-probe"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Check 6: one binary per variant, all rendering the same page, measured by
+# `cargo run -p runner -- size`. minijinja has no optional feature here; the
+# runner also builds with `--features full` (minijinja's defaults).
+[dependencies]
+hooks-core.workspace = true
+app-config.workspace = true
+feature-blog.workspace = true
+feature-comments.workspace = true
+feature-related.workspace = true
+minijinja.workspace = true
+
+[features]
+full = ["minijinja/default"]

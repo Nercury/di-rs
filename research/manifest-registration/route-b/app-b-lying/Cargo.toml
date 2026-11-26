@@ -1,0 +1,15 @@
+[package]
+name = "app-b-lying"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Must not compile: app-b-pair with b-log-lying in place of b-log. Its descriptor claims
+# `Log`, which its type does not implement, so the generated wiring does not type-check.
+[dependencies]
+b-contracts = { path = "../b-contracts" }
+b-log-lying = { path = "../b-log-lying" }
+b-mail = { path = "../b-mail" }
+
+[build-dependencies]
+b-wiring = { path = "../b-wiring" }

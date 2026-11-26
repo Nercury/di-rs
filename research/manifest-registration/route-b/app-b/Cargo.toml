@@ -1,0 +1,31 @@
+[package]
+name = "app-b"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Route (b): every direct dependency with `links` hands its descriptor to build.rs, which
+# generates the wiring. main.rs never names a feature.
+[dependencies]
+b-contracts = { path = "../b-contracts" }
+registry = { path = "../../registry" }
+b-log.workspace = true
+b-mail = { path = "../b-mail" }
+b-metrics = { path = "../b-metrics", optional = true }
+b-mail-metrics = { path = "../b-mail-metrics" }
+b-pack-republish = { path = "../b-pack-republish" }
+b-pack-plain = { path = "../b-pack-plain" }
+
+[target.'cfg(unix)'.dependencies]
+b-unix = { path = "../b-unix" }
+
+[dev-dependencies]
+b-devtool = { path = "../b-devtool" }
+
+[build-dependencies]
+b-wiring = { path = "../b-wiring" }
+b-buildtool = { path = "../b-buildtool" }
+
+[features]
+# Off by default: without b-metrics the bridge b-mail-metrics is skipped and not linked.
+metrics = ["dep:b-metrics"]

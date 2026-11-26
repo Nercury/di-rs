@@ -1,0 +1,15 @@
+[package]
+name = "cb-facade"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# One package owns both optional dependencies, so it can express "A and B together".
+[dependencies]
+cb-a = { path = "../cb-a", optional = true }
+cb-b = { path = "../cb-b", optional = true }
+
+[features]
+a = ["dep:cb-a"]
+# Enabling `b` also enables A's integration, but only if `a` enabled the optional cb-a.
+b = ["dep:cb-b", "cb-a?/b-integration"]

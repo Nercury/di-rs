@@ -1,0 +1,4 @@
+# The rendezvous directory for descriptor files, visible to rustc (and so to proc macros)
+# and to build scripts. Relative to the directory containing `.cargo`.
+[env]
+DI_DESCRIPTOR_DIR = { value = "descriptors", relative = true }

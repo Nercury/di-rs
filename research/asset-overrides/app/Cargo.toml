@@ -1,0 +1,25 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+asset-core = { path = "../asset-core", features = ["minijinja"] }
+feature-blog = { path = "../feature-blog", features = ["askama"] }
+feature-theme = { path = "../feature-theme" }
+transitive-probe = { path = "../transitive-probe" }
+extra-mentioned = { path = "../extra-mentioned" }
+# Deliberately never named in src/: check 3 shows its link-time registration
+# is absent, and cargo reports it with `cargo::unused_dependencies`.
+extra-unmentioned = { path = "../extra-unmentioned" }
+linkme.workspace = true
+minijinja.workspace = true
+askama.workspace = true
+rust-embed = { workspace = true, optional = true }
+
+[features]
+# Lets the app switch rust-embed to "embed even in debug builds". Cargo
+# unifies features, so this flips every rust-embed user in the build, not
+# just feature-blog: `cargo +stable run -p app --features rust-embed-debug-embed`.
+rust-embed-debug-embed = ["rust-embed/debug-embed"]

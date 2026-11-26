@@ -1,0 +1,15 @@
+[package]
+name = "app-b-cycle"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Must not compile: b-cyc-a and b-cyc-b require each other; build.rs stops the build. The
+# control is app-b-pair, whose requirement graph has no cycle.
+[dependencies]
+b-contracts = { path = "../b-contracts" }
+b-cyc-a = { path = "../b-cyc-a" }
+b-cyc-b = { path = "../b-cyc-b" }
+
+[build-dependencies]
+b-wiring = { path = "../b-wiring" }

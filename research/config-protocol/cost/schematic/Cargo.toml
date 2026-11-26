@@ -1,0 +1,13 @@
+[package]
+name = "cost-schematic"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+schematic = { workspace = true, features = ["config", "env", "validate", "toml"] }
+
+[features]
+# schematic's schema generator and TOML template renderer.
+reference = ["schematic/schema", "schematic/renderer_template"]

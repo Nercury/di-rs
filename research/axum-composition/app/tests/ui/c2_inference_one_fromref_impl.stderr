@@ -1,0 +1,13 @@
+error[E0308]: mismatched types
+  --> tests/ui/c2_inference_one_fromref_impl.rs:30:21
+   |
+30 |         .with_state(AppState { other: Other });
+   |          ---------- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Sub`, found `AppState`
+   |          |
+   |          arguments to this method are incorrect
+   |
+note: method defined here
+  --> $CARGO/axum-$VERSION/src/routing/mod.rs
+   |
+   |     pub fn with_state<S2>(self, state: S) -> Router<S2> {
+   |            ^^^^^^^^^^

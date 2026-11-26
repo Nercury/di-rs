@@ -1,0 +1,9 @@
+[package]
+name = "feature-comments"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+hooks-core.workspace = true
+linkme.workspace = true

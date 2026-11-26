@@ -1,0 +1,18 @@
+error[E0277]: the trait bound `Router<AppState>: From<Router<Sub>>` is not satisfied
+  --> tests/ui/c2_inference_one_fromref_impl_annotated.rs:29:16
+   |
+29 |         .merge(feature_routes())
+   |          ----- ^^^^^^^^^^^^^^^^ the trait `From<Router<Sub>>` is not implemented for `Router<AppState>`
+   |          |
+   |          required by a bound introduced by this call
+   |
+   = note: required for `Router<Sub>` to implement `Into<Router<AppState>>`
+note: required by a bound in `Router::<S>::merge`
+  --> $CARGO/axum-$VERSION/src/routing/mod.rs
+   |
+   | impl<S> Router<S>
+...
+   |     pub fn merge<R>(self, other: R) -> Self
+   |     where
+   |         R: Into<Router<S>>,
+   |            ^^^^^^^^^^^^^^^ required by this bound in `Router::<S>::merge`

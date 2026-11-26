@@ -1,0 +1,11 @@
+[package]
+name = "app-bridge-no-b"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# feature-b is not in this package's dependency graph at all.
+[dependencies]
+kernel.workspace = true
+feature-a.workspace = true
+bridge-ab.workspace = true

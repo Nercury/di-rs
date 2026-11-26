@@ -1,0 +1,10 @@
+error[E0308]: mismatched types
+  --> tests/ui/c2_state_type_mismatch.rs:13:34
+   |
+13 |     let _app: Router<AppState> = Router::new().merge(feature);
+   |               ----------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Router<AppState>`, found `Router<UsersState>`
+   |               |
+   |               expected due to this
+   |
+   = note: expected struct `Router<AppState>`
+              found struct `Router<UsersState>`

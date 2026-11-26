@@ -1,0 +1,9 @@
+# A type error in one section next to validation errors (check 2).
+
+[mailer]
+dsn = "smtp://localhost:1025"
+timeout_secs = 0                 # 1..=300, still reported
+
+[blog]
+title = ""                       # length 1..=80, hidden by the type error below
+posts_per_page = "ten"           # not a number: the blog section cannot deserialize

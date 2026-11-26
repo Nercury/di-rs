@@ -1,0 +1,76 @@
+# Research workspace: how a feature crate becomes active merely by being added
+# (linkme / inventory / Cargo features / explicit registration). The `[workspace]`
+# table keeps cargo from walking up to the repository root.
+[workspace]
+resolver = "3"
+members = [
+    "kernel",
+    # check 1-3, 7: one registration mechanism per crate, so results cannot mask each other
+    "feature-a-linkme",
+    "feature-b-linkme",
+    "feature-a-inventory",
+    "feature-b-inventory",
+    "relay-unref",
+    "relay-use",
+    "app-matrix",
+    # check 4 and 6: features talking through kernel contracts
+    "feature-a",
+    "feature-b",
+    "bridge-ab",
+    "app-bridge",
+    "app-bridge-no-b",
+    "app-explicit",
+    # check 7: PE section cost of many linkme slices
+    "many-slices",
+    "app-many-slices",
+    "slice-name-clash",
+    # check 5: Cargo-level activation
+    "cargo-features/cb-a",
+    "cargo-features/cb-b",
+    "cargo-features/cb-facade",
+    "cargo-features/app-direct-b",
+    "cargo-features/app-enable",
+    "cargo-features/app-weak",
+    "cargo-features/app-weak-plus",
+    "cargo-features/app-facade-a",
+    "cargo-features/app-facade-ab",
+    "cargo-features/app-facade-a-direct-b",
+    # orchestrates every check (primary crate; see runner/src/main.rs docs)
+    "runner",
+]
+# A bare `cargo build` builds only the runner. Building all members in one invocation
+# would unify Cargo features across the cargo-features apps (check 5 shows this).
+default-members = ["runner"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+linkme = "0.3.38"
+inventory = "0.3.25"
+kernel = { path = "kernel" }
+feature-a-linkme = { path = "feature-a-linkme" }
+feature-b-linkme = { path = "feature-b-linkme" }
+feature-a-inventory = { path = "feature-a-inventory" }
+feature-b-inventory = { path = "feature-b-inventory" }
+relay-unref = { path = "relay-unref" }
+relay-use = { path = "relay-use" }
+feature-a = { path = "feature-a" }
+feature-b = { path = "feature-b" }
+bridge-ab = { path = "bridge-ab" }
+
+# Profiles of the check-1/2 matrix. `dev` and `release` are cargo's built-ins.
+[profile.release-lto]
+inherits = "release"
+lto = "fat"
+
+[profile.release-cgu1]
+inherits = "release"
+codegen-units = 1
+
+[profile.release-lto-cgu1]
+inherits = "release"
+lto = "fat"
+codegen-units = 1

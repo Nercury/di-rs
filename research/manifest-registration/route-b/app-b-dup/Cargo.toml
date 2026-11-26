@@ -1,0 +1,16 @@
+[package]
+name = "app-b-dup"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Must not compile: app-b-pair plus b-log-alt. b-log and b-log-alt both provide `Log`;
+# build.rs stops the build.
+[dependencies]
+b-contracts = { path = "../b-contracts" }
+b-log = { path = "../b-log" }
+b-mail = { path = "../b-mail" }
+b-log-alt = { path = "../b-log-alt" }
+
+[build-dependencies]
+b-wiring = { path = "../b-wiring" }

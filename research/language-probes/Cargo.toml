@@ -1,0 +1,10 @@
+[workspace]
+resolver = "3"
+members = ["runner", "crate-probes", "fixtures/*"]
+# Fixture packages hold probes that must not compile; the runner builds them one binary at a
+# time, so a plain `cargo build` builds only these.
+default-members = ["runner", "crate-probes"]
+
+[workspace.package]
+edition = "2024"
+publish = false

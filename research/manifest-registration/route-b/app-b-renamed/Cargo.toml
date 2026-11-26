@@ -1,0 +1,15 @@
+[package]
+name = "app-b-renamed"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Must not compile: app-b-pair with b-log renamed to `logging`. The descriptor (and the
+# DEP_DI_B_LOG_* variable) still says `b_log`, a name this crate does not have.
+[dependencies]
+b-contracts = { path = "../b-contracts" }
+logging = { package = "b-log", path = "../b-log" }
+b-mail = { path = "../b-mail" }
+
+[build-dependencies]
+b-wiring = { path = "../b-wiring" }

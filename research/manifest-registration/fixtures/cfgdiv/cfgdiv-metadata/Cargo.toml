@@ -1,0 +1,20 @@
+[package]
+name = "cfgdiv-metadata"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# cfgdiv-toml and cfgdiv-metadata differ only in the build-dependency that generates the
+# extern lines. Cargo evaluates these target keys with `rustc --print=cfg` defaults, where
+# `debug_assertions` is always set, whatever the profile.
+[dependencies]
+registry = { path = "../../../registry" }
+
+[target.'cfg(debug_assertions)'.dependencies]
+feat-dbg = { path = "../../../features/feat-dbg" }
+
+[target.'cfg(not(debug_assertions))'.dependencies]
+feat-nodbg = { path = "../../../features/feat-nodbg" }
+
+[build-dependencies]
+scan-metadata = { path = "../../../scan-metadata" }

@@ -1,0 +1,12 @@
+[package]
+name = "askama-extern-fail"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Must NOT compile: each derive below is one way an app might try to extend
+# or override a template that lives in feature-blog. Excluded from the
+# workspace's default-members; built on purpose by `probe-runner fail`.
+[dependencies]
+askama.workspace = true
+feature-blog = { path = "../feature-blog", features = ["askama"] }

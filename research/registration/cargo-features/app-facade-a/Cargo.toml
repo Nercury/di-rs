@@ -1,0 +1,8 @@
+[package]
+name = "cb-app-facade-a"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+cb-facade = { path = "../cb-facade", features = ["a"] }

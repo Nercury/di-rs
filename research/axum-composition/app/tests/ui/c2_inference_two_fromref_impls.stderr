@@ -1,0 +1,20 @@
+error[E0277]: the trait bound `Sub: FromRef<AppState>` is not satisfied
+  --> tests/ui/c2_inference_two_fromref_impls.rs:36:16
+   |
+36 |         .merge(feature_routes())
+   |                ^^^^^^^^^^^^^^^^ unsatisfied trait bound
+   |
+help: the trait `FromRef<AppState>` is not implemented for `Sub`
+      but trait `FromRef<Unrelated>` is implemented for it
+  --> tests/ui/c2_inference_two_fromref_impls.rs:17:10
+   |
+17 |     sub: Sub,
+   |          ^^^
+   = help: for that trait implementation, expected `Unrelated`, found `AppState`
+note: required by a bound in `feature_routes`
+  --> tests/ui/c2_inference_two_fromref_impls.rs:23:10
+   |
+20 | fn feature_routes<S>() -> Router<S>
+...
+23 |     Sub: FromRef<S>,
+   |          ^^^^^^^^^^ required by this bound in `feature_routes`

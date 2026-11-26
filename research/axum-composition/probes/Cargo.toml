@@ -1,0 +1,33 @@
+# Separate workspace for builds that are expected to fail, driven by `app/tests/probes.rs`.
+# Its packages depend on the feature crates of the main workspace by path.
+#
+# Feature unification (bridge approach A, check 4):
+#   cargo +stable run -p app-plain-additive                  -> users/audit compiled in = false
+#   cargo +stable build -p app-plain-additive -p app-audited -> rebuilds it with users/audit on
+#   cargo +stable build -p app-plain                         -> ok
+#   cargo +stable build -p app-plain -p app-audited          -> E0277 in app-plain
+#   cargo +nightly build -Zfeature-unification --config "resolver.feature-unification='package'" -p app-plain -p app-audited
+# Crate version split (check 3):
+#   cargo +stable build -p app-db-split                      -> E0308, two versions of `db`
+
+[workspace]
+resolver = "3"
+members = [
+    "app-plain",
+    "app-plain-additive",
+    "app-audited",
+    "db-v2",
+    "reports",
+    "app-db-split",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+axum = { version = "0.8.9", features = ["macros"] }
+audit = { path = "../crates/audit" }
+db = { path = "../crates/db" }
+users = { path = "../crates/users" }

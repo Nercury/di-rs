@@ -1,0 +1,6 @@
+# Template for the route (b) part of the rerun check (`cargo +stable run -p runner -- rerun`).
+# The runner copies this directory to target/rerun-b (same depth, so the relative paths
+# still resolve) and edits the copy with `cargo add` / `cargo remove`.
+[workspace]
+resolver = "3"
+members = ["app-rb"]

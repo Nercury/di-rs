@@ -1,0 +1,11 @@
+[package]
+name = "feature-theme"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# No dependency on feature-blog: overriding blog messages needs only the
+# message ids, and the app's layer list puts the theme above the blog.
+[dependencies]
+catalogue = { path = "../catalogue" }
+linkme.workspace = true

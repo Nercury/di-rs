@@ -1,0 +1,6 @@
+# Fixture for the offline behaviour of a nested `cargo metadata` (`cargo +stable run -p runner
+# -- metadata`). The runner builds it with an isolated CARGO_HOME under target/, so which
+# packages are downloaded is known: only what `cargo build` needs.
+[workspace]
+resolver = "3"
+members = ["app"]

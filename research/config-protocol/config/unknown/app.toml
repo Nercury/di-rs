@@ -1,0 +1,18 @@
+# Misspelled sections and keys; check 3 expects every one of them reported.
+
+[mailr]                          # misspelled section
+dsn = "smtp://typo"
+
+[newsletter]                     # a feature that exists but is not registered in this app
+list_name = "Weekly"
+
+[mailer]
+dsn = "smtp://localhost:1025"
+transport = ["smtp-main"]        # misspelled key (transports)
+sendr = "me@example.com"         # unknown key with no close match
+
+[blog]
+titel = "Typo blog"              # misspelled key (title)
+
+[blog.comments]
+moderaton = true                 # misspelled nested key (moderation)

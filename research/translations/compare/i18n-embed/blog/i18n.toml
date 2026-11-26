@@ -1,0 +1,8 @@
+# Read at compile time by fluent_language_loader!() (fallback language,
+# domain) and by fl!() (which also loads assets_dir/<fallback>/<domain>.ftl to
+# validate message ids and argument names).
+fallback_language = "en"
+
+[fluent]
+assets_dir = "../../../feature-blog/locales"
+domain = "blog"

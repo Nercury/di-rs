@@ -1,0 +1,39 @@
+error[E0277]: the trait bound `UsersState: FromRef<Option<audit::AuditLog>>` is not satisfied
+  --> tests/ui/c4_option_slot_missing.rs:16:16
+   |
+16 |         .merge(users_optional_audit::routes())
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `FromRef<Option<audit::AuditLog>>` is not implemented for `UsersState`
+   |
+help: `UsersState` implements trait `FromRef<T>`
+  --> tests/ui/c4_option_slot_missing.rs:8:12
+   |
+ 8 |     users: users::UsersState,
+   |            ^^^^^ `FromRef<AppState>`
+   |
+  ::: $WORKSPACE/crates/users/src/lib.rs
+   |
+   |             users: UsersState,
+   |                    ^^^^^^^^^^ `FromRef<router_with_events::BundleState>`
+note: required by a bound in `users_optional_audit::routes`
+  --> $WORKSPACE/crates/users-optional-audit/src/lib.rs
+   |
+   | pub fn routes<S>() -> Router<S>
+...
+   |     UsersState: FromRef<S>,
+   |                 ^^^^^^^^^^ required by this bound in `routes`
+
+error[E0308]: mismatched types
+  --> tests/ui/c4_option_slot_missing.rs:17:21
+   |
+17 |         .with_state(state);
+   |          ---------- ^^^^^ expected `Option<AuditLog>`, found `AppState`
+   |          |
+   |          arguments to this method are incorrect
+   |
+   = note: expected enum `Option<audit::AuditLog>`
+            found struct `AppState`
+note: method defined here
+  --> $CARGO/axum-$VERSION/src/routing/mod.rs
+   |
+   |     pub fn with_state<S2>(self, state: S) -> Router<S2> {
+   |            ^^^^^^^^^^

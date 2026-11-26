@@ -1,0 +1,12 @@
+[package]
+name = "pm-feature"
+version = "0.1.0"
+edition = "2024"
+publish = false
+# With `links`, the app's build script waits for this package's build script (and receives
+# its metadata), but still not for this crate's compilation, where the proc macro runs.
+links = "di-pm-feature"
+build = "build.rs"
+
+[dependencies]
+pm-descriptor = { path = "../pm-descriptor" }

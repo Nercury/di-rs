@@ -1,0 +1,11 @@
+[package]
+name = "app-config"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# The app's hook configuration, shared by the app and size-probe. It adds no
+# minijinja feature, so size-probe can measure the minimal feature set.
+[dependencies]
+hooks-core.workspace = true
+minijinja.workspace = true

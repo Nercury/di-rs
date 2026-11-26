@@ -1,0 +1,26 @@
+[workspace]
+resolver = "3"
+members = [".", "probes/baseline", "probes/ecs", "probes/app", "measure"]
+
+[package]
+name = "bevy-plugins"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+bevy_app = "0.20.1"
+bevy_ecs = "0.20.1"
+log = "0.4.35"
+
+[features]
+# Switches the schedule executor to the multi-threaded one, which the full `bevy`
+# crate enables by default. Used to confirm check 3 behaves the same under it.
+multi_threaded = ["bevy_ecs/multi_threaded"]
+# Keeps type names of systems and parameters for error messages. Without it (the default,
+# also in the full `bevy` crate) they print as "<Enable the debug feature to see the name>".
+debug = ["bevy_ecs/debug"]
+
+[[bin]]
+name = "demo"
+path = "src/bin/demo/main.rs"

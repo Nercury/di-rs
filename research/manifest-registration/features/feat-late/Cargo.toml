@@ -1,0 +1,12 @@
+[package]
+name = "feat-late"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+registry = { path = "../../registry" }
+
+# Marks the package as a feature; the scanners report whether they can see this table.
+[package.metadata.di]
+feature = true

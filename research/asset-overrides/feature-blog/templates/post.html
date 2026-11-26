@@ -1,0 +1,7 @@
+<article class="post">
+<h1>{% block title %}{{ post.title }}{% endblock %}</h1>
+{% block byline %}{% include "@blog/_byline.html" %}{% endblock %}
+<div class="body">{% block content %}{{ post.body }}{% endblock %}</div>
+<footer>{% block footer %}blog footer{% endblock %}</footer>
+</article>
+<!-- MARKER:blog-post-html -->

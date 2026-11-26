@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+<title>{{ post.title }}</title>
+{% for hookable in hook_items("blog.post.head") %}{% if not loop.first %}
+{% endif %}{% include hookable.template %}{% endfor %}
+</head>
+<body>
+<article>
+<h1>{{ post.title }}</h1>
+<p>{{ post.body }}</p>
+</article>
+<aside>
+{% set layout = "sidebar" %}{% for hookable in hook_items("blog.post.sidebar") %}{% if not loop.first %}
+{% endif %}{% include hookable.template %}{% endfor %}
+</aside>
+</body>
+</html>

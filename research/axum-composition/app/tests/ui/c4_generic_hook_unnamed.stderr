@@ -1,0 +1,44 @@
+error[E0283]: type annotations needed
+  --> tests/ui/c4_generic_hook_unnamed.rs:18:16
+   |
+18 |         .merge(users::bridge_generic::routes())
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot infer type of the type parameter `E` declared on the function `routes`
+   |
+   = note: the type must implement `UserEvents`
+help: the following types implement trait `UserEvents`
+  --> $WORKSPACE/crates/users/src/lib.rs
+   |
+   | impl UserEvents for NoEvents {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `NoEvents`
+   |
+  ::: $WORKSPACE/crates/users-audit/src/lib.rs
+   |
+   | impl UserEvents for AuditUserEvents {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AuditUserEvents`
+   = note: the type must also implement `Clone`
+   = note: the type must also implement `FromRef<AppState>`
+note: required by a bound in `users::bridge_generic::routes`
+  --> $WORKSPACE/crates/users/src/lib.rs
+   |
+   |     pub fn routes<S, E>() -> Router<S>
+...
+   |         E: UserEvents + Clone + FromRef<S>,
+   |            ^^^^^^^^^^ required by this bound in `routes`
+note: required by a bound in `users::bridge_generic::routes`
+  --> $WORKSPACE/crates/users/src/lib.rs
+   |
+   |     pub fn routes<S, E>() -> Router<S>
+...
+   |         E: UserEvents + Clone + FromRef<S>,
+   |                         ^^^^^ required by this bound in `routes`
+note: required by a bound in `users::bridge_generic::routes`
+  --> $WORKSPACE/crates/users/src/lib.rs
+   |
+   |     pub fn routes<S, E>() -> Router<S>
+...
+   |         E: UserEvents + Clone + FromRef<S>,
+   |                                 ^^^^^^^^^^ required by this bound in `routes`
+help: consider specifying the generic arguments
+   |
+18 |         .merge(users::bridge_generic::routes::<AppState, E>())
+   |                                             +++++++++++++++

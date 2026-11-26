@@ -1,0 +1,5 @@
+# Overrides of blog keys live under the blog crate's name; rust_i18n::extend!
+# installs them in front of the blog's own table.
+rust_i18n_blog:
+  blog:
+    read_more: Continue reading

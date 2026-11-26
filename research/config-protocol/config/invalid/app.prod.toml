@@ -1,0 +1,7 @@
+# Profile file of the check 2 scenario.
+
+[mailer]
+timeout_secs = 900               # 1..=300
+
+[blog.feeds.main]
+path = "feed.xml"                # must start with "/"

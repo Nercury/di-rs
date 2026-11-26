@@ -1,0 +1,87 @@
+# Research workspace: can "installed means registered" work on stable Rust without a code
+# edit per feature, and what can a build step see of the whole program?
+# Route (a): the app's build.rs turns its own manifest into `extern crate` lines.
+# Route (b): feature build scripts publish descriptors through `links` metadata; the app's
+# build.rs validates them and generates typed wiring.
+# Hybrid: route (b)'s descriptors as `[package.metadata.di]`, read through route (a)'s nested
+# `cargo metadata`.
+# The `[workspace]` table keeps cargo from walking up to the repository root. Checks,
+# commands and results are documented in runner/src/main.rs.
+[workspace]
+resolver = "3"
+members = [
+    "registry",
+    "features/feat-plain",
+    "features/feat-renamed",
+    "features/feat-libname",
+    "features/feat-ws",
+    "features/feat-ws-libname",
+    "features/feat-optional",
+    "features/feat-implicit",
+    "features/feat-windows",
+    "features/feat-unix",
+    "features/feat-triple",
+    "features/feat-dev",
+    "features/feat-build",
+    "features/feat-dbg",
+    "features/feat-nodbg",
+    "features/feat-late",
+    "scan-toml",
+    "scan-metadata",
+    "app-toml",
+    "app-metadata",
+    "app-unlisted",
+    # Variants that must not compile (or fail in one profile) are not default members.
+    "probes-a/naive-control",
+    "probes-a/naive-dev",
+    "probes-a/naive-build",
+    "probes-a/lint-probe",
+    "probes-a/lint-build-probe",
+    "probes-a/toml-md5",
+    "probes-a/toml-md5-renamed",
+    # Route (b)
+    "route-b/b-contracts",
+    "route-b/b-wiring",
+    "route-b/b-log",
+    "route-b/b-log-alt",
+    "route-b/b-log-lying",
+    "route-b/b-mail",
+    "route-b/b-metrics",
+    "route-b/b-mail-metrics",
+    "route-b/b-cache",
+    "route-b/b-pack-republish",
+    "route-b/b-queue",
+    "route-b/b-pack-plain",
+    "route-b/b-unix",
+    "route-b/b-devtool",
+    "route-b/b-buildtool",
+    "route-b/b-cyc-a",
+    "route-b/b-cyc-b",
+    "route-b/app-b",
+    "route-b/app-b-pair",
+    "route-b/app-b-missing",
+    "route-b/app-b-dup",
+    "route-b/app-b-cycle",
+    "route-b/app-b-lying",
+    "route-b/app-b-renamed",
+    # Hybrid: route (b) descriptors as [package.metadata.di], read by a nested cargo metadata.
+    "hybrid/hybrid-wiring",
+    "hybrid/app-hybrid",
+    # Orchestrates every check; its crate docs list the commands and findings.
+    "runner",
+]
+# `cargo build` alone builds the runner; every check selects packages with -p.
+default-members = ["runner"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Inherited by app-toml and app-metadata (`feat-ws.workspace = true`): the member manifest
+# alone does not say where the package lives or what its library is called.
+[workspace.dependencies]
+feat-ws = { path = "features/feat-ws" }
+feat-ws-libname = { path = "features/feat-ws-libname" }
+# Inherited by app-b: route (b) does not care how a dependency is declared.
+b-log = { path = "route-b/b-log" }

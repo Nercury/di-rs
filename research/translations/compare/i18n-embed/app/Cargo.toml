@@ -1,0 +1,11 @@
+[package]
+name = "i18n-embed-app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+i18n-embed-blog = { path = "../blog" }
+i18n-embed.workspace = true
+rust-embed.workspace = true
+unic-langid.workspace = true

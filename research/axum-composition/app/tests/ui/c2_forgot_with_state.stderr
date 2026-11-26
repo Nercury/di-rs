@@ -1,0 +1,62 @@
+error[E0277]: the trait bound `for<'a> Router<AppState>: tower_service::Service<IncomingStream<'a, tokio::net::TcpListener>>` is not satisfied
+  --> tests/ui/c2_forgot_with_state.rs:14:27
+   |
+14 |     axum::serve(listener, app).await.unwrap();
+   |     -----------           ^^^ the trait `for<'a> tower_service::Service<IncomingStream<'a, tokio::net::TcpListener>>` is not implemented for `Router<AppState>`
+   |     |
+   |     required by a bound introduced by this call
+   |
+help: `Router` implements trait `tower_service::Service<Request>`
+  --> $CARGO/axum-$VERSION/src/routing/mod.rs
+   |
+   | /     impl<L> Service<serve::IncomingStream<'_, L>> for Router<()>
+   | |     where
+   | |         L: serve::Listener,
+   | |___________________________^ `tower_service::Service<IncomingStream<'_, L>>`
+...
+   | / impl<B> Service<Request<B>> for Router<()>
+   | | where
+   | |     B: HttpBody<Data = bytes::Bytes> + Send + 'static,
+   | |     B::Error: Into<axum_core::BoxError>,
+   | |________________________________________^ `tower_service::Service<axum::http::Request<B>>`
+note: required by a bound in `axum::serve`
+  --> $CARGO/axum-$VERSION/src/serve/mod.rs
+   |
+   | pub fn serve<L, M, S>(listener: L, make_service: M) -> Serve<L, M, S>
+...
+   |     M: for<'a> Service<IncomingStream<'a, L>, Error = Infallible, Response = S>,
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `serve`
+
+error[E0277]: `Serve<tokio::net::TcpListener, Router<AppState>, _>` is not a future
+  --> tests/ui/c2_forgot_with_state.rs:14:32
+   |
+14 |     axum::serve(listener, app).await.unwrap();
+   |     -------------------------- ^^^^^ `Serve<tokio::net::TcpListener, Router<AppState>, _>` is not a future
+   |     |
+   |     this call returns `Serve<tokio::net::TcpListener, Router<AppState>, _>`
+   |
+   = help: the trait `IntoFuture` is not implemented for `Serve<tokio::net::TcpListener, Router<AppState>, _>`
+   = note: Serve<tokio::net::TcpListener, Router<AppState>, _> must be a future or must implement `IntoFuture` to be awaited
+help: the trait `IntoFuture` is conditionally implemented for `Serve<L, M, S>`
+  --> $CARGO/axum-$VERSION/src/serve/mod.rs
+   |
+   | / impl<L, M, S> IntoFuture for Serve<L, M, S>
+   | | where
+   | |     L: Listener,
+   | |     L::Addr: Debug,
+   | |     M: for<'a> Service<IncomingStream<'a, L>, Error = Infallible, Response = S> + Send + 'static,
+   | |        ------------------------------------------------------------------------
+   | |        |                                      |                   |
+   | |        |                                      |                   unsatisfied requirement introduced here: `for<'a> <Router<AppState> as tower_service::Service<IncomingStream<'a, tokio::net::TcpListener>>>::Response == _`
+   | |        |                                      unsatisfied requirement introduced here: `for<'a> <Router<AppState> as tower_service::Service<IncomingStream<'a, tokio::net::TcpListener>>>::Error == !`
+   | |        unsatisfied requirement introduced here: `for<'a> Router<AppState>: tower_service::Service<IncomingStream<'a, tokio::net::TcpListener>>`
+   | |     for<'a> <M as Service<IncomingStream<'a, L>>>::Future: Send,
+   | |                                                            ---- unsatisfied requirement introduced here: `for<'a> <Router<AppState> as tower_service::Service<IncomingStream<'a, tokio::net::TcpListener>>>::Future: Send`
+   | |     S: Service<Request, Response = Response, Error = Infallible> + Clone + Send + 'static,
+   | |     S::Future: Send,
+   | |____________________^
+help: remove the `.await`
+   |
+14 -     axum::serve(listener, app).await.unwrap();
+14 +     axum::serve(listener, app).unwrap();
+   |

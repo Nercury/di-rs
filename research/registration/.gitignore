@@ -1,0 +1,2 @@
+# The nested compile-fail workspace builds into its own default target dir.
+/compile-fail/target/

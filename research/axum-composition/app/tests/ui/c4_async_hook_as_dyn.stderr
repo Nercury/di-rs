@@ -1,0 +1,13 @@
+error[E0038]: the trait `UserEventsAsync` is not dyn compatible
+ --> tests/ui/c4_async_hook_as_dyn.rs:6:24
+  |
+6 |     let _hook: Arc<dyn users::UserEventsAsync> =
+  |                        ^^^^^^^^^^^^^^^^^^^^^^ `UserEventsAsync` is not dyn compatible
+  |
+note: for a trait to be dyn compatible it needs to allow building a vtable
+      for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>
+ --> $WORKSPACE/crates/users/src/lib.rs
+  |
+  |     fn user_created(&self, user: &User) -> impl Future<Output = ()> + Send;
+  |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait is not dyn compatible because method `user_created` references an `impl Trait` type in its return type
+  = help: only type `users_audit::AuditUserEvents` implements `UserEventsAsync`; consider using it directly instead.

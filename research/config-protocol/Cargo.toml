@@ -1,0 +1,45 @@
+# Research workspace: can Symfony's configuration protocol (a config tree per feature,
+# prepends from other features, layered files and env, validation before boot, an error for
+# config of an unregistered feature, a reference dump) be reproduced with existing Rust
+# crates? See app/src/main.rs for the checks and commands. The `[workspace]` table keeps
+# cargo from walking up to the repository root.
+[workspace]
+resolver = "3"
+members = [
+    # figment-based protocol (checks 1-4)
+    "kernel",
+    "mailer",
+    "blog",
+    "newsletter",
+    "app",
+    # the same features modelled with confique and schematic (checks 1-4 comparison)
+    "variants/confique",
+    "variants/schematic",
+    # check 5: one minimal loader per crate, measured by cost/measure
+    "cost/baseline",
+    "cost/figment",
+    "cost/confique",
+    "cost/schematic",
+    "cost/measure",
+]
+default-members = ["app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+serde_ignored = "0.1.14"
+figment = { version = "0.10.19", features = ["toml", "env"] }
+garde = { version = "0.23.0", default-features = false, features = ["derive"] }
+schemars = { version = "1.2.3", features = ["preserve_order"] }
+toml = "1.2.3"
+confique = { version = "0.5.0", default-features = false, features = ["toml"] }
+schematic = { version = "0.21.3", default-features = false }
+config-kernel = { path = "kernel" }
+feature-mailer = { path = "mailer" }
+feature-blog = { path = "blog" }
+feature-newsletter = { path = "newsletter" }

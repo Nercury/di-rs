@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+<head>
+<title>{{ post.title }}</title>
+{{ hook("blog.post.head") }}
+</head>
+<body>
+<article>
+<h1>{{ post.title }}</h1>
+<p>{{ post.body }}</p>
+</article>
+<aside>
+{{ hook("blog.post.sidebar", layout="sidebar") }}
+</aside>
+</body>
+</html>

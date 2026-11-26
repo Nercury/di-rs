@@ -1,0 +1,18 @@
+# Separate workspace for programs that must NOT compile (check 6). The runner builds each
+# member and prints the compiler's error. Keeping them out of the main workspace lets the
+# main workspace build cleanly.
+[workspace]
+resolver = "3"
+members = [
+    "typed-missing-b",
+    "typed-duplicate-provider",
+    "linkme-wrong-type",
+    "inventory-not-collected",
+    "deny-unused-dep",
+    "linkme-same-crate-forbid",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false

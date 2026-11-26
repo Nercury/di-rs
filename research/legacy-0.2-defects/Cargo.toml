@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "legacy-0-2-defects"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# The legacy crate under test (repository root, v0.2.0, Rust 2015 edition), used unchanged.
+di = { path = "../.." }
+
+[[bin]]
+name = "defects"
+path = "src/main.rs"

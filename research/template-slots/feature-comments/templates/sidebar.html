@@ -1,0 +1,4 @@
+<section class="comments">
+<h2>Comments</h2>
+{% for c in post.comments %}<p><b>{{ c.author }}</b>: {{ c.text }}</p>
+{% endfor %}</section>

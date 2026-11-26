@@ -1,0 +1,14 @@
+[package]
+name = "app-rb"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+b-contracts = { path = "../../../route-b/b-contracts" }
+registry = { path = "../../../registry" }
+b-log = { path = "../../../route-b/b-log" }
+b-mail = { path = "../../../route-b/b-mail" }
+
+[build-dependencies]
+b-wiring = { path = "../../../route-b/b-wiring" }

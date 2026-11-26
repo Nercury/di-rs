@@ -1,0 +1,26 @@
+[package]
+name = "app-hybrid"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Route (b)'s feature crates, described by their [package.metadata.di] tables instead of
+# links metadata. b-log is renamed, b-metrics's library is `metrics_core`, and b-cache and
+# b-queue are reachable only through packs (b-pack-plain has no links and re-publishes
+# nothing, so route (b) never sees b-queue). main.rs never names a feature.
+[dependencies]
+b-contracts = { path = "../../route-b/b-contracts" }
+registry = { path = "../../registry" }
+logging = { package = "b-log", path = "../../route-b/b-log" }
+b-mail = { path = "../../route-b/b-mail" }
+b-metrics = { path = "../../route-b/b-metrics" }
+b-mail-metrics = { path = "../../route-b/b-mail-metrics" }
+b-pack-republish = { path = "../../route-b/b-pack-republish" }
+b-pack-plain = { path = "../../route-b/b-pack-plain" }
+
+[build-dependencies]
+hybrid-wiring = { path = "../hybrid-wiring" }
+
+# Every dependency must be named by some target; the generated wiring names them all.
+[lints.cargo]
+unused_dependencies = "deny"

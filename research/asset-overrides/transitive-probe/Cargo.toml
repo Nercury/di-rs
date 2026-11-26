@@ -1,0 +1,10 @@
+[package]
+name = "transitive-probe"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Depends on feature-theme only: feature-blog (links = "blog") is a
+# transitive dependency here.
+[dependencies]
+feature-theme = { path = "../feature-theme" }

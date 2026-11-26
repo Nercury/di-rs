@@ -1,0 +1,9 @@
+[package]
+name = "feat-y"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# feat-y still uses the old major version of feat-x.
+[dependencies]
+feat-x = { path = "../feat-x-v1", version = "1" }

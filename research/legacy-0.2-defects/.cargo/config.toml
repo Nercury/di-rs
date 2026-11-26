@@ -1,0 +1,5 @@
+# Cargo replays the legacy `di` crate's 63 cached edition-2015 warnings on every run, which buries
+# the RESULT lines. This hides warnings for this build dir only; show them with
+# `cargo +stable check --config 'build.warnings="warn"'`.
+[build]
+warnings = "allow"

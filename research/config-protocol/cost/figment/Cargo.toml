@@ -1,0 +1,16 @@
+[package]
+name = "cost-figment"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+figment.workspace = true
+garde.workspace = true
+schemars = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+
+[features]
+# What the figment kernel adds for the reference (check 4): schemars schemas.
+reference = ["dep:schemars", "dep:serde_json"]

@@ -1,0 +1,12 @@
+[package]
+name = "b-buildtool"
+version = "0.1.0"
+edition = "2024"
+publish = false
+# At most one package per links value may exist in a dependency graph.
+links = "di-b-buildtool"
+build = "build.rs"
+
+[dependencies]
+b-contracts = { path = "../b-contracts" }
+registry = { path = "../../registry" }

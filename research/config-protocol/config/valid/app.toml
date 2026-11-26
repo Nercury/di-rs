@@ -1,0 +1,21 @@
+# Base configuration, loaded in every profile (check 1).
+
+[mailer]
+dsn = "smtp://localhost:1025"
+# Overrides the blog's prepended Reply-To.
+reply_to = "app@example.com"
+timeout_secs = 30
+# Node rule Append: added after the prepended transports.
+transports = ["smtp-main"]
+
+[mailer.headers]
+X-App = "demo"
+
+[blog]
+title = "Engineering blog"
+# No rule: a later list replaces the default list whole.
+allowed_tags = ["rust", "release"]
+
+# Node rule Replace: the prod file's `feeds` replaces this map whole.
+[blog.feeds.atom]
+path = "/atom.xml"

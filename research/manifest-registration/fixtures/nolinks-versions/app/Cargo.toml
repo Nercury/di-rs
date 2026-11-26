@@ -1,0 +1,10 @@
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# The app uses feat-x 2.x directly and feat-x 1.x through feat-y.
+[dependencies]
+feat-x = { path = "../feat-x-v2", version = "2" }
+feat-y = { path = "../feat-y" }

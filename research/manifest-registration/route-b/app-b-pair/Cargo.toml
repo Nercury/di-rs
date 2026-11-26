@@ -1,0 +1,15 @@
+[package]
+name = "app-b-pair"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Control for app-b-missing, app-b-dup, app-b-lying and app-b-renamed, each of which differs
+# from this manifest in one dependency line: b-mail requires `Log`, b-log provides it.
+[dependencies]
+b-contracts = { path = "../b-contracts" }
+b-log = { path = "../b-log" }
+b-mail = { path = "../b-mail" }
+
+[build-dependencies]
+b-wiring = { path = "../b-wiring" }

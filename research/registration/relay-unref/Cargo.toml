@@ -1,0 +1,10 @@
+[package]
+name = "relay-unref"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Lists feature A as a dependency but never names it in code.
+[dependencies]
+feature-a-linkme.workspace = true
+feature-a-inventory.workspace = true

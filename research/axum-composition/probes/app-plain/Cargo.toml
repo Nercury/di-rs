@@ -1,0 +1,11 @@
+[package]
+name = "app-plain"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum = { workspace = true }
+db = { workspace = true }
+# No `audit` feature: this app has no audit.
+users = { workspace = true }

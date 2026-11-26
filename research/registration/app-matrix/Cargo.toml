@@ -1,0 +1,16 @@
+[package]
+name = "app-matrix"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Every binary in src/bin and every test in tests/ receives all of these as `--extern`.
+# Which of them end up in a given binary depends only on what that target's code names.
+[dependencies]
+kernel.workspace = true
+feature-a-linkme.workspace = true
+feature-b-linkme.workspace = true
+feature-a-inventory.workspace = true
+feature-b-inventory.workspace = true
+relay-unref.workspace = true
+relay-use.workspace = true

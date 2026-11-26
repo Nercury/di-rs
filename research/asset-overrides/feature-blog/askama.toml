@@ -1,0 +1,4 @@
+# askama resolves template names against these directories, relative to this
+# crate's manifest dir, at compile time of this crate.
+[general]
+dirs = ["askama"]

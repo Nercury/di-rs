@@ -1,0 +1,20 @@
+error[E0277]: the trait bound `UsersState: FromRef<AppState>` is not satisfied
+  --> tests/ui/c2_missing_fromref_turbofish.rs:18:41
+   |
+18 |         .merge(users::fromref::routes::<AppState>())
+   |                                         ^^^^^^^^ the trait `FromRef<AppState>` is not implemented for `UsersState`
+   |
+help: the trait `FromRef<AppState>` is not implemented for `UsersState`
+      but trait `FromRef<router_with_events::BundleState>` is implemented for it
+  --> $WORKSPACE/crates/users/src/lib.rs
+   |
+   |             users: UsersState,
+   |                    ^^^^^^^^^^
+   = help: for that trait implementation, expected `router_with_events::BundleState`, found `AppState`
+note: required by a bound in `users::fromref::routes`
+  --> $WORKSPACE/crates/users/src/lib.rs
+   |
+   |     pub fn routes<S>() -> Router<S>
+...
+   |         UsersState: FromRef<S>,
+   |                     ^^^^^^^^^^ required by this bound in `routes`

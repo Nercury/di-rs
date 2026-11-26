@@ -1,0 +1,9 @@
+[package]
+name = "extra-unmentioned"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+asset-core = { path = "../asset-core" }
+linkme.workspace = true

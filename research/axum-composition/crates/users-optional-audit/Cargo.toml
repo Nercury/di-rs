@@ -1,0 +1,12 @@
+[package]
+name = "users-optional-audit"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Bridge approach B: the users feature written with a hard dependency on audit and a
+# runtime `Option<AuditLog>` taken from app state.
+[dependencies]
+audit = { workspace = true }
+axum = { workspace = true }
+users = { workspace = true }

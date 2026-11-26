@@ -1,0 +1,3 @@
+# The app's own post.html first, then the blog's, as an override would want.
+[general]
+dirs = ["self", "../feature-blog/askama"]

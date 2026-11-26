@@ -1,0 +1,10 @@
+[package]
+name = "app-many-slices"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+many-slices = { path = "../many-slices" }
+# Only the `clash` binary names this crate, so only that binary links it.
+slice-name-clash = { path = "../slice-name-clash" }

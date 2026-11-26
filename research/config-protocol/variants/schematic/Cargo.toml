@@ -1,0 +1,13 @@
+[package]
+name = "variant-schematic"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+schematic = { workspace = true, features = ["config", "env", "validate", "toml", "schema", "renderer_template"] }
+serde.workspace = true
+# schematic errors are miette diagnostics; their related errors are read through it.
+miette = "7.6.0"
+# Parses the rendered template (same toml major as schematic's own).
+toml.workspace = true
