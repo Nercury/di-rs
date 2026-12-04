@@ -1,25 +1,27 @@
 [package]
-
 name = "di"
-version = "0.2.0"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.100"
 authors = [
   "Rust DI Developers",
   "Nerijus Arlauskas <nercury@gmail.com>"
 ]
-
-documentation = "http://nercury.github.io/di-rs/di/index.html"
+description = "Mods that ride along with a parent value and die with it."
 repository = "https://github.com/Nercury/di-rs"
-
 readme = "README.md"
-
-keywords = [
-    "di", "dependency", "injection"
-]
-
+keywords = ["di", "dependency", "injection"]
 license = "MIT OR Apache-2.0"
-
-description = "Ownership-driven dependency injection toolkit."
-
-[lib]
-name = "di"
-doctest = true
+# What a package holds: the library, its example and the tests that need the library alone.
+# Cargo leaves `tests/fixtures` out, because it is a package of its own; the test that checks
+# those fixtures stays out with them, and so does the test of this list, which also runs cargo.
+include = [
+    "/src",
+    "/examples/*.rs",
+    "/tests",
+    "!/tests/must_not_compile.rs",
+    "!/tests/package.rs",
+    "/README.md",
+    "/LICENSE-APACHE",
+    "/LICENSE-MIT",
+]

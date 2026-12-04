@@ -1,0 +1,4 @@
+# Written by cargo when the fixtures are checked. `tests/must_not_compile.rs` keeps its build
+# output in the target directory of `di`; a `cargo check` run by hand in here makes `target`.
+/Cargo.lock
+/target/

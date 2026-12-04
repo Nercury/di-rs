@@ -34,7 +34,7 @@ Related documents: [symfony-composition.md](symfony-composition.md) (bundles, br
 
 ## 0. di 0.2 terms used below
 
-| di 0.2 mechanism | Semantics (from [`src/deps.rs`](../src/deps.rs), [`src/inceptor.rs`](../src/inceptor.rs), [`src/scope.rs`](../src/scope.rs)) |
+| di 0.2 mechanism | Semantics (from [`src/deps.rs`](../research/legacy-0.2-defects/di-0.2/src/deps.rs), [`src/inceptor.rs`](../research/legacy-0.2-defects/di-0.2/src/inceptor.rs), [`src/scope.rs`](../research/legacy-0.2-defects/di-0.2/src/scope.rs)) |
 |---|---|
 | `attach::<P, C>(f)` | Each `deps.create(p)` also builds `C = f(&deps, &mut p)` and stores it in `Scope<P>`; children get their own children recursively. `Scope` has no `Drop` impl and declares the parent field before the children, so dropping a scope drops the parent first, then the children. For a type that takes part in a bridge the parent is freed last, when its `Destructor` child drops; `explode()` drops the children first ([../research/legacy-0.2-defects/](../research/legacy-0.2-defects/), check 6). |
 | `bridge::<P1, P2, C>(f)` | Creating a `P1` calls `f` against every live `P2`, and the reverse. The products are stored in the scope of the instance whose creation triggered them, the later of the pair, so a product outlives the earlier parent if that one is dropped first (research check 3). Bridged types are kept as `Arc<Mutex<_>>` in a per-pair `Inceptor`. A `Destructor` child removes an instance from the `Inceptor` when its scope drops. |

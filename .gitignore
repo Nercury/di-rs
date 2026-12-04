@@ -2,3 +2,5 @@
 /target-install
 /Cargo.lock
 /research/**/target/
+/examples/*/target/
+/.idea/

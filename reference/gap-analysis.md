@@ -299,8 +299,8 @@ Sibling reference docs (2026-11-25): [symfony-composition.md][sc], [symfony-asse
 [bevy-manifest]: https://docs.rs/crate/bevy_macro_utils/0.20.1/source/src/bevy_manifest.rs
 [autumn-assets]: https://github.com/autumn-foundation/autumn/blob/v0.11.0/docs/guide/plugin-assets.md
 [spring-aot]: https://docs.spring.io/spring-boot/how-to/aot.html
-[src-lib]: ../src/lib.rs
-[src-deps]: ../src/deps.rs
-[src-inceptor]: ../src/inceptor.rs
-[src-scope]: ../src/scope.rs
-[src-collection]: ../src/collection.rs
+[src-lib]: ../research/legacy-0.2-defects/di-0.2/src/lib.rs
+[src-deps]: ../research/legacy-0.2-defects/di-0.2/src/deps.rs
+[src-inceptor]: ../research/legacy-0.2-defects/di-0.2/src/inceptor.rs
+[src-scope]: ../research/legacy-0.2-defects/di-0.2/src/scope.rs
+[src-collection]: ../research/legacy-0.2-defects/di-0.2/src/collection.rs

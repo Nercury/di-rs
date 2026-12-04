@@ -8,8 +8,10 @@ edition = "2024"
 publish = false
 
 [dependencies]
-# The legacy crate under test (repository root, v0.2.0, Rust 2015 edition), used unchanged.
-di = { path = "../.." }
+# The legacy crate under test (v0.2.0, Rust 2015 edition), used unchanged: `di-0.2` holds a copy
+# of its `Cargo.toml` and `src` as they were at the repository root, taken before the root crate
+# was replaced.
+di = { path = "di-0.2" }
 
 [[bin]]
 name = "defects"

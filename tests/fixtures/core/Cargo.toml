@@ -1,0 +1,11 @@
+# The base crate that the fixtures are written against. A crate of its own, because what it
+# keeps to itself with `non_exhaustive` is only kept from other crates.
+[package]
+name = "editor-core"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[dependencies]
+di = { path = "../../.." }

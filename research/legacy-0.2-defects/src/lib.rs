@@ -1,5 +1,8 @@
 //! Research build: verifies suspected defects of the legacy `di` crate (v0.2.0, Rust 2015
-//! edition, repository root), used unchanged through `di = { path = "../.." }`.
+//! edition), used unchanged through `di = { path = "di-0.2" }`. That directory holds a copy of
+//! the crate's `Cargo.toml` and `src` as they were at the repository root, taken before the root
+//! crate was replaced. Where the checks cite `di/src/<file>:<line>`, the file is
+//! `di-0.2/src/<file>`, which is also how the reported panics name it.
 //!
 //! The runtime checks live in [`checks`] and run through the `defects` binary, which prints one
 //! `RESULT check<N>.<case>: ...` line per case on stdout. Panics raised inside `di` are caught
@@ -41,7 +44,7 @@
 //! | 4 re-entrancy deadlocks | `cargo +stable run -q --bin defects -- check4` |
 //! | 5 reachable panics, abort | `cargo +stable run -q --bin defects -- check5` |
 //! | 6 further defects | `cargo +stable run -q --bin defects -- check6` |
-//! | the `di` crate's own tests (from the repository root) | `cargo +stable test --locked --target-dir research/legacy-0.2-defects/target/root-crate-tests` |
+//! | the `di` crate's own tests | `cargo +stable test -p di` |
 
 pub mod checks;
 pub mod harness;

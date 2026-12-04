@@ -1,0 +1,62 @@
+# Uses of `di` that must not compile, one module each in `src`. Every fixture has two forms:
+# without features this crate holds the control forms and compiles, and the feature named after
+# a fixture switches that fixture to the form the compiler must reject.
+#
+# `tests/must_not_compile.rs` of the `di` package checks this crate once without features and
+# once per feature. By hand, from this directory: `cargo check` compiles, and
+# `cargo check --features wrong_parent_hook` shows one rejection.
+#
+# The `[workspace]` table makes this directory a workspace of its own, so that building or
+# packaging `di` does not touch it. `core` is the base crate that some fixtures are written
+# against; as a path dependency inside this directory it is a member of that workspace.
+[workspace]
+
+[package]
+name = "di-fixtures"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[dependencies]
+di = { path = "../.." }
+editor-core = { path = "core" }
+
+# One feature per fixture. `tests/must_not_compile.rs` has one test for each and fails if the
+# two lists differ.
+[features]
+register_after_lock = []
+builder_after_lock = []
+wrong_parent_hook = []
+wrong_parent_emit = []
+missing_parent_annotation = []
+hook_in_variable = []
+shared_hook_mutates = []
+shared_hook_state = []
+exclusive_through_shared = []
+exclusive_lends_scope = []
+wrong_event_kind = []
+wrong_event_kind_emit = []
+foreign_emit = []
+child_borrows_parent = []
+child_outlives_children = []
+borrowed_parent = []
+stray_semicolon = []
+scope_is_not_send = []
+scope_sent_to_thread = []
+constructor_captures_rc = []
+hook_captures_rc = []
+unwind_needs_assert = []
+attach_returns_result = []
+attach_returns_future = []
+attach_returns_boxed_future = []
+attach_async_returns_result = []
+try_attach_string_error = []
+question_mark_in_attach = []
+create_async_send = []
+async_closure_captures_rc = []
+async_closure_to_attach = []
+add_non_plugin = []
+add_registration_function = []
+require_non_plugin = []
+plugin_register_by_reference = []

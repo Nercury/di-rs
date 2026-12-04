@@ -1,6 +1,6 @@
-# di 0.2: behaviour of the current crate
+# di 0.2: behaviour of the old crate
 
-What the code in `src/` (di 0.2.0, written 2015–2016) does, and how it was observed to behave on today's Rust. The code shows the API. This page records what you only learn by running it.
+What di 0.2.0 (written 2015–2016) does, and how it was observed to behave on today's Rust. That code was the crate until step 1 of the new core replaced it. A copy is kept in [`research/legacy-0.2-defects/di-0.2`](../research/legacy-0.2-defects/di-0.2), and the `src/` paths below refer to it. The code shows the API. This page records what you only learn by running it.
 
 As of: di 0.2.0 at commit 4e46bc5, Rust stable 1.100.0, x86_64-pc-windows-msvc. The evidence comes from [`research/legacy-0.2-defects`](../research/legacy-0.2-defects). Run it with `cargo +stable run -q --bin defects` from that directory. Each finding below names its check.
 
