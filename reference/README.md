@@ -26,13 +26,18 @@ All research here was done on 2026-11-25 with Rust stable 1.100.0 and nightly 1.
 | [rust-ecosystem.md](rust-ecosystem.md) | DI crates. Cross-crate registration (linkme, inventory). Dynamic and WASM plugins. The contracts layer. Config layering. Assets, templates, translations, slots. Events. Cargo as a composition tool. |
 | [rust-language-features.md](rust-language-features.md) | What stable 1.100 and nightly 1.102 allow for async, errors, Send/Sync, type-level registries and diagnostics, plus a cost model. |
 | [desktop-and-non-web.md](desktop-and-non-web.md) | Bevy, Tauri, Zed/GPUI, GUI toolkits, CLI, embedded; IDE and desktop platforms outside Rust; where ownership-scoped DI fits. |
-| [di-0.2.md](di-0.2.md) | Behaviour and verified defects of the current crate. |
+| [di-0.2.md](di-0.2.md) | Behaviour and verified defects of the old 0.2 crate, which the new core replaced. |
+| [attach-candidates.md](attach-candidates.md) | Four candidate designs for a mod attached to one parent, measured on one scenario and judged for cost, mod-author fit and the problems that come next. |
+| [attach-design.md](attach-design.md) | The design the crate now holds, combined from those candidates: its measured cost, verified behaviour, limits, how it moved from research build to crate, and what compiled probes showed for islands, joins, errors, async and keys. |
+| [onboarding.md](onboarding.md) | How developers from other ecosystems find and judge a Rust DI crate: crates.io search mechanics and results, DI crates' metadata, forum threads, the outcomes each ecosystem expects with its vocabulary, how each is met in plain Rust and by `di` today, and docs.rs/crates.io discoverability features. |
+| [use-cases.md](use-cases.md) | `di` used in axum, Bevy, egui and clap: where it solves a real problem, where plain framework code is as good or better, and the gaps each example hit, counted across the four. |
+| [registration-signature.md](registration-signature.md) | Four candidate registration signatures compiled against the editor scenario while fallible, async, shared and disabled mods were added: lines changed per crate, the cost of erased errors and additive methods, and plugin types against identity for functions. |
 
 ## Research builds
 
 | Build | What it checks |
 |---|---|
-| [legacy-0.2-defects](../research/legacy-0.2-defects) | The current crate: soundness, duplicate bridges, bridge lifetimes, deadlocks, the poison cascade, zombies after failed creates, drop order. |
+| [legacy-0.2-defects](../research/legacy-0.2-defects) | The old 0.2 crate (a copy is kept in the build): soundness, duplicate bridges, bridge lifetimes, deadlocks, the poison cascade, zombies after failed creates, drop order. |
 | [poc-2015](../research/poc-2015) | The 2015 proof of concept on edition 2024. Thread safety through marker bounds without `unsafe`. Ways to make a scope `Sync`. An allocation baseline. |
 | [registration](../research/registration) | linkme and inventory across crates on Windows MSVC: which crates get linked, order, LTO. Runtime bridges. Cargo features as bridges. Explicit registration. |
 | [bevy-plugins](../research/bevy-plugins) | Bevy 0.20: plugin lifecycle and dependencies, missing resources, required components, hooks and observers, relationships, bridge analogs, build cost. |
@@ -43,3 +48,6 @@ All research here was done on 2026-11-25 with Rust stable 1.100.0 and nightly 1.
 | [translations](../research/translations) | Per-key override of Fluent catalogues across feature crates, locale fallback, and how i18n crates compare. |
 | [template-slots](../research/template-slots) | Named hooks that several features contribute to, with priorities and replacement by name (minijinja). |
 | [config-protocol](../research/config-protocol) | Symfony's config protocol with Rust crates: per-feature schemas, prepend, layered merge, validation, a reference dump. |
+| [attach-lean-erased](../research/attach-lean-erased), [attach-components](../research/attach-components), [attach-embedded-slot](../research/attach-embedded-slot), [attach-static](../research/attach-static) | Four candidate designs for single-parent attach on one shared scenario (a core crate, four mod crates, an app), each with the same checks and measurements. |
+| [attach-judging](../research/attach-judging) | The three judges' harnesses and probes for those candidates: a uniform measurement harness and attack probes (`audit`), extra mods and provoked mistakes (`author`), and compiled extensions for joins, threads, errors, async and override (`evolution`). The `final-*` directories hold the same three kinds of probe against the combined design, plus the confirmation of its fixes; the `crate-*` directories hold the audit, the newcomer review and the confirmation against the crate. |
+| [attach](../research/attach) | The combined single-parent attach design on the shared scenario: the library, the scenario crates, 19 checks, must-not-compile fixtures and the measurement harness. |

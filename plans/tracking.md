@@ -6,9 +6,12 @@ Constraints for the implementation: no `unsafe`. Injection pays only for what it
 
 This file lists only work that is not done. Finished work lives in code, in `reference/` (start at [`reference/README.md`](../reference/README.md)), or in git history.
 
-## Now: iteration 2, DI core
+## Now: DI core, one problem at a time
 
-- [ ] Spikes, design decisions and implementation of the new core → [`di-core.md`](di-core.md)
+- [ ] Decide what comes after the signature from the framework findings (`reference/use-cases.md`): the gaps all four examples hit and that remain are reaching other scopes' state, scopes that cross threads, and order and identity for single contributions.
+- [ ] Step 2: a mod attached to several parents (a join), plus the small items step 1 left open → [`di-core.md`](di-core.md)
+- [ ] Later problems (threads, errors, async, other dependencies, extension points, registration) → [`di-core.md`](di-core.md)
+- [ ] Onboarding for developers from other ecosystems, on hold until the use cases are clear: identity, front page, migration guides, doc aliases, first release → [`onboarding.md`](onboarding.md)
 
 ## Later (each gets its own plan file when it starts)
 
