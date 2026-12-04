@@ -1,0 +1,29 @@
+# A game whose content lives in separate crates, built on Bevy and `di`. A workspace of its
+# own, so that the `di` crate does not depend on Bevy; `di` is taken from the repository root.
+[workspace]
+resolver = "3"
+members = [
+    "game_core",
+    "mod_weapons",
+    "mod_status",
+    "mod_achievements",
+    "mod_community",
+    "dungeon",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+di = { path = "../.." }
+# Headless: no window, renderer, assets or reflection. `multi_threaded` turns on the parallel
+# executor that a full Bevy app runs with, which is what decides where `!Send` data may sit.
+bevy_app = { version = "0.20.1", default-features = false, features = ["std"] }
+bevy_ecs = { version = "0.20.1", default-features = false, features = ["std", "multi_threaded"] }
+game_core = { path = "game_core" }
+mod_weapons = { path = "mod_weapons" }
+mod_status = { path = "mod_status" }
+mod_achievements = { path = "mod_achievements" }
+mod_community = { path = "mod_community" }

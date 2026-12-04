@@ -1,0 +1,11 @@
+[package]
+name = "mod_achievements"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di.workspace = true
+bevy_app.workspace = true
+bevy_ecs.workspace = true
+game_core.workspace = true

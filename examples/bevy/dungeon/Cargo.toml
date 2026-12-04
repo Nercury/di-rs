@@ -1,0 +1,15 @@
+[package]
+name = "dungeon"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di.workspace = true
+bevy_app.workspace = true
+bevy_ecs.workspace = true
+game_core.workspace = true
+mod_weapons.workspace = true
+mod_status.workspace = true
+mod_achievements.workspace = true
+mod_community.workspace = true

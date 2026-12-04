@@ -1,0 +1,10 @@
+# The crate's src/lib.rs as it is, without its test module and README doc test.
+[package]
+name = "rs-a-di"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "di"

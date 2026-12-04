@@ -1,0 +1,41 @@
+# Which registration signature lets later features arrive without changing the signatures of
+# every crate? Three candidates, each a patched copy of the crate's src/lib.rs, with the editor
+# scenario (examples/editor.rs, one crate per module) written against each and grown in four
+# stages.
+#
+# - a:  the crate as it is (`a/di` is src/lib.rs without its test module): a mod crate writes
+#       `pub fn register(builder: &mut di::Builder, ..)`.
+# - h1: a copy of `a/di` with fallible and async constructors as additive methods and one erased
+#       error type, `di::Error`. No type parameter on `Builder`, `Registry` or `Cx`. Compiled and
+#       tested on its own; the scenario uses it through `b` and `c`.
+# - b:  `h1` plus identity for registration functions: a function item is a type, so
+#       `builder.include(mod_palette::register)` runs a registration once, and `require` and
+#       `disable` name a registration by its function.
+# - c:  `h1` plus a plugin trait: a mod crate exports a value whose type implements `di::Plugin`,
+#       and the app writes `builder.add(LoggerPlugin { .. })`.
+#
+# Stages, each a full copy of the scenario's crates so that `tools/changes.py` can diff them:
+#
+# - s0-base:     the editor scenario as it is today.
+# - s1-fallible: `mod-db` attaches a connection that can fail to open.
+# - s2-async:    `mod-fetch` attaches a dictionary that is loaded asynchronously.
+# - s3-shared:   `mod-palette` is a mod that `mod-logger` and `mod-statusbar` both depend on.
+# - s4-disable:  the app disables `mod-palette`.
+#
+# `probe` holds the tests of each di copy's behaviour, its panics and its error messages;
+# `fixtures` the uses that must not compile, each paired with a control; `measure` sizes,
+# allocations and timings. `tools/run-all.sh` runs everything.
+#
+# The [workspace] table keeps cargo from walking up to the repository root.
+[workspace]
+members = ["a/di", "h1/di", "b/di", "c/di", "support", "*/s*/*", "probe", "fixtures", "measure"]
+resolver = "3"
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[profile.release]
+debug = 1

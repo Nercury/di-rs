@@ -1,0 +1,10 @@
+# Candidate A plus fallible and async constructors as additive methods (H1).
+[package]
+name = "rs-h1-di"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "di"

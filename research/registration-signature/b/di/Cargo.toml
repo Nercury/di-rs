@@ -1,0 +1,10 @@
+# H1 plus identity of registration functions: include, require, disable.
+[package]
+name = "rs-b-di"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "di"

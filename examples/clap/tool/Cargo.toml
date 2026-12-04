@@ -1,0 +1,16 @@
+[package]
+name = "tool"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di.workspace = true
+clap.workspace = true
+tool-core.workspace = true
+feat-scratch.workspace = true
+feat-dry-run.workspace = true
+feat-telemetry.workspace = true
+feat-json.workspace = true
+feat-deploy.workspace = true

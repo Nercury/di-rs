@@ -1,0 +1,12 @@
+[package]
+name = "accounts"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di.workspace = true
+app-core.workspace = true
+db.workspace = true
+axum.workspace = true
+serde.workspace = true

@@ -1,0 +1,11 @@
+[package]
+name = "db"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di.workspace = true
+app-core.workspace = true
+serde.workspace = true
+tokio.workspace = true

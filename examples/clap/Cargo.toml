@@ -1,0 +1,31 @@
+# A command-line tool whose features come from separate crates, built on clap and `di`. What it
+# demonstrates and how to run it is in the crate docs of `tool` (tool/src/lib.rs). The
+# `[workspace]` table keeps cargo from walking up to the repository root.
+[workspace]
+members = [
+    "core",
+    "feat-scratch",
+    "feat-dry-run",
+    "feat-telemetry",
+    "feat-json",
+    "feat-deploy",
+    "tool",
+    "plain",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[workspace.dependencies]
+di = { path = "../.." }
+clap = { version = "4.6.10", features = ["derive"] }
+tool-core = { path = "core" }
+feat-scratch = { path = "feat-scratch" }
+feat-dry-run = { path = "feat-dry-run" }
+feat-telemetry = { path = "feat-telemetry" }
+feat-json = { path = "feat-json" }
+feat-deploy = { path = "feat-deploy" }

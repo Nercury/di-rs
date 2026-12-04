@@ -1,0 +1,11 @@
+[package]
+name = "feat-dry-run"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di.workspace = true
+clap.workspace = true
+tool-core.workspace = true

@@ -1,0 +1,11 @@
+[package]
+name = "plugin-theme"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di.workspace = true
+egui.workspace = true
+editor-core.workspace = true

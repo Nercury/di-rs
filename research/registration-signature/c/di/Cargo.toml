@@ -1,0 +1,15 @@
+# H1 plus the plugin trait: add, require, disable, replace.
+[package]
+name = "rs-c-di"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "di"
+
+[features]
+# Leaves out `impl Plugin for F: FnOnce(&mut Builder)`, to compare the diagnostics of `add` with
+# and without it (fixture `add_non_plugin_without_fn_plugins`).
+no_fn_plugins = []

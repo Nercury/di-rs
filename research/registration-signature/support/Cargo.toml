@@ -1,0 +1,9 @@
+# Scaffolding shared by the scenario's apps and async mods: a single-threaded executor and a
+# future that is pending once. Not a crate of the scenario; it stands for whatever executor an
+# app uses.
+[package]
+name = "support"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true

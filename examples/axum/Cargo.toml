@@ -1,0 +1,26 @@
+# An axum service whose features live in crates the core does not know. `server` is the app;
+# `cargo +stable run -p server` starts it and `cargo +stable test` drives it in-process.
+[workspace]
+resolver = "3"
+members = ["app-core", "db", "auth", "audit", "telemetry", "accounts", "server"]
+
+[workspace.package]
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+di = { path = "../.." }
+axum = "0.8.9"
+tokio = { version = "1.48", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-util = { version = "0.7.18", features = ["rt"] }
+tower = { version = "0.5.3", features = ["util"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+http-body-util = "0.1"
+
+app-core = { path = "app-core" }
+db = { path = "db" }
+auth = { path = "auth" }
+audit = { path = "audit" }
+telemetry = { path = "telemetry" }
+accounts = { path = "accounts" }

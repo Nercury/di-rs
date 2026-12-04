@@ -1,0 +1,10 @@
+[package]
+name = "plain-tool"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# The same tool without `di`, for comparison: no dependency on it.
+[dependencies]
+clap.workspace = true

@@ -1,0 +1,29 @@
+[workspace]
+members = [
+    "core",
+    "plugins/wordcount",
+    "plugins/autosave",
+    "plugins/find",
+    "plugins/theme",
+    "plugins/texttools",
+    "plugins/detach",
+    "app",
+]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[workspace.dependencies]
+di = { path = "../.." }
+egui = "0.37"
+eframe = "0.37"
+editor-core = { path = "core" }
+plugin-wordcount = { path = "plugins/wordcount" }
+plugin-autosave = { path = "plugins/autosave" }
+plugin-find = { path = "plugins/find" }
+plugin-theme = { path = "plugins/theme" }
+plugin-texttools = { path = "plugins/texttools" }
+plugin-detach = { path = "plugins/detach" }

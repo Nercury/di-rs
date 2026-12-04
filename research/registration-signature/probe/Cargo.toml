@@ -1,0 +1,36 @@
+# Behaviour, panics and messages of the candidates: H1's creates, errors and checks; what A does
+# with a shared registration; identity in B and C. `cargo test -p probe -- --nocapture` prints
+# every captured message.
+[package]
+name = "probe"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+di_a = { package = "rs-a-di", path = "../a/di" }
+di_h1 = { package = "rs-h1-di", path = "../h1/di" }
+di_b = { package = "rs-b-di", path = "../b/di" }
+di_c = { package = "rs-c-di", path = "../c/di" }
+support = { path = "../support" }
+a_core = { package = "a-s3-shared-core", path = "../a/s3-shared/core" }
+a_theme = { package = "a-s3-shared-mod-theme", path = "../a/s3-shared/mod-theme" }
+a_logger = { package = "a-s3-shared-mod-logger", path = "../a/s3-shared/mod-logger" }
+a_statusbar = { package = "a-s3-shared-mod-statusbar", path = "../a/s3-shared/mod-statusbar" }
+a_palette = { package = "a-s3-shared-mod-palette", path = "../a/s3-shared/mod-palette" }
+b_core = { package = "b-s4-disable-core", path = "../b/s4-disable/core" }
+b_theme = { package = "b-s4-disable-mod-theme", path = "../b/s4-disable/mod-theme" }
+b_logger = { package = "b-s4-disable-mod-logger", path = "../b/s4-disable/mod-logger" }
+b_statusbar = { package = "b-s4-disable-mod-statusbar", path = "../b/s4-disable/mod-statusbar" }
+b_clock = { package = "b-s4-disable-mod-clock", path = "../b/s4-disable/mod-clock" }
+b_db = { package = "b-s4-disable-mod-db", path = "../b/s4-disable/mod-db" }
+b_fetch = { package = "b-s4-disable-mod-fetch", path = "../b/s4-disable/mod-fetch" }
+b_palette = { package = "b-s4-disable-mod-palette", path = "../b/s4-disable/mod-palette" }
+c_core = { package = "c-s4-disable-core", path = "../c/s4-disable/core" }
+c_theme = { package = "c-s4-disable-mod-theme", path = "../c/s4-disable/mod-theme" }
+c_logger = { package = "c-s4-disable-mod-logger", path = "../c/s4-disable/mod-logger" }
+c_statusbar = { package = "c-s4-disable-mod-statusbar", path = "../c/s4-disable/mod-statusbar" }
+c_db = { package = "c-s4-disable-mod-db", path = "../c/s4-disable/mod-db" }
+c_fetch = { package = "c-s4-disable-mod-fetch", path = "../c/s4-disable/mod-fetch" }
+c_palette = { package = "c-s4-disable-mod-palette", path = "../c/s4-disable/mod-palette" }

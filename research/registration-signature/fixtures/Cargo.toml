@@ -1,0 +1,34 @@
+# Uses that must not compile, one cargo feature each. Without features the crate holds the control
+# form of every fixture and compiles; the feature named after a fixture switches that one to the
+# form the compiler must reject. `tools/run-all.sh` checks the control and every feature and
+# keeps the first error of each.
+#
+# By hand: `cargo +stable check -p fixtures` compiles;
+#          `cargo +stable check -p fixtures --features try_attach_string_error` shows one rejection.
+[package]
+name = "fixtures"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di_h1 = { package = "rs-h1-di", path = "../h1/di" }
+di_b = { package = "rs-b-di", path = "../b/di" }
+di_c = { package = "rs-c-di", path = "../c/di" }
+
+[features]
+# H1
+try_attach_string_error = []
+question_mark_in_attach = []
+create_async_send = []
+async_closure_rc_capture = []
+async_closure_to_attach = []
+async_closure_send_erasure = []
+# B
+include_registration_with_argument = []
+# C
+add_non_plugin = []
+add_non_plugin_without_fn_plugins = ["di_c/no_fn_plugins"]
+require_non_plugin = []
+plugin_register_by_reference = []
