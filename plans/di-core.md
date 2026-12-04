@@ -14,18 +14,22 @@ Replace di 0.2 one problem at a time. Each problem is explored in research build
 
 Step 1, a mod attached to one parent, is in the crate. [`reference/attach-design.md`](../reference/attach-design.md) has what it is, what was measured and verified, and its limits; [`reference/attach-candidates.md`](../reference/attach-candidates.md) has the four candidates it came from.
 
+The registration signature is decided and in the crate: plugin types (`builder.add(XPlugin { .. })` with `require`, `disable`, `replace`), no type parameters on `Builder`, `Registry` or `Cx`, fallible and async constructors as additive methods with one erased `di::Error`, and a compile-time rejection of `Result` and future children. [`reference/registration-signature.md`](../reference/registration-signature.md) has the measurements and how it landed.
+
+Which problem comes next is open (see [`tracking.md`](tracking.md)). The framework examples in `examples/` are where each next step gets checked.
+
 Small items step 1 left open:
 
 - [ ] A consuming accessor on `Children` (`into_mut` or similar), so that a function can return the parent and a child together and hold two children mutably at once. Today the limit is documented and pinned by the fixture `child_outlives_children`.
 - [ ] Whether `Registry` implements `UnwindSafe` and `RefUnwindSafe`. Until then a host wraps what it runs under `catch_unwind` in `AssertUnwindSafe`, as documented; the fixture `unwind_needs_assert` pins that.
 - [ ] Run the crate's tests on a 32-bit target and on a non-Windows target. No verifier has; the stack figures in the docs are stated for x86-64 Windows. Blocked on this machine with the Linux/wasm platform check in [`tracking.md`](tracking.md).
 - [ ] A home in the crate for the cost statements of its docs (a benchmark or an ignored test). Today they rest on the research harness.
-- [ ] Owner's calls: delete the 0.2 `.travis.yml`; add `.idea/` to `.gitignore` and drop `/target-install`; the keywords `di, dependency, injection`; `rust-version = 1.100` as a declared floor (the code passes on 1.88).
+- [ ] Owner's calls: delete the 0.2 `.travis.yml`; drop `/target-install` from `.gitignore`; the keywords `di, dependency, injection`; `rust-version = 1.100` as a declared floor (the code passes on 1.88).
 - [ ] Design questions that are documented as they behave today: whether a shared event that lends its own scope is acceptable use; whether one type may be both `Event` and `EventMut`.
 
-## Step 2 (next): several parents (a join)
+## Step 2: several parents (a join)
 
-A child that exists while one instance of each of its parents exists, like joining two streams. It builds on the crate as step 1 left it.
+A child that exists while one instance of each of its parents exists, like joining two streams. It builds on the crate as it is now. Whether it comes before the gaps the framework examples found is open.
 
 - The product is owned by the pair and dies when either parent dies, with no `Arc<Mutex<P>>`. Two routes ran on the four step-1 candidates and again on the combined design, unchanged (`research/attach-judging/evolution` and `final-evolution`); choose between them:
   - Two ordinary mods that share a weak index of live instances and a pair cell. Needs nothing new in di, and through hooks on the membership value the product takes part in the behaviour of both parents. But the older parent no longer drops in reverse construction order, dead cells accumulate until ids are added, the helper holds `Rc`, `RefCell` and `Weak`, and a type joined with itself is rejected by the rule of one value per type.

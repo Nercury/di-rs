@@ -1,6 +1,6 @@
 # Single-parent attach: the design in the crate, as built and verified
 
-The crate (`src/lib.rs`) holds step 1 of the new core: a mod attached to one parent. The design is the lean-erased skeleton with mod state lent by its owner through hooks kept in the registry; [`attach-candidates.md`](attach-candidates.md) records the four candidates it came from. It was first built and verified as a research build, [`research/attach`](../research/attach), and then moved into the crate with four decisions by the owner applied. This page records what was measured and verified on both, and what the probes for the later problems showed. The guarantees, the list of what is not checked, and the per-role rules are in the crate docs.
+The crate (`src/lib.rs`) holds step 1 of the new core: a mod attached to one parent. The design is the lean-erased skeleton with mod state lent by its owner through hooks kept in the registry; [`attach-candidates.md`](attach-candidates.md) records the four candidates it came from. It was first built and verified as a research build, [`research/attach`](../research/attach), and then moved into the crate with four decisions by the owner applied. This page records what was measured and verified on both, and what the probes for the later problems showed. Registration through plugin types and fallible and async constructors came later; [`registration-signature.md`](registration-signature.md) covers them. The guarantees, the list of what is not checked, and the per-role rules are in the crate docs.
 
 As of: 2026-11-28, Rust stable 1.100.0, x86_64-pc-windows-msvc. The verifiers' probes are in [`research/attach-judging`](../research/attach-judging): `final-*` against the research build, `crate-*` against the crate.
 
@@ -22,17 +22,21 @@ impl WindowOps for di::Scope<Window> {
     }
 }
 
-// a mod crate: one registration function
-pub fn register(builder: &mut di::Builder, sink: Option<Log>) {
-    builder
+// a mod crate: a plugin type
+pub struct LoggerPlugin { pub sink: Option<Log> }
+impl di::Plugin for LoggerPlugin {
+    fn register(self, builder: &mut di::Builder) {
+        let sink = self.sink;
+        builder
         .attach(move |_, _: &mut Window| Logger::new(sink.clone()))
         .on_mut::<Resized>(|_, _, logger, _| logger.resizes += 1)
         .on::<Render>(|_, _, logger, render| { let _ = write!(render.out, " resizes={}", logger.resizes); });
+    }
 }
 
 // the main crate
 let mut builder = di::Builder::new();
-mod_logger::register(&mut builder, None);
+builder.add(mod_logger::LoggerPlugin { sink: None });
 let registry = builder.build();              // locked: Registry has no registering method
 let cx = registry.cx();                      // Copy: (&Registry, depth)
 let mut window = open_window(cx, "main");    // di::Scope<Window>

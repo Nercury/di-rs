@@ -6,10 +6,21 @@ Constraints for the implementation: no `unsafe`. Injection pays only for what it
 
 This file lists only work that is not done. Finished work lives in code, in `reference/` (start at [`reference/README.md`](../reference/README.md)), or in git history.
 
+## Where things stand
+
+- The crate (0.3.0, unreleased) holds the new core: mods attached to one parent, registered through plugin types, with fallible and async constructors as additive methods. [`reference/attach-design.md`](../reference/attach-design.md) and [`reference/registration-signature.md`](../reference/registration-signature.md) describe it; the crate docs in `src/lib.rs` are the API reference.
+- `examples/axum`, `examples/bevy`, `examples/egui` and `examples/clap` use the crate inside real frameworks. They are the testbed: the owner wants the library shaped by use cases found there, not by onboarding work. [`reference/use-cases.md`](../reference/use-cases.md) records what helped, what did not, and the gaps. Every new step should be tried against these examples.
+- Committed and pushed up to "Add onboarding research and update the plans" (2026-12-04).
+
 ## Now: DI core, one problem at a time
 
-- [ ] Decide what comes after the signature from the framework findings (`reference/use-cases.md`): the gaps all four examples hit and that remain are reaching other scopes' state, scopes that cross threads, and order and identity for single contributions.
-- [ ] Step 2: a mod attached to several parents (a join), plus the small items step 1 left open → [`di-core.md`](di-core.md)
+- [ ] **Next decision (owner's call): which gap to take next.** The framework findings, with the gaps all four examples still hit:
+  - hooks that reach further: a hook reads a sibling mod's child or another scope's state (a request's unit of work reaching the app-level value, a document reaching the workbench), and emits on its own scope (egui, clap). Likely additive as further hook kinds (untested);
+  - scopes that cross threads: held across `.await` in axum (needs `Send`), stored in Bevy components and egui deferred viewports (need `Send + Sync` when the children are);
+  - order and identity for single contributions: before/after constraints, disabling one hook or patch rather than a whole plugin.
+  Also seen in two or three examples: teardown that needs the parent (a child's `Drop` gets nothing), collecting several constructor failures into one report, an owned registry handle, an optional child that stores nothing for `None`. Step 2 (joins) closes none of the framework gaps; it serves the bundle-bridge vision.
+- [ ] Step 2: a mod attached to several parents (a join); the order against the gaps above is open → [`di-core.md`](di-core.md)
+- [ ] Small items step 1 left open → [`di-core.md`](di-core.md)
 - [ ] Later problems (threads, errors, async, other dependencies, extension points, registration) → [`di-core.md`](di-core.md)
 - [ ] Onboarding for developers from other ecosystems, on hold until the use cases are clear: identity, front page, migration guides, doc aliases, first release → [`onboarding.md`](onboarding.md)
 
