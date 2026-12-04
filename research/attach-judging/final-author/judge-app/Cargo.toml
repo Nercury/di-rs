@@ -1,0 +1,22 @@
+[package]
+name = "judge-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+default-run = "judge-app"
+
+[dependencies]
+di = { path = "../../../attach/di" }
+editor-core = { path = "../../../attach/core" }
+mod-theme = { path = "../../../attach/mod-theme" }
+mod-logger = { path = "../../../attach/mod-logger" }
+mod-statusbar = { path = "../../../attach/mod-statusbar" }
+mod-clock = { path = "../../../attach/mod-clock" }
+mod-autosave = { path = "../mod-autosave" }
+mod-backup = { path = "../mod-backup" }
+ext-repaint = { path = "../variant-exclusive/ext-repaint" }
+mod-autosave-plain = { path = "../variant-exclusive/mod-autosave-plain" }
+mod-backup-plain = { path = "../variant-exclusive/mod-backup-plain" }
+# Only its library: the counting allocator of the build under test.
+measure = { path = "../../../attach/measure", default-features = false }

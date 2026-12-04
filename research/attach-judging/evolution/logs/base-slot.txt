@@ -1,0 +1,21 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling di v0.1.0 (research/attach-judging/evolution\attach-embedded-slot\di)
+   Compiling sketches v0.1.0 (research/attach-judging/evolution\attach-embedded-slot\sketches)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.62s
+     Running unittests src\lib.rs (target\debug\build\sketches/1c8b91adfa9bd36d\out\sketches-1c8b91adfa9bd36d.exe)
+
+running 2 tests
+test join::tests::a_product_lives_while_both_parents_live ... ok
+test threads::tests::a_parent_with_a_send_contract_is_used_and_dropped_on_another_thread ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sketches
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

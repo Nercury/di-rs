@@ -1,0 +1,20 @@
+[package]
+name = "fixtures"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../attach/di" }
+editor-core = { path = "../../../attach/core" }
+
+# Each feature switches one fixture from its control form, which compiles, to the form the
+# compiler must reject. `run-probes.sh` checks the crate without features and with each one.
+[features]
+attached_kept_across_attach = []
+emit_in_constructor = []
+hook_keeps_cx = []
+hook_keeps_args = []
+scope_by_hand = []
+constructor_keeps_cx = []
+registry_to_thread = []

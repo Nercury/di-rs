@@ -1,0 +1,23 @@
+# Decision 1 at run time: one locked registry shared by threads, each with scopes of its own.
+#
+#   cargo +stable test -p threads                  islands, by reference, through an Arc, in a static
+#   cargo +stable build --release -p threads       then target/release/threads.exe, see its docs
+[package]
+name = "threads"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# Every allocation of `threads.exe` on cache lines of its own, see the docs of the binary. Build
+# it into a target directory of its own: --features lines --target-dir target/lines.
+lines = []
+
+[dependencies]
+di = { path = "../../../.." }
+editor-core = { path = "../scenario/core" }
+mod-theme = { path = "../scenario/mod-theme" }
+mod-logger = { path = "../scenario/mod-logger" }
+mod-statusbar = { path = "../scenario/mod-statusbar" }
+mod-clock = { path = "../scenario/mod-clock" }

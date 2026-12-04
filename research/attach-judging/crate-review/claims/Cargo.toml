@@ -1,0 +1,10 @@
+# Docs against behaviour: every guarantee, every "not checked" statement and the statements of
+# the roles section of the crate docs, as tests (tests/) and as measuring programs (src/bin).
+[package]
+name = "claims"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di.workspace = true

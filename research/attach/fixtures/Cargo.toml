@@ -1,0 +1,29 @@
+[package]
+name = "fixtures"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../di" }
+editor-core = { path = "../core" }
+
+# Each feature switches one fixture of the library from its control form, which compiles, to the
+# form the compiler must reject. The `app` builds both and compares.
+[features]
+register_after_lock = []
+builder_after_lock = []
+wrong_parent_hook = []
+wrong_parent_emit = []
+missing_parent_annotation = []
+hook_in_variable = []
+shared_hook_mutates = []
+exclusive_through_shared = []
+foreign_emit = []
+child_borrows_parent = []
+scope_is_not_send = []
+wrong_event_kind = []
+shared_hook_state = []
+borrowed_parent = []
+stray_semicolon = []

@@ -1,0 +1,15 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests\space_join.rs (target\debug\build\evo/6f604535249731c6\out\space_join-6f604535249731c6.exe)
+
+running 2 tests
+test s1_join_with_mut_access_to_both_parents ... 
+thread 's1_join_with_mut_access_to_both_parents' (604) panicked at evo\tests\space_join.rs:54:13:
+the join constructor failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+S1 lean-erased: removing the room: ["end hall/bob", "drop room-child", "room hall dropped"]
+ok
+test s2_hooks_installed_by_products_outlive_them ... S2 lean-erased: 1000 tabs came and went; one render ran 1000 dead hooks and shows "main 800x600 light"
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,10 @@
+# The base crate of the editor scenario: research/attach/core, ported to the crate.
+[package]
+name = "editor-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../../.." }

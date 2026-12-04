@@ -1,0 +1,35 @@
+    Checking evo-fail v0.1.0 (research/attach-judging/evolution\lean-try\evo-fail)
+error[E0308]: mismatched types
+ --> evo-fail\src\bin\fallible_app_old_mods.rs:8:25
+  |
+8 |     mod_theme::register(&mut builder);
+  |     ------------------- ^^^^^^^^^^^^ expected `&mut Builder`, found `&mut Builder<AppError>`
+  |     |
+  |     arguments to this function are incorrect
+  |
+  = note: expected mutable reference `&mut Builder<!>`
+             found mutable reference `&mut Builder<AppError>`
+note: function defined here
+ --> mod-theme\src\lib.rs:7:8
+  |
+7 | pub fn register(builder: &mut di::Builder) {
+  |        ^^^^^^^^
+
+error[E0308]: mismatched types
+   --> evo-fail\src\bin\fallible_app_old_mods.rs:10:31
+    |
+ 10 |     let _ = core::open_window(registry.cx(), "main");
+    |             ----------------- ^^^^^^^^^^^^^ expected `Cx<'_>`, found `Cx<'_, AppError>`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected struct `Cx<'_, !>`
+               found struct `Cx<'_, AppError>`
+note: function defined here
+   --> core\src\lib.rs:106:8
+    |
+106 | pub fn open_window(cx: Cx<'_>, title: &str) -> Scope<Window> {
+    |        ^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `evo-fail` (bin "fallible_app_old_mods") due to 2 previous errors

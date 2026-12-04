@@ -1,0 +1,16 @@
+[package]
+name = "audit-slot"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+di = { path = "../attach-embedded-slot/di" }
+core = { path = "../attach-embedded-slot/core" }
+mod-theme = { path = "../attach-embedded-slot/mod-theme" }
+mod-logger = { path = "../attach-embedded-slot/mod-logger" }
+mod-statusbar = { path = "../attach-embedded-slot/mod-statusbar" }
+mod-clock = { path = "../attach-embedded-slot/mod-clock" }
+plain = { path = "../attach-embedded-slot/plain" }

@@ -1,0 +1,30 @@
+[package]
+name = "measure"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+default-run = "measure"
+
+[features]
+default = ["harness"]
+# The binaries measure the scenario crates. The library, which is the counting allocator and the
+# timing loop, depends on none of them, so `app` uses it without this feature.
+harness = ["dep:di", "dep:core", "dep:mod-theme", "dep:mod-logger", "dep:mod-statusbar", "dep:mod-clock"]
+
+[dependencies]
+di = { path = "../di", optional = true }
+core = { path = "../core", optional = true }
+mod-theme = { path = "../mod-theme", optional = true }
+mod-logger = { path = "../mod-logger", optional = true }
+mod-statusbar = { path = "../mod-statusbar", optional = true }
+mod-clock = { path = "../mod-clock", optional = true }
+
+[[bin]]
+name = "measure"
+path = "src/main.rs"
+required-features = ["harness"]
+
+[[bin]]
+name = "variants"
+path = "src/bin/variants/main.rs"
+required-features = ["harness"]

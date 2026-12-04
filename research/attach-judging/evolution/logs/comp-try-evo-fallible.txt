@@ -1,0 +1,10 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running tests\fallible.rs (target\debug\build\evo/73c9a9f9deb4c34d\out\fallible-73c9a9f9deb4c34d.exe)
+
+running 2 tests
+test f0_infallible_users_are_untouched ... ok
+test f1_fallible_component_two_levels_down ... F1 components: error = Err(Clock(NoTimeSource)); rollback = ["drop logger"]
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,35 @@
+//! A mod of `StatusBar`, which `mod-statusbar` attaches to windows: adds the `clock` segment and
+//! attaches a [`Clock`] to the status bar. A mod of a mod; `mod-statusbar` does not know it.
+
+#![forbid(unsafe_code)]
+
+use editor_core::Log;
+use mod_statusbar::StatusBar;
+
+pub struct Clock {
+    pub ticks: u64,
+    /// Test scaffolding: receives `clock dropped`.
+    dropped: Option<Log>,
+}
+
+impl Clock {
+    /// `dropped` is test scaffolding.
+    pub fn new(dropped: Option<Log>) -> Clock {
+        Clock { ticks: 0, dropped }
+    }
+}
+
+impl Drop for Clock {
+    fn drop(&mut self) {
+        if let Some(log) = &self.dropped {
+            log.push("clock dropped");
+        }
+    }
+}
+
+pub fn register(builder: &mut impl registrar::Registrar, dropped: Option<Log>) {
+    builder.attach(move |_, bar: &mut StatusBar| {
+        bar.segments.push("clock".to_string());
+        Clock::new(dropped.clone())
+    });
+}

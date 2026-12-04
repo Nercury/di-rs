@@ -1,0 +1,15 @@
+[package]
+name = "judge-app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di.workspace = true
+core.workspace = true
+mod-theme.workspace = true
+mod-logger.workspace = true
+mod-statusbar.workspace = true
+mod-clock.workspace = true
+mod-autosave.workspace = true
+mod-backup.workspace = true

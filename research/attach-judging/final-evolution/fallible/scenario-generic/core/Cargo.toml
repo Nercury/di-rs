@@ -1,0 +1,13 @@
+# A copy of research/attach/core with the changes that let an app with fallible constructors
+# (`di::Builder<AppError>`) use it. `run-all.sh` prints the diff against the build under test.
+[package]
+name = "generic-core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "editor_core"
+
+[dependencies]
+di = { package = "di-fallible", path = "../../di" }

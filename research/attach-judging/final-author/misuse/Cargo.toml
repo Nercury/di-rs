@@ -1,0 +1,40 @@
+[package]
+name = "misuse"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../attach/di" }
+editor-core = { path = "../../../attach/core" }
+mod-theme = { path = "../../../attach/mod-theme" }
+mod-logger = { path = "../../../attach/mod-logger" }
+mod-statusbar = { path = "../../../attach/mod-statusbar" }
+mod-clock = { path = "../../../attach/mod-clock" }
+mod-autosave = { path = "../mod-autosave" }
+mod-backup = { path = "../mod-backup" }
+
+# The library holds the mistakes the compiler stops, one module each: without features every
+# module is in its control form and the crate compiles; the feature named after a module switches
+# it to the mistake. The binaries in src/bin are the mistakes that compile: each one runs and
+# prints what happened. `run.sh` checks all of them and keeps the transcripts under target/.
+[features]
+no_parent_type = []
+parent_by_value = []
+wrong_parent_event = []
+wrong_event_kind = []
+event_not_named = []
+hook_wrong_arity = []
+shared_hook_plain_state = []
+shared_hook_wants_mut_scope = []
+hook_keeps_own_state = []
+constructor_moves_capture = []
+forgot_cx_create_emits = []
+late_registration = []
+no_trait_import = []
+forgot_cx_argument = []
+bare_parent_behaviour = []
+sibling_in_hook = []
+foreign_emit_of_mod_event = []
+display_for_scope = []

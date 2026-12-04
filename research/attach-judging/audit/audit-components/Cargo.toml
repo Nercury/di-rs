@@ -1,0 +1,15 @@
+[package]
+name = "audit-components"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+di = { path = "../attach-components/di" }
+editor-core = { path = "../attach-components/core" }
+mod-theme = { path = "../attach-components/mod-theme" }
+mod-logger = { path = "../attach-components/mod-logger" }
+mod-statusbar = { path = "../attach-components/mod-statusbar" }
+mod-clock = { path = "../attach-components/mod-clock" }

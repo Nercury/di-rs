@@ -1,0 +1,11 @@
+# A copy of research/attach/mod-theme that publishes a key for its pure patch (+4 -1 lines;
+# `run-all.sh` prints the diff): what a mod crate does so that the app can disable or replace it.
+[package]
+name = "keyed-mod-theme"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { package = "di-keys", path = "../di" }
+editor-core = { package = "keys-core", path = "../scenario/core" }

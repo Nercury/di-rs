@@ -1,0 +1,16 @@
+# A copy of research/attach/mod-theme written against the registration and context traits of
+# ../../registrar instead of `di::Builder` and `di::Cx<'_>`: what the crate would look like if
+# those traits were in step 1. `run-all.sh` prints the diff against the build under test.
+[package]
+name = "trait-mod-theme"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "mod_theme"
+
+[dependencies]
+di = { package = "di-fallible", path = "../../di" }
+registrar = { path = "../../registrar" }
+editor-core = { package = "trait-core", path = "../core" }

@@ -1,0 +1,29 @@
+   Compiling evo v0.1.0 (research/attach-judging/evolution\attach-lean-erased\evo)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.59s
+     Running tests\join.rs (target\debug\build\evo/e6707f30033bc24f\out\join-e6707f30033bc24f.exe)
+
+running 7 tests
+test j1_lifecycle ... ok
+test j2_drop_order_of_the_older_parent ... J2 lean-erased drop order of the older parent: ["drop r2 (registered after the join)", "end hall/ann", "drop r1 (registered before the join)"]
+ok
+test j3_panic_in_a_product_constructor ... 
+thread 'j3_panic_in_a_product_constructor' (38344) panicked at evo\tests\join.rs:112:17:
+the product constructor failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+J3 lean-erased guard first: log=["begin hall/bomb", "end hall/bomb"] hall=Some(0) den=Some(0)
+
+thread 'j3_panic_in_a_product_constructor' (38344) panicked at evo\tests\join.rs:112:17:
+the product constructor failed
+J3 lean-erased sketch order (guard last): log=["begin hall/bomb"] hall=Some(1) den=Some(0)
+ok
+test j4_garbage_in_a_long_lived_parent ... J4 lean-erased: live products=0 cells held=10000
+ok
+test j5_self_join ... J5 lean-erased self-join pairs: ["pair x+x", "pair y+x", "pair x+y", "pair y+y"]
+ok
+test j6_reentrant_create_in_a_product_constructor ... J6 lean-erased guard_first=true: ["begin hall/ann", "begin annex/ann"]
+J6 lean-erased guard_first=false: ["begin hall/ann"]
+ok
+test j7_types_outside_the_join ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

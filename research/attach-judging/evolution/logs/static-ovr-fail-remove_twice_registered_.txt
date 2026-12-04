@@ -1,0 +1,18 @@
+    Checking evo-fail v0.1.0 (research/attach-judging/evolution\static-ovr\evo-fail)
+error[E0283]: type annotations needed
+ --> evo-fail\src\bin\remove_twice_registered.rs:8:69
+  |
+8 |     let (_theme, _registry) = registry.without::<Window, DarkTheme, _>();
+  |                                        -------                      ^ cannot infer type of the type parameter `I` declared on the method `without`
+  |                                        |
+  |                                        type must be known at this point
+  |
+  = note: multiple `impl`s satisfying `(DarkTheme, (DarkTheme, ())): Pluck<DarkTheme, _>` found in the `di` crate:
+          - impl<M, Head, Rest, I> Pluck<M, There<I>> for (Head, Rest)
+            where Rest: Pluck<M, I>;
+          - impl<M, Rest> Pluck<M, Here> for (M, Rest);
+  = note: cannot satisfy `<(DarkTheme, (DarkTheme, ())) as Pluck<DarkTheme, _>>::Out == _`
+  = note: required for `(Slot<Window, (DarkTheme, (DarkTheme, ()))>, ())` to implement `Remove<Window, DarkTheme, (Here, _)>`
+
+For more information about this error, try `rustc --explain E0283`.
+error: could not compile `evo-fail` (bin "remove_twice_registered") due to 1 previous error

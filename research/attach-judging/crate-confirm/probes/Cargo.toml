@@ -1,0 +1,16 @@
+# New probes of the confirmation round. The scenario crates are the ones of ../../crate-audit,
+# read only: the same types and sizes as the rows that are re-measured.
+[package]
+name = "confirm-probes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../.." }
+editor-core = { path = "../../crate-audit/scenario/core" }
+mod-theme = { path = "../../crate-audit/scenario/mod-theme" }
+mod-logger = { path = "../../crate-audit/scenario/mod-logger" }
+mod-statusbar = { path = "../../crate-audit/scenario/mod-statusbar" }
+mod-clock = { path = "../../crate-audit/scenario/mod-clock" }

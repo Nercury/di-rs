@@ -1,0 +1,32 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running `target\release\measure.exe`
+INFO started through cargo: on the machine this was written on, timings with allocations taken that way come out up to three times too high (see measure::launch). For timings run research/attach-judging/audit\attach-lean-erased\target\release\measure.exe itself
+INFO measuring in a second process, started through `cmd /c start` at high priority and pinned to the processors of mask FF, the fast ones among 24 (set MEASURE_SETTLED=1 to measure in this process)
+RESULT m0 allocs=0 bytes=0 ns=15.9
+SPREAD m0 best=15.9 median=15.9 worst=15.9 spread=0.3% attempts=4 UNRELIABLE: 7 of 7 runs were taken while the calibration was slow (multiplications x1.02, allocations x1.38)
+INFO m0 create: 0 alloc of sizes [], 0 realloc; drop: 1 free, one of them the title
+RESULT m1 allocs=0 bytes=0 ns=18.3
+SPREAD m1 best=18.3 median=18.3 worst=18.3 spread=0.3% attempts=4 UNRELIABLE: 7 of 7 runs were taken while the calibration was slow (multiplications x1.03, allocations x1.41)
+INFO m1 create: 0 alloc of sizes [], 0 realloc; drop: 1 free, one of them the title
+RESULT m2 allocs=6 bytes=200 ns=146.5
+SPREAD m2 best=146.5 median=147.2 worst=147.8 spread=0.8% attempts=4 UNRELIABLE: 7 of 7 runs were taken while the calibration was slow (multiplications x1.03, allocations x1.38)
+INFO m2 create: 6 alloc of sizes [24, 8, 64, 8, 64, 32], 0 realloc; drop: 7 free, one of them the title
+RESULT m3 allocs=7 bytes=293 ns=304.5
+SPREAD m3 best=304.5 median=305.0 worst=306.0 spread=0.5% attempts=4 UNRELIABLE: 7 of 7 runs were taken while the calibration was slow (multiplications x1.02, allocations x1.35)
+INFO m3 create: 7 alloc of sizes [5, 96, 32, 64, 8, 64, 24], 0 realloc; drop: 8 free, one of them the title
+RESULT m4 allocs=12 bytes=429 ns=595.4
+SPREAD m4 best=595.4 median=596.6 worst=598.1 spread=0.5% attempts=4 UNRELIABLE: 7 of 7 runs were taken while the calibration was slow (multiplications x1.02, allocations x1.33)
+INFO m4 create: 12 alloc of sizes [24, 8, 64, 8, 64, 32, 5, 96, 32, 64, 8, 24], 0 realloc; drop: 13 free, one of them the title
+RESULT plain allocs=2 bytes=101 ns=63.2
+SPREAD plain best=63.2 median=63.2 worst=63.5 spread=0.5% attempts=4 UNRELIABLE: 7 of 7 runs were taken while the calibration was slow (multiplications x1.05, allocations x1.44)
+INFO plain create: 2 alloc of sizes [5, 96], 0 realloc; drop: 3 free, one of them the title
+INFO window alone (moved, then dropped): ns=13.1
+INFO create+drop with an empty registry: ns=16.0
+RESULT size handle_bytes=112 window_bytes=96
+RESULT registration allocs=10 bytes=776
+INFO registration: 10 alloc of sizes [148, 148, 24, 64, 8, 8, 280, 8, 24, 64], 0 realloc, 2 free (the builder's duplicate check: its table grew once, and is dropped by build)
+RESULT use plain_ns=47.1 di_ns=53.9
+SPREAD use-plain best=47.1 median=47.2 worst=48.0 spread=1.9% attempts=1
+SPREAD use-di best=53.9 median=54.0 worst=54.7 spread=1.4% attempts=1
+INFO use renders: plain `main 640x480 dark resizes=7471104 status[clock]`, di `main 640x480 dark resizes=7471104 status[clock]`
+INFO calibration: fastest pass 179 us (100000 multiplications 78 us, 4800 allocation pairs 20.2 ns each); 168 run(s) discarded and repeated because a pass took more than 1.15 times that before or after the run; WARNING: the first results were taken when the fastest pass was 239 us, so in a slower state: run again

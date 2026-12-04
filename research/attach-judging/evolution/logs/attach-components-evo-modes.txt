@@ -1,0 +1,11 @@
+   Compiling evo v0.0.0 (research/attach-judging/evolution\attach-components\evo)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.50s
+     Running tests\modes.rs (target\debug\build\evo/bba22b2afeb43b69\out\modes-bba22b2afeb43b69.exe)
+
+running 2 tests
+test t1_one_plain_struct_mod_serves_both_modes ... ok
+test t2_layout_and_what_local_pays ... MODES components: size_of Scope<Window, Local>=40 Scope<Window, Shared>=40 Registry<Local>=48 Registry<Shared>=48
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

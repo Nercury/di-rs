@@ -1,0 +1,15 @@
+# The UNCHANGED scenario crates of research/attach compiled against `di-islands` (the copy whose
+# registry stores `Send + Sync` closures). Every `[lib] path` points at the source file in the
+# build under test; only the manifests are here.
+#
+# This is its own workspace because three of the five are expected NOT to compile: their
+# registration closures capture the scenario's test sink, an `Rc`. `run-all.sh` checks each
+# package and records which fail and why.
+[workspace]
+members = ["core", "mod-theme", "mod-logger", "mod-statusbar", "mod-clock", "di-tests"]
+resolver = "3"
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+publish = false

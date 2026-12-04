@@ -1,0 +1,3 @@
+    Checking evo v0.1.0 (research/attach-judging/evolution\attach-static\evo)
+    Checking evo-fail v0.1.0 (research/attach-judging/evolution\attach-static\evo-fail)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.25s

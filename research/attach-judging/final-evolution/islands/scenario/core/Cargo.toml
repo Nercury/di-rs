@@ -1,0 +1,11 @@
+[package]
+name = "editor-core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+path = "../../../../../attach/core/src/lib.rs"
+
+[dependencies]
+di = { package = "di-islands", path = "../../di" }

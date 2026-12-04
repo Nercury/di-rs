@@ -1,0 +1,41 @@
+    Checking evo-fail v0.1.0 (research/attach-judging/evolution\attach-lean-erased\evo-fail)
+error[E0277]: the trait bound `Ctor<_, _>: CtorOf<M, _>` is not satisfied
+   --> evo-fail\src\bin\generic_attach.rs:6:20
+    |
+  6 |     builder.attach(|_, number: &mut u32| *number += 1);
+    |             ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `CtorOf<M, _>` is not implemented for `Ctor<_, _>`
+    |             |
+    |             required by a bound introduced by this call
+    |
+note: required by a bound in `evo_threads::Builder::<M>::attach`
+   --> evo-threads\src\lib.rs:247:21
+    |
+237 | impl<M: Mode> Builder<M> {
+...
+242 |     pub fn attach<P, C, F>(&mut self, constructor: F)
+...
+247 |         Ctor<F, C>: CtorOf<M, P>,
+    |                     ^^^^^^^^^^^^ required by this bound in `Builder::<M>::attach`
+
+error[E0277]: the trait bound `(): ChildOf<M>` is not satisfied
+   --> evo-fail\src\bin\generic_attach.rs:6:13
+    |
+  6 |     builder.attach(|_, number: &mut u32| *number += 1);
+    |             ^^^^^^ the trait `ChildOf<M>` is not implemented for `()`
+    |
+note: required by a bound in `evo_threads::Builder::<M>::attach`
+   --> evo-threads\src\lib.rs:245:12
+    |
+237 | impl<M: Mode> Builder<M> {
+...
+242 |     pub fn attach<P, C, F>(&mut self, constructor: F)
+...
+245 |         C: ChildOf<M>,
+    |            ^^^^^^^^^^ required by this bound in `Builder::<M>::attach`
+help: consider introducing a `where` clause, but there might be an alternative better way to express this requirement
+    |
+  5 | pub fn register<M: Mode>(builder: &mut Builder<M>) where (): ChildOf<M> {
+    |                                                    ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `evo-fail` (bin "generic_attach") due to 2 previous errors

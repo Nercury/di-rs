@@ -1,0 +1,10 @@
+   Compiling evo v0.1.0 (research/attach-judging/evolution\attach-static\evo)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.36s
+     Running tests\threads.rs (target\debug\build\evo/427e5a4b24654bd4\out\threads-427e5a4b24654bd4.exe)
+
+running 2 tests
+test t1_shared_registry_with_islands_that_are_not_send ... ok
+test t2_scenario_registry_is_usable_single_threaded ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

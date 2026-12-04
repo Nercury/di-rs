@@ -1,0 +1,12 @@
+# A copy of research/attach/di with `Send + Sync` added to what the registry stores (ten places,
+# nothing else): the smallest change that lets several threads share one locked registry.
+# `run-all.sh` prints the diff against the build under test.
+[package]
+name = "di-islands"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "di"

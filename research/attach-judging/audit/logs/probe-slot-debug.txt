@@ -1,0 +1,15 @@
+PROBE embedded-slot p1a panic-in-constructor OK: drops ["second", "first", "parent"], live after 0
+PROBE embedded-slot p1b registry-usable-after-1001-panics OK: children 4, drops ["never", "third", "second", "first", "parent"], live 0
+PROBE embedded-slot p1c nested-panic OK: drops ["inner-child-1", "inner", "outer-child-1", "outer"], live 0
+PROBE embedded-slot p1e nesting-counter-restored OK: Ok("127 nested builds ok")
+PROBE embedded-slot p2 child-drop-panics OK: drops ["fourth", "third-bomb", "second", "first", "parent"], live 0
+PROBE embedded-slot p2b child-drop-panics-in-clear OK: drops ["fourth", "third-bomb", "second", "first"], live 1, mods left 0
+PROBE embedded-slot p3 parent-with-Drop-impl HAZARD: drops ["parent (its Drop impl)", "child"]: the parent's Drop runs while its mods are alive unless it clears the slot itself
+PROBE embedded-slot p4 swap-slots-of-two-parents HOLE: compiles and runs (Host::slot is public): parent `a` now carries the mod built for `b`
+PROBE embedded-slot p4b constructor-clears-earlier-mods HOLE: mods left after build: 0, dropped during build: ["first"]
+PROBE embedded-slot p4c mod-replaces-parent-with-built-one HOLE: window `replacement` has 2 mods (one logger registered); renders `[replacement] 800x600 light resizes=0 resizes=0`
+PROBE embedded-slot p5a one-closure-expression-three-captures REJECTED: Err("di: `probe::p5::{{closure}}::{{closure}}` is already registered as a mod of `probe::Named`")
+PROBE embedded-slot p5b two-functions-as-fn-pointers REJECTED: Err("di: `fn(&'_ di::registry::Registry, &'_ mut probe::Named) -> u32` is already registered as a mod of `probe::Named`")
+PROBE embedded-slot p5c two-function-items ACCEPTED: Ok(2)
+PROBE embedded-slot p5d same-registration-twice REJECTED: Err("di: `mod_theme::register::{{closure}}` is already registered as a mod of `editor_core::Window`")
+PROBE embedded-slot p6 register-while-parent-alive ACCEPTED-SILENTLY: the window that was alive: theme Light, 0 mods, renders `[early] 800x600 light`; a new one: theme Dark, 1 mods

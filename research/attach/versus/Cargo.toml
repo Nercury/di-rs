@@ -1,0 +1,37 @@
+# This build against `attach-components`, the candidate whose use-time cost was the target to
+# beat, measured in one process by one harness. What it shows and how to run it is in the crate
+# docs (src/main.rs).
+#
+# A workspace of its own, so that the main workspace in the directory above depends on nothing
+# outside itself: this one needs the sibling directory `research/attach-components`.
+[workspace]
+resolver = "3"
+
+[package]
+name = "versus"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+default-run = "versus"
+
+[dependencies]
+# The timing loop, the counting allocator and the pinned start of this build's harness.
+measure = { path = "../measure", default-features = false }
+
+# This build and its scenario crates (packages at version 0.1.0).
+di = { path = "../di" }
+editor-core = { path = "../core" }
+mod-theme = { path = "../mod-theme" }
+mod-logger = { path = "../mod-logger" }
+mod-statusbar = { path = "../mod-statusbar" }
+mod-clock = { path = "../mod-clock" }
+
+# The candidate and its scenario crates. Their packages have the same names at version 0.0.0,
+# which is what lets one program link both sets.
+components-di = { package = "di", path = "../../attach-components/di" }
+components-core = { package = "editor-core", path = "../../attach-components/core" }
+components-mod-theme = { package = "mod-theme", path = "../../attach-components/mod-theme" }
+components-mod-logger = { package = "mod-logger", path = "../../attach-components/mod-logger" }
+components-mod-statusbar = { package = "mod-statusbar", path = "../../attach-components/mod-statusbar" }
+components-mod-clock = { package = "mod-clock", path = "../../attach-components/mod-clock" }

@@ -1,0 +1,8 @@
+[package]
+name = "di-mode"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]

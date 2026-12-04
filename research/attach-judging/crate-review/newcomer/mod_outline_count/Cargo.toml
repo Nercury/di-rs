@@ -1,0 +1,9 @@
+[package]
+name = "mod_outline_count"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di.workspace = true
+mod_outline.workspace = true

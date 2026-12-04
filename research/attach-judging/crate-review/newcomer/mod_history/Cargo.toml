@@ -1,0 +1,9 @@
+[package]
+name = "mod_history"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di.workspace = true
+notes_core.workspace = true

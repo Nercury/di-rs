@@ -1,0 +1,14 @@
+# The build's own behaviour tests (research/attach/di/tests/behaviour.rs, unchanged) against
+# `di-islands`. Expected not to compile: the tests capture `Rc` traces in registered closures.
+[package]
+name = "di-tests"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[test]]
+name = "behaviour"
+path = "../../../../../attach/di/tests/behaviour.rs"
+
+[dev-dependencies]
+di = { package = "di-islands", path = "../../di" }

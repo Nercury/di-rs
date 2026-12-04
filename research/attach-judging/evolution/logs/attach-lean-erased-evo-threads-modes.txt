@@ -1,0 +1,22 @@
+warning: field `resizes` is never read
+   --> evo-threads\tests\modes.rs:105:13
+    |
+104 |     pub struct Logger {
+    |                ------ field in this struct
+105 |         pub resizes: Arc<AtomicU32>,
+    |             ^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `evo-threads` (test "modes") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests\modes.rs (target\debug\build\evo-threads/bd1872194a45906c\out\modes-bd1872194a45906c.exe)
+
+running 4 tests
+test t1_islands_registry_is_shared_and_children_need_not_be_send ... ok
+test t2_one_registration_function_serves_every_mode ... ok
+test t3_a_sendable_window_needs_send_hooks_and_arc_state ... ok
+test t4_islands_keep_rc_state_and_plain_hooks ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

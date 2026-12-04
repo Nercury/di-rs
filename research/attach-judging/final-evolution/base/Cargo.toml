@@ -1,0 +1,16 @@
+# Probes on the UNCHANGED build under test (research/attach): nothing here patches di.
+[package]
+name = "evo-base"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../attach/di" }
+
+[dev-dependencies]
+# The design-independent arena with a pair table from the earlier evolution probes.
+space = { path = "../../evolution/space" }
+# The same arena with one addition: a callback that ends a product with both parents at hand.
+space-undo = { path = "../space-undo" }

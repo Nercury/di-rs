@@ -1,0 +1,483 @@
+START spin1 at 15:57:35
+RUN pass=0 candidate=lean mode=--sys priming=48 try=0 affinity=C0 extra=--spin at 15:57:35
+AUDITHEAP lean-erased sys priming=48 pair_ns_by_size 8:42.1 16:41.3 24:41.8 32:34.8 64:35.6 96:36.4 128:36.8
+AUDIT lean-erased sys floor allocs=2 bytes=101 ns=88.81 median=91.00 worst=91.65 spread=3.2% attempts=1 discarded=1 ok
+AUDIT lean-erased sys title-only allocs=- bytes=- ns=12.65 median=12.89 worst=13.03 spread=3.0% attempts=1 discarded=6 ok
+AUDIT lean-erased sys floor-resize allocs=- bytes=- ns=0.66 median=0.67 worst=0.69 spread=4.6% attempts=1 discarded=3 ok
+AUDIT lean-erased sys floor-render allocs=- bytes=- ns=110.84 median=111.55 worst=113.80 spread=2.7% attempts=1 discarded=2 ok
+AUDIT lean-erased sys floor-use allocs=- bytes=- ns=110.51 median=111.34 worst=113.44 spread=2.7% attempts=1 discarded=0 ok
+AUDITREG lean-erased allocs=10 (alloc 10 realloc 0) bytes=776 frees=2
+AUDIT lean-erased sys m0 allocs=0 bytes=0 ns=27.68 median=27.83 worst=27.97 spread=1.0% attempts=1 discarded=0 ok
+AUDIT lean-erased sys m1 allocs=0 bytes=0 ns=31.00 median=31.43 worst=31.78 spread=2.5% attempts=1 discarded=4 ok
+AUDIT lean-erased sys m2 allocs=6 bytes=200 ns=249.22 median=252.04 worst=258.97 spread=3.9% attempts=1 discarded=0 ok
+AUDIT lean-erased sys m3 allocs=7 bytes=293 ns=285.47 median=294.07 worst=298.58 spread=4.6% attempts=1 discarded=1 ok
+AUDIT lean-erased sys m4 allocs=12 bytes=429 ns=470.72 median=483.33 worst=496.73 spread=5.5% attempts=1 discarded=7 ok
+AUDIT lean-erased sys plain allocs=2 bytes=101 ns=95.07 median=99.25 worst=101.42 spread=6.7% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys bare-window allocs=0 bytes=0 ns=22.04 median=23.36 worst=24.89 spread=13.0% attempts=2 discarded=4 SPREAD
+AUDIT lean-erased sys m0-empty-registry allocs=0 bytes=0 ns=27.32 median=29.80 worst=31.79 spread=16.4% attempts=2 discarded=2 SPREAD
+AUDIT lean-erased sys unmodded-small allocs=- bytes=- ns=3.78 median=4.11 worst=5.30 spread=40.3% attempts=2 discarded=4 SPREAD
+AUDIT lean-erased sys unmodded-small-bare allocs=- bytes=- ns=0.48 median=0.50 worst=0.66 spread=37.4% attempts=2 discarded=1 SPREAD
+AUDITSIZE lean-erased handle_bytes=112 window_bytes=96 plain_bytes=152
+AUDIT lean-erased sys plain-resize allocs=- bytes=- ns=2.07 median=2.12 worst=2.22 spread=7.3% attempts=1 discarded=0 ok
+AUDIT lean-erased sys di-resize allocs=- bytes=- ns=2.96 median=3.60 worst=5.47 spread=84.6% attempts=2 discarded=0 SPREAD
+AUDIT lean-erased sys plain-render allocs=- bytes=- ns=251.54 median=272.74 worst=360.10 spread=43.2% attempts=2 discarded=0 SPREAD
+AUDIT lean-erased sys di-render allocs=- bytes=- ns=255.10 median=261.97 worst=278.98 spread=9.4% attempts=1 discarded=0 ok
+AUDIT lean-erased sys plain-use allocs=- bytes=- ns=248.02 median=251.54 worst=253.89 spread=2.4% attempts=1 discarded=2 ok
+AUDIT lean-erased sys di-use allocs=- bytes=- ns=254.06 median=263.78 worst=267.32 spread=5.2% attempts=1 discarded=2 ok
+AUDIT lean-erased sys plain-usebuf allocs=- bytes=- ns=77.79 median=77.95 worst=79.29 spread=1.9% attempts=1 discarded=0 ok
+AUDIT lean-erased sys di-usebuf allocs=- bytes=- ns=90.16 median=91.04 worst=92.81 spread=2.9% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys di-access allocs=- bytes=- ns=4.14 median=4.28 worst=4.47 spread=7.9% attempts=2 discarded=7 DOUBTFUL
+AUDITRENDER lean-erased di=`main 641x480 dark resizes=53870592 status[clock]` plain=`main 641x480 dark resizes=24510464 status[clock]`
+AUDITCAL lean-erased sys fastest_mul_per_1000=103.5 fastest_pair_ns=29.69 process_age_s=39.5 pair_ns_by_size_at_end 8:37.3 16:36.6 24:37.2 32:37.3 64:38.2 96:38.1 128:36.7
+RUN pass=0 candidate=lean mode=--pool priming=48 try=0 affinity=C0 extra=--spin at 15:58:14
+AUDITHEAP lean-erased sys priming=48 pair_ns_by_size 8:34.6 16:34.9 24:35.1 32:35.2 64:35.4 96:36.0 128:35.5
+AUDITHEAP lean-erased pool pair_ns_by_size 8:9.7 16:9.7 24:9.7 32:9.7 64:9.7 96:9.7 128:9.7
+AUDIT lean-erased pool floor allocs=2 bytes=101 ns=21.03 median=21.82 worst=22.13 spread=5.2% attempts=1 discarded=3 ok
+AUDIT lean-erased pool title-only allocs=- bytes=- ns=2.02 median=2.04 worst=2.10 spread=3.8% attempts=2 discarded=3 ok
+AUDIT lean-erased pool floor-resize allocs=- bytes=- ns=0.66 median=0.68 worst=0.68 spread=3.3% attempts=1 discarded=0 ok
+AUDIT lean-erased pool floor-render allocs=- bytes=- ns=79.94 median=82.79 worst=85.89 spread=7.5% attempts=1 discarded=1 ok
+AUDIT lean-erased pool floor-use allocs=- bytes=- ns=78.93 median=79.95 worst=81.84 spread=3.7% attempts=1 discarded=0 ok
+AUDITREG lean-erased allocs=10 (alloc 10 realloc 0) bytes=776 frees=2
+AUDIT lean-erased pool m0 allocs=0 bytes=0 ns=17.48 median=17.51 worst=18.10 spread=3.6% attempts=1 discarded=0 ok
+AUDIT lean-erased pool m1 allocs=0 bytes=0 ns=21.53 median=21.74 worst=22.35 spread=3.8% attempts=1 discarded=0 ok
+AUDIT lean-erased pool m2 allocs=6 bytes=200 ns=58.41 median=58.49 worst=59.64 spread=2.1% attempts=1 discarded=3 ok
+AUDIT lean-erased pool m3 allocs=7 bytes=293 ns=80.02 median=80.84 worst=81.87 spread=2.3% attempts=1 discarded=5 ok
+AUDIT lean-erased pool m4 allocs=12 bytes=429 ns=114.62 median=116.14 worst=122.03 spread=6.5% attempts=1 discarded=2 ok
+AUDIT lean-erased pool plain allocs=2 bytes=101 ns=25.53 median=25.69 worst=27.83 spread=9.0% attempts=2 discarded=0 ok
+AUDIT lean-erased pool bare-window allocs=0 bytes=0 ns=12.37 median=12.40 worst=12.46 spread=0.7% attempts=1 discarded=0 ok
+AUDIT lean-erased pool m0-empty-registry allocs=0 bytes=0 ns=17.40 median=17.56 worst=17.99 spread=3.4% attempts=1 discarded=0 ok
+AUDIT lean-erased pool unmodded-small allocs=- bytes=- ns=3.78 median=3.79 worst=3.82 spread=1.1% attempts=1 discarded=0 ok
+AUDIT lean-erased pool unmodded-small-bare allocs=- bytes=- ns=0.42 median=0.43 worst=0.43 spread=1.3% attempts=1 discarded=0 ok
+AUDITSIZE lean-erased handle_bytes=112 window_bytes=96 plain_bytes=152
+AUDIT lean-erased pool plain-resize allocs=- bytes=- ns=2.13 median=2.16 worst=2.17 spread=1.9% attempts=1 discarded=0 ok
+AUDIT lean-erased pool di-resize allocs=- bytes=- ns=3.02 median=3.02 worst=3.10 spread=2.6% attempts=1 discarded=0 ok
+AUDIT lean-erased pool plain-render allocs=- bytes=- ns=116.82 median=118.07 worst=118.83 spread=1.7% attempts=1 discarded=0 ok
+AUDIT lean-erased pool di-render allocs=- bytes=- ns=123.27 median=124.81 worst=126.30 spread=2.5% attempts=1 discarded=0 ok
+AUDIT lean-erased pool plain-use allocs=- bytes=- ns=117.61 median=118.41 worst=123.99 spread=5.4% attempts=1 discarded=2 ok
+AUDIT lean-erased pool di-use allocs=- bytes=- ns=125.92 median=126.92 worst=132.41 spread=5.2% attempts=1 discarded=0 ok
+AUDIT lean-erased pool plain-usebuf allocs=- bytes=- ns=78.20 median=78.49 worst=79.24 spread=1.3% attempts=1 discarded=0 ok
+AUDIT lean-erased pool di-usebuf allocs=- bytes=- ns=86.35 median=86.75 worst=88.42 spread=2.4% attempts=1 discarded=0 ok
+AUDIT lean-erased pool di-access allocs=- bytes=- ns=4.08 median=4.10 worst=4.12 spread=0.9% attempts=1 discarded=0 ok
+AUDITRENDER lean-erased di=`main 641x480 dark resizes=22413312 status[clock]` plain=`main 641x480 dark resizes=24510464 status[clock]`
+AUDITCAL lean-erased pool fastest_mul_per_1000=103.0 fastest_pair_ns=2.73 process_age_s=10.8 pair_ns_by_size_at_end 8:9.4 16:9.4 24:9.4 32:9.4 64:9.4 96:9.4 128:9.4
+RUN pass=0 candidate=components mode=--sys priming=48 try=0 affinity=C0 extra=--spin at 15:58:25
+AUDITHEAP components sys priming=48 pair_ns_by_size 8:33.7 16:33.5 24:33.1 32:33.8 64:33.7 96:33.5 128:33.7
+AUDIT components sys floor allocs=2 bytes=101 ns=87.46 median=87.95 worst=88.54 spread=1.2% attempts=1 discarded=0 ok
+AUDIT components sys title-only allocs=- bytes=- ns=12.43 median=12.55 worst=12.71 spread=2.3% attempts=1 discarded=0 ok
+AUDIT components sys floor-resize allocs=- bytes=- ns=0.65 median=0.65 worst=0.66 spread=1.8% attempts=1 discarded=0 ok
+AUDIT components sys floor-render allocs=- bytes=- ns=102.94 median=105.83 worst=107.84 spread=4.8% attempts=1 discarded=0 ok
+AUDIT components sys floor-use allocs=- bytes=- ns=104.15 median=106.16 worst=106.69 spread=2.4% attempts=1 discarded=0 ok
+AUDITREG components allocs=18 (alloc 18 realloc 0) bytes=1284 frees=0
+AUDIT components sys m0 allocs=0 bytes=0 ns=17.96 median=18.05 worst=18.20 spread=1.3% attempts=1 discarded=0 ok
+AUDIT components sys m1 allocs=0 bytes=0 ns=25.90 median=26.08 worst=26.48 spread=2.2% attempts=1 discarded=0 ok
+AUDIT components sys m2 allocs=1 bytes=16 ns=63.11 median=63.27 worst=66.34 spread=5.1% attempts=1 discarded=7 ok
+AUDIT components sys m3 allocs=4 bytes=181 ns=177.67 median=181.35 worst=182.69 spread=2.8% attempts=1 discarded=3 ok
+AUDIT components sys m4 allocs=6 bytes=229 ns=256.17 median=259.51 worst=264.07 spread=3.1% attempts=1 discarded=3 ok
+AUDIT components sys plain allocs=2 bytes=101 ns=90.60 median=91.58 worst=92.58 spread=2.2% attempts=1 discarded=0 ok
+AUDIT components sys bare-window allocs=0 bytes=0 ns=13.76 median=13.99 worst=18.15 spread=32.0% attempts=2 discarded=0 SPREAD
+AUDIT components sys m0-empty-registry allocs=0 bytes=0 ns=26.42 median=39.98 worst=61.00 spread=130.9% attempts=2 discarded=7 DOUBTFUL
+AUDIT components sys unmodded-small allocs=- bytes=- ns=4.50 median=6.96 worst=16.28 spread=261.8% attempts=2 discarded=7 DOUBTFUL
+AUDIT components sys unmodded-small-bare allocs=- bytes=- ns=0.47 median=0.47 worst=0.48 spread=2.7% attempts=2 discarded=6 ok
+AUDITSIZE components handle_bytes=80 window_bytes=48 plain_bytes=112
+AUDIT components sys plain-resize allocs=- bytes=- ns=0.65 median=0.66 worst=0.67 spread=3.1% attempts=1 discarded=4 ok
+AUDIT components sys di-resize allocs=- bytes=- ns=10.50 median=18.43 worst=22.84 spread=117.5% attempts=2 discarded=7 DOUBTFUL
+AUDIT components sys plain-render allocs=- bytes=- ns=175.86 median=194.15 worst=240.77 spread=36.9% attempts=2 discarded=7 DOUBTFUL
+AUDIT components sys di-render allocs=- bytes=- ns=122.13 median=134.59 worst=214.47 spread=75.6% attempts=2 discarded=7 DOUBTFUL
+AUDIT components sys plain-use allocs=- bytes=- ns=169.79 median=222.06 worst=289.42 spread=70.5% attempts=2 discarded=7 DOUBTFUL
+AUDIT components sys di-use allocs=- bytes=- ns=132.57 median=196.96 worst=300.30 spread=126.5% attempts=2 discarded=7 DOUBTFUL
+AUDIT components sys di-access allocs=- bytes=- ns=2.72 median=2.97 worst=3.27 spread=20.2% attempts=2 discarded=7 DOUBTFUL
+AUDITRENDER components di=`main 641x480 dark resizes=58982400 status[clock]` plain=`main 641x480 dark resizes=41156608 status[clock]`
+AUDITCAL components sys fastest_mul_per_1000=102.5 fastest_pair_ns=29.25 process_age_s=42.8 pair_ns_by_size_at_end 8:36.2 16:43.5 24:35.5 32:40.0 64:35.8 96:48.3 128:44.2
+RUN pass=0 candidate=components mode=--pool priming=48 try=0 affinity=C0 extra=--spin at 15:59:08
+AUDITHEAP components sys priming=48 pair_ns_by_size 8:42.0 16:40.2 24:42.6 32:43.4 64:41.9 96:44.3 128:44.1
+AUDITHEAP components pool pair_ns_by_size 8:10.1 16:10.1 24:10.1 32:10.0 64:10.0 96:10.1 128:10.1
+AUDIT components pool floor allocs=2 bytes=101 ns=20.29 median=21.00 worst=21.48 spread=5.8% attempts=1 discarded=0 ok
+AUDIT components pool title-only allocs=- bytes=- ns=2.03 median=2.09 worst=2.11 spread=4.0% attempts=1 discarded=6 ok
+AUDIT components pool floor-resize allocs=- bytes=- ns=0.67 median=0.69 worst=0.70 spread=4.1% attempts=1 discarded=0 ok
+AUDIT components pool floor-render allocs=- bytes=- ns=78.05 median=79.18 worst=80.01 spread=2.5% attempts=2 discarded=4 ok
+AUDIT components pool floor-use allocs=- bytes=- ns=77.59 median=77.91 worst=79.21 spread=2.1% attempts=1 discarded=0 ok
+AUDITREG components allocs=18 (alloc 18 realloc 0) bytes=1284 frees=0
+AUDIT components pool m0 allocs=0 bytes=0 ns=8.84 median=9.01 worst=9.24 spread=4.5% attempts=1 discarded=4 ok
+AUDIT components pool m1 allocs=0 bytes=0 ns=17.01 median=17.29 worst=17.66 spread=3.8% attempts=1 discarded=6 ok
+AUDIT components pool m2 allocs=1 bytes=16 ns=25.79 median=54.14 worst=68.12 spread=164.1% attempts=2 discarded=2 SPREAD
+AUDIT components pool m3 allocs=4 bytes=181 ns=93.61 median=127.88 worst=160.40 spread=71.3% attempts=2 discarded=5 SPREAD
+AUDIT components pool m4 allocs=6 bytes=229 ns=76.68 median=87.37 worst=100.83 spread=31.5% attempts=2 discarded=2 SPREAD
+AUDIT components pool plain allocs=2 bytes=101 ns=23.26 median=23.33 worst=24.00 spread=3.2% attempts=1 discarded=0 ok
+AUDIT components pool bare-window allocs=0 bytes=0 ns=3.36 median=3.46 worst=3.53 spread=5.0% attempts=1 discarded=5 ok
+AUDIT components pool m0-empty-registry allocs=0 bytes=0 ns=8.94 median=9.06 worst=9.73 spread=8.9% attempts=2 discarded=1 ok
+AUDIT components pool unmodded-small allocs=- bytes=- ns=2.99 median=3.03 worst=3.05 spread=1.8% attempts=2 discarded=0 ok
+AUDIT components pool unmodded-small-bare allocs=- bytes=- ns=0.49 median=0.49 worst=0.50 spread=0.7% attempts=2 discarded=0 ok
+AUDITSIZE components handle_bytes=80 window_bytes=48 plain_bytes=112
+AUDIT components pool plain-resize allocs=- bytes=- ns=0.66 median=0.67 worst=0.67 spread=1.0% attempts=1 discarded=0 ok
+AUDIT components pool di-resize allocs=- bytes=- ns=8.90 median=8.93 worst=9.09 spread=2.1% attempts=1 discarded=6 ok
+AUDIT components pool plain-render allocs=- bytes=- ns=77.32 median=78.65 worst=79.89 spread=3.3% attempts=2 discarded=3 ok
+AUDIT components pool di-render allocs=- bytes=- ns=96.63 median=171.00 worst=217.10 spread=124.7% attempts=2 discarded=7 DOUBTFUL
+AUDIT components pool plain-use allocs=- bytes=- ns=78.67 median=81.46 worst=93.72 spread=19.1% attempts=2 discarded=7 DOUBTFUL
+AUDIT components pool di-use allocs=- bytes=- ns=106.71 median=112.80 worst=260.40 spread=144.0% attempts=2 discarded=0 SPREAD
+AUDIT components pool di-access allocs=- bytes=- ns=2.67 median=2.72 worst=2.76 spread=3.6% attempts=2 discarded=7 DOUBTFUL
+AUDITRENDER components di=`main 641x480 dark resizes=35913728 status[clock]` plain=`main 641x480 dark resizes=36962304 status[clock]`
+AUDITCAL components pool fastest_mul_per_1000=103.5 fastest_pair_ns=2.79 process_age_s=24.9 pair_ns_by_size_at_end 8:10.7 16:10.7 24:10.7 32:10.8 64:10.7 96:10.7 128:10.6
+RUN pass=0 candidate=slot mode=--sys priming=48 try=0 affinity=C0 extra=--spin at 15:59:33
+AUDITHEAP embedded-slot sys priming=48 pair_ns_by_size 8:43.0 16:38.5 24:38.8 32:39.6 64:40.9 96:41.1 128:40.7
+AUDIT embedded-slot sys floor allocs=2 bytes=101 ns=93.11 median=94.19 worst=106.76 spread=14.7% attempts=2 discarded=5 SPREAD
+AUDIT embedded-slot sys title-only allocs=- bytes=- ns=12.71 median=28.69 worst=37.14 spread=192.2% attempts=2 discarded=3 SPREAD
+AUDIT embedded-slot sys floor-resize allocs=- bytes=- ns=0.67 median=0.68 worst=0.71 spread=6.1% attempts=2 discarded=7 DOUBTFUL
+AUDIT embedded-slot sys floor-render allocs=- bytes=- ns=141.41 median=267.11 worst=553.31 spread=291.3% attempts=2 discarded=7 DOUBTFUL
+AUDIT embedded-slot sys floor-use allocs=- bytes=- ns=106.47 median=110.81 worst=117.74 spread=10.6% attempts=2 discarded=5 SPREAD
+AUDITREG embedded-slot allocs=8 (alloc 8 realloc 0) bytes=476 frees=0
+AUDIT embedded-slot sys m0 allocs=0 bytes=0 ns=19.32 median=21.29 worst=56.44 spread=192.1% attempts=2 discarded=4 SPREAD
+AUDIT embedded-slot sys m1 allocs=0 bytes=0 ns=39.14 median=50.82 worst=55.79 spread=42.5% attempts=2 discarded=7 DOUBTFUL
+AUDIT embedded-slot sys m2 allocs=1 bytes=32 ns=78.38 median=129.93 worst=186.73 spread=138.2% attempts=2 discarded=7 DOUBTFUL
+AUDIT embedded-slot sys m3 allocs=4 bytes=197 ns=175.85 median=178.87 worst=180.76 spread=2.8% attempts=2 discarded=7 DOUBTFUL
+AUDIT embedded-slot sys m4 allocs=5 bytes=229 ns=209.84 median=214.95 worst=243.32 spread=16.0% attempts=2 discarded=6 SPREAD
+AUDIT embedded-slot sys plain allocs=2 bytes=101 ns=97.55 median=98.45 worst=99.32 spread=1.8% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys bare-window allocs=0 bytes=0 ns=13.41 median=13.60 worst=13.71 spread=2.2% attempts=1 discarded=2 ok
+AUDIT embedded-slot sys m0-empty-registry allocs=0 bytes=0 ns=18.54 median=18.99 worst=19.12 spread=3.1% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys unmodded-small allocs=- bytes=- ns=3.54 median=3.55 worst=3.59 spread=1.4% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys unmodded-small-bare allocs=- bytes=- ns=0.42 median=0.42 worst=0.43 spread=1.3% attempts=1 discarded=0 ok
+AUDITSIZE embedded-slot handle_bytes=64 window_bytes=64 plain_bytes=112
+AUDITSIZE2 embedded-slot bare_window_bytes=48 slot_bytes=16 small_bytes=24
+AUDIT embedded-slot sys plain-resize allocs=- bytes=- ns=0.64 median=0.65 worst=0.66 spread=1.9% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys di-resize allocs=- bytes=- ns=5.39 median=5.40 worst=5.46 spread=1.3% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys plain-render allocs=- bytes=- ns=107.59 median=110.14 worst=111.25 spread=3.4% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys di-render allocs=- bytes=- ns=111.11 median=112.52 worst=113.65 spread=2.3% attempts=1 discarded=2 ok
+AUDIT embedded-slot sys plain-use allocs=- bytes=- ns=108.40 median=109.61 worst=111.32 spread=2.7% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys di-use allocs=- bytes=- ns=115.51 median=115.79 worst=116.64 spread=1.0% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys di-access allocs=- bytes=- ns=2.62 median=2.63 worst=2.67 spread=1.7% attempts=1 discarded=0 ok
+AUDITRENDER embedded-slot di=`[main] 641x480 dark resizes=14942208 status[clock]` plain=`[main] 641x480 dark resizes=14942208 status[clock]`
+AUDITCAL embedded-slot sys fastest_mul_per_1000=103.0 fastest_pair_ns=33.42 process_age_s=49.7 pair_ns_by_size_at_end 8:33.8 16:33.8 24:33.8 32:33.9 64:33.8 96:34.0 128:35.1
+RUN pass=0 candidate=slot mode=--pool priming=48 try=0 affinity=C0 extra=--spin at 16:00:23
+AUDITHEAP embedded-slot sys priming=48 pair_ns_by_size 8:34.0 16:34.3 24:34.5 32:34.1 64:34.4 96:33.8 128:34.4
+AUDITHEAP embedded-slot pool pair_ns_by_size 8:9.4 16:9.5 24:9.4 32:9.4 64:9.4 96:9.4 128:9.4
+AUDIT embedded-slot pool floor allocs=2 bytes=101 ns=22.33 median=22.38 worst=22.46 spread=0.6% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool title-only allocs=- bytes=- ns=2.02 median=2.03 worst=2.04 spread=0.6% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool floor-resize allocs=- bytes=- ns=0.64 median=0.64 worst=0.65 spread=1.6% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool floor-render allocs=- bytes=- ns=80.46 median=80.68 worst=81.11 spread=0.8% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool floor-use allocs=- bytes=- ns=80.94 median=81.16 worst=82.34 spread=1.7% attempts=1 discarded=0 ok
+AUDITREG embedded-slot allocs=8 (alloc 8 realloc 0) bytes=476 frees=0
+AUDIT embedded-slot pool m0 allocs=0 bytes=0 ns=9.51 median=9.62 worst=9.66 spread=1.5% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool m1 allocs=0 bytes=0 ns=12.33 median=12.38 worst=12.50 spread=1.4% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool m2 allocs=1 bytes=32 ns=20.80 median=20.88 worst=21.19 spread=1.9% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool m3 allocs=4 bytes=197 ns=51.27 median=51.30 worst=51.54 spread=0.5% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool m4 allocs=5 bytes=229 ns=62.60 median=62.75 worst=63.17 spread=0.9% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool plain allocs=2 bytes=101 ns=30.04 median=30.17 worst=30.22 spread=0.6% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool bare-window allocs=0 bytes=0 ns=3.68 median=3.71 worst=3.72 spread=1.0% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool m0-empty-registry allocs=0 bytes=0 ns=9.57 median=9.60 worst=9.68 spread=1.1% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool unmodded-small allocs=- bytes=- ns=3.51 median=3.55 worst=3.56 spread=1.4% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool unmodded-small-bare allocs=- bytes=- ns=0.42 median=0.42 worst=0.43 spread=1.0% attempts=1 discarded=0 ok
+AUDITSIZE embedded-slot handle_bytes=64 window_bytes=64 plain_bytes=112
+AUDITSIZE2 embedded-slot bare_window_bytes=48 slot_bytes=16 small_bytes=24
+AUDIT embedded-slot pool plain-resize allocs=- bytes=- ns=0.65 median=0.65 worst=0.65 spread=1.0% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool di-resize allocs=- bytes=- ns=5.39 median=5.40 worst=5.43 spread=0.7% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool plain-render allocs=- bytes=- ns=83.74 median=84.30 worst=84.58 spread=1.0% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool di-render allocs=- bytes=- ns=85.36 median=85.87 worst=86.62 spread=1.5% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool plain-use allocs=- bytes=- ns=82.63 median=82.99 worst=83.85 spread=1.5% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool di-use allocs=- bytes=- ns=89.88 median=90.16 worst=91.16 spread=1.4% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool di-access allocs=- bytes=- ns=2.62 median=2.67 worst=2.69 spread=2.6% attempts=1 discarded=0 ok
+AUDITRENDER embedded-slot di=`[main] 641x480 dark resizes=14942208 status[clock]` plain=`[main] 641x480 dark resizes=14942208 status[clock]`
+AUDITCAL embedded-slot pool fastest_mul_per_1000=103.0 fastest_pair_ns=9.23 process_age_s=6.0 pair_ns_by_size_at_end 8:9.6 16:9.6 24:9.6 32:9.6 64:9.6 96:9.6 128:9.6
+RUN pass=0 candidate=static mode=--sys priming=48 try=0 affinity=C0 extra=--spin at 16:00:29
+AUDITHEAP static sys priming=48 pair_ns_by_size 8:33.8 16:34.3 24:34.4 32:33.8 64:33.9 96:34.1 128:34.0
+AUDIT static sys floor allocs=2 bytes=101 ns=89.32 median=89.95 worst=90.10 spread=0.9% attempts=1 discarded=0 ok
+AUDIT static sys title-only allocs=- bytes=- ns=12.16 median=12.20 worst=12.25 spread=0.7% attempts=1 discarded=0 ok
+AUDIT static sys floor-resize allocs=- bytes=- ns=0.64 median=0.65 worst=0.65 spread=1.9% attempts=1 discarded=0 ok
+AUDIT static sys floor-render allocs=- bytes=- ns=110.96 median=111.04 worst=111.36 spread=0.4% attempts=1 discarded=0 ok
+AUDIT static sys floor-use allocs=- bytes=- ns=109.57 median=110.22 worst=110.77 spread=1.1% attempts=1 discarded=0 ok
+AUDITREG static allocs=0 (alloc 0 realloc 0) bytes=0 frees=0
+AUDIT static sys m0 allocs=0 bytes=0 ns=16.33 median=16.34 worst=16.47 spread=0.9% attempts=1 discarded=0 ok
+AUDIT static sys m1 allocs=0 bytes=0 ns=15.92 median=15.94 worst=16.20 spread=1.8% attempts=1 discarded=0 ok
+AUDIT static sys m2 allocs=0 bytes=0 ns=18.95 median=18.97 worst=18.99 spread=0.2% attempts=1 discarded=0 ok
+AUDIT static sys m3 allocs=2 bytes=101 ns=93.03 median=93.23 worst=93.39 spread=0.4% attempts=1 discarded=0 ok
+AUDIT static sys m4 allocs=2 bytes=101 ns=98.66 median=99.15 worst=99.83 spread=1.2% attempts=1 discarded=0 ok
+AUDIT static sys plain allocs=2 bytes=101 ns=95.39 median=95.43 worst=95.86 spread=0.5% attempts=1 discarded=0 ok
+AUDIT static sys bare-window allocs=0 bytes=0 ns=17.73 median=17.78 worst=17.80 spread=0.4% attempts=1 discarded=0 ok
+AUDIT static sys m0-empty-registry allocs=0 bytes=0 ns=16.48 median=16.50 worst=16.52 spread=0.2% attempts=1 discarded=0 ok
+AUDIT static sys unmodded-small allocs=- bytes=- ns=0.54 median=0.54 worst=0.54 spread=0.4% attempts=1 discarded=0 ok
+AUDIT static sys unmodded-small-bare allocs=- bytes=- ns=0.42 median=0.42 worst=0.42 spread=1.1% attempts=1 discarded=0 ok
+AUDITSIZE static handle_bytes=112 window_bytes=48 plain_bytes=112
+AUDITSIZE2 static registry_bytes=24 children_bytes=64
+AUDIT static sys plain-resize allocs=- bytes=- ns=0.64 median=0.65 worst=0.65 spread=1.4% attempts=1 discarded=0 ok
+AUDIT static sys di-resize allocs=- bytes=- ns=0.64 median=0.64 worst=0.65 spread=0.7% attempts=1 discarded=0 ok
+AUDIT static sys plain-render allocs=- bytes=- ns=250.53 median=253.42 worst=253.96 spread=1.4% attempts=1 discarded=0 ok
+AUDIT static sys di-render allocs=- bytes=- ns=249.97 median=250.94 worst=261.05 spread=4.4% attempts=1 discarded=0 ok
+AUDIT static sys plain-use allocs=- bytes=- ns=249.96 median=254.58 worst=259.84 spread=4.0% attempts=1 discarded=0 ok
+AUDIT static sys di-use allocs=- bytes=- ns=249.31 median=255.93 worst=257.07 spread=3.1% attempts=1 discarded=0 ok
+AUDIT static sys di-access allocs=- bytes=- ns=0.29 median=0.29 worst=0.31 spread=6.5% attempts=1 discarded=0 ok
+AUDITRENDER static di=`main 641x480 dark resizes=14942208 status[clock]` plain=`main 641x480 dark resizes=14942208 status[clock]`
+AUDITCAL static sys fastest_mul_per_1000=101.5 fastest_pair_ns=33.23 process_age_s=14.8 pair_ns_by_size_at_end 8:33.1 16:33.6 24:33.6 32:33.1 64:33.1 96:33.2 128:33.2
+RUN pass=0 candidate=static mode=--pool priming=48 try=0 affinity=C0 extra=--spin at 16:00:44
+AUDITHEAP static sys priming=48 pair_ns_by_size 8:32.6 16:33.0 24:33.3 32:33.1 64:34.1 96:34.1 128:34.3
+AUDITHEAP static pool pair_ns_by_size 8:9.2 16:9.1 24:9.2 32:9.0 64:9.1 96:9.1 128:9.1
+AUDIT static pool floor allocs=2 bytes=101 ns=21.56 median=21.61 worst=21.66 spread=0.5% attempts=1 discarded=0 ok
+AUDIT static pool title-only allocs=- bytes=- ns=1.99 median=2.00 worst=2.01 spread=0.7% attempts=1 discarded=0 ok
+AUDIT static pool floor-resize allocs=- bytes=- ns=0.63 median=0.63 worst=0.64 spread=1.8% attempts=1 discarded=0 ok
+AUDIT static pool floor-render allocs=- bytes=- ns=81.54 median=81.78 worst=82.13 spread=0.7% attempts=1 discarded=0 ok
+AUDIT static pool floor-use allocs=- bytes=- ns=80.07 median=81.36 worst=81.92 spread=2.3% attempts=1 discarded=0 ok
+AUDITREG static allocs=0 (alloc 0 realloc 0) bytes=0 frees=0
+AUDIT static pool m0 allocs=0 bytes=0 ns=7.71 median=7.72 worst=7.79 spread=1.1% attempts=1 discarded=0 ok
+AUDIT static pool m1 allocs=0 bytes=0 ns=5.88 median=5.89 worst=5.91 spread=0.5% attempts=1 discarded=0 ok
+AUDIT static pool m2 allocs=0 bytes=0 ns=9.79 median=9.80 worst=9.82 spread=0.3% attempts=1 discarded=0 ok
+AUDIT static pool m3 allocs=2 bytes=101 ns=25.72 median=25.74 worst=25.79 spread=0.3% attempts=1 discarded=0 ok
+AUDIT static pool m4 allocs=2 bytes=101 ns=29.43 median=29.56 worst=29.81 spread=1.3% attempts=1 discarded=0 ok
+AUDIT static pool plain allocs=2 bytes=101 ns=26.00 median=26.05 worst=26.11 spread=0.4% attempts=1 discarded=0 ok
+AUDIT static pool bare-window allocs=0 bytes=0 ns=7.76 median=7.80 worst=7.84 spread=1.0% attempts=1 discarded=0 ok
+AUDIT static pool m0-empty-registry allocs=0 bytes=0 ns=7.74 median=7.82 worst=7.83 spread=1.2% attempts=1 discarded=0 ok
+AUDIT static pool unmodded-small allocs=- bytes=- ns=0.53 median=0.53 worst=0.54 spread=0.7% attempts=1 discarded=0 ok
+AUDIT static pool unmodded-small-bare allocs=- bytes=- ns=0.41 median=0.41 worst=0.42 spread=1.1% attempts=1 discarded=0 ok
+AUDITSIZE static handle_bytes=112 window_bytes=48 plain_bytes=112
+AUDITSIZE2 static registry_bytes=24 children_bytes=64
+AUDIT static pool plain-resize allocs=- bytes=- ns=0.63 median=0.63 worst=0.64 spread=1.6% attempts=1 discarded=0 ok
+AUDIT static pool di-resize allocs=- bytes=- ns=0.64 median=0.64 worst=0.65 spread=1.5% attempts=1 discarded=0 ok
+AUDIT static pool plain-render allocs=- bytes=- ns=114.81 median=115.36 worst=117.43 spread=2.3% attempts=1 discarded=0 ok
+AUDIT static pool di-render allocs=- bytes=- ns=116.33 median=118.63 worst=120.52 spread=3.6% attempts=1 discarded=0 ok
+AUDIT static pool plain-use allocs=- bytes=- ns=118.78 median=118.89 worst=119.57 spread=0.7% attempts=1 discarded=0 ok
+AUDIT static pool di-use allocs=- bytes=- ns=114.91 median=118.76 worst=120.59 spread=4.9% attempts=1 discarded=0 ok
+AUDIT static pool di-access allocs=- bytes=- ns=0.29 median=0.29 worst=0.31 spread=7.0% attempts=2 discarded=0 ok
+AUDITRENDER static di=`main 641x480 dark resizes=14942208 status[clock]` plain=`main 641x480 dark resizes=14942208 status[clock]`
+AUDITCAL static pool fastest_mul_per_1000=101.0 fastest_pair_ns=9.10 process_age_s=6.2 pair_ns_by_size_at_end 8:9.2 16:10.6 24:10.6 32:10.7 64:10.6 96:9.2 128:9.2
+RUN pass=1 candidate=components mode=--sys priming=40 try=0 affinity=C0 extra=--spin at 16:00:51
+AUDITHEAP components sys priming=40 pair_ns_by_size 8:33.1 16:33.6 24:33.6 32:33.1 64:33.1 96:33.2 128:33.1
+AUDIT components sys floor allocs=2 bytes=101 ns=86.44 median=87.10 worst=88.69 spread=2.6% attempts=1 discarded=0 ok
+AUDIT components sys title-only allocs=- bytes=- ns=12.79 median=12.80 worst=12.82 spread=0.3% attempts=1 discarded=0 ok
+AUDIT components sys floor-resize allocs=- bytes=- ns=0.64 median=0.65 worst=0.65 spread=1.4% attempts=1 discarded=0 ok
+AUDIT components sys floor-render allocs=- bytes=- ns=103.26 median=105.13 worst=105.52 spread=2.2% attempts=1 discarded=0 ok
+AUDIT components sys floor-use allocs=- bytes=- ns=105.16 median=105.57 worst=108.57 spread=3.2% attempts=1 discarded=1 ok
+AUDITREG components allocs=18 (alloc 18 realloc 0) bytes=1284 frees=0
+AUDITABORT components sys the allocator went slow: pair 64.2 ns against 28.8 ns at best, after 3.2 s
+RUN pass=1 candidate=components mode=--sys priming=36 try=1 affinity=C0 extra=--spin at 16:00:54
+AUDITHEAP components sys priming=36 pair_ns_by_size 8:34.7 16:36.1 24:36.2 32:34.3 64:35.2 96:34.5 128:34.6
+AUDIT components sys floor allocs=2 bytes=101 ns=88.73 median=89.46 worst=91.13 spread=2.7% attempts=1 discarded=0 ok
+AUDIT components sys title-only allocs=- bytes=- ns=12.30 median=12.47 worst=12.55 spread=2.0% attempts=1 discarded=0 ok
+AUDIT components sys floor-resize allocs=- bytes=- ns=0.64 median=0.65 worst=0.67 spread=4.4% attempts=1 discarded=0 ok
+AUDIT components sys floor-render allocs=- bytes=- ns=105.90 median=106.67 worst=107.12 spread=1.1% attempts=1 discarded=0 ok
+AUDIT components sys floor-use allocs=- bytes=- ns=106.29 median=106.65 worst=107.41 spread=1.1% attempts=1 discarded=0 ok
+AUDITREG components allocs=18 (alloc 18 realloc 0) bytes=1284 frees=0
+AUDIT components sys m0 allocs=0 bytes=0 ns=17.76 median=17.78 worst=17.88 spread=0.6% attempts=1 discarded=0 ok
+AUDIT components sys m1 allocs=0 bytes=0 ns=25.94 median=25.95 worst=25.97 spread=0.1% attempts=1 discarded=0 ok
+AUDIT components sys m2 allocs=1 bytes=16 ns=62.17 median=62.20 worst=62.24 spread=0.1% attempts=1 discarded=0 ok
+AUDIT components sys m3 allocs=4 bytes=181 ns=178.18 median=183.36 worst=184.36 spread=3.5% attempts=1 discarded=0 ok
+AUDIT components sys m4 allocs=6 bytes=229 ns=255.24 median=257.40 worst=261.51 spread=2.5% attempts=1 discarded=0 ok
+AUDIT components sys plain allocs=2 bytes=101 ns=90.37 median=92.36 worst=93.86 spread=3.9% attempts=1 discarded=2 ok
+AUDIT components sys bare-window allocs=0 bytes=0 ns=13.65 median=13.68 worst=13.79 spread=1.1% attempts=1 discarded=2 ok
+AUDIT components sys m0-empty-registry allocs=0 bytes=0 ns=17.21 median=17.28 worst=17.54 spread=1.9% attempts=1 discarded=0 ok
+AUDIT components sys unmodded-small allocs=- bytes=- ns=2.91 median=2.92 worst=2.95 spread=1.6% attempts=1 discarded=0 ok
+AUDIT components sys unmodded-small-bare allocs=- bytes=- ns=0.42 median=0.42 worst=0.42 spread=1.6% attempts=1 discarded=0 ok
+AUDITSIZE components handle_bytes=80 window_bytes=48 plain_bytes=112
+AUDIT components sys plain-resize allocs=- bytes=- ns=0.65 median=0.65 worst=0.66 spread=1.6% attempts=1 discarded=0 ok
+AUDIT components sys di-resize allocs=- bytes=- ns=8.66 median=8.69 worst=8.73 spread=0.7% attempts=1 discarded=0 ok
+AUDIT components sys plain-render allocs=- bytes=- ns=106.32 median=107.54 worst=108.46 spread=2.0% attempts=1 discarded=2 ok
+AUDIT components sys di-render allocs=- bytes=- ns=125.77 median=126.43 worst=127.00 spread=1.0% attempts=1 discarded=0 ok
+AUDIT components sys plain-use allocs=- bytes=- ns=104.87 median=105.25 worst=106.96 spread=2.0% attempts=1 discarded=0 ok
+AUDIT components sys di-use allocs=- bytes=- ns=132.29 median=133.44 worst=134.47 spread=1.6% attempts=1 discarded=0 ok
+AUDIT components sys di-access allocs=- bytes=- ns=2.63 median=2.64 worst=2.67 spread=1.3% attempts=1 discarded=0 ok
+AUDITRENDER components di=`main 641x480 dark resizes=14942208 status[clock]` plain=`main 641x480 dark resizes=14942208 status[clock]`
+AUDITCAL components sys fastest_mul_per_1000=103.0 fastest_pair_ns=29.23 process_age_s=13.4 pair_ns_by_size_at_end 8:34.3 16:34.1 24:33.6 32:33.5 64:33.7 96:33.7 128:33.9
+RUN pass=1 candidate=components mode=--pool priming=40 try=0 affinity=C0 extra=--spin at 16:01:08
+AUDITHEAP components sys priming=40 pair_ns_by_size 8:34.8 16:35.0 24:34.8 32:34.9 64:34.7 96:35.0 128:34.8
+AUDITHEAP components pool pair_ns_by_size 8:10.0 16:10.0 24:10.0 32:10.0 64:10.0 96:11.1 128:9.6
+AUDIT components pool floor allocs=2 bytes=101 ns=20.78 median=20.93 worst=21.10 spread=1.5% attempts=1 discarded=0 ok
+AUDIT components pool title-only allocs=- bytes=- ns=2.27 median=2.28 worst=2.30 spread=1.5% attempts=1 discarded=0 ok
+AUDIT components pool floor-resize allocs=- bytes=- ns=0.68 median=0.69 worst=0.70 spread=3.1% attempts=1 discarded=0 ok
+AUDIT components pool floor-render allocs=- bytes=- ns=80.71 median=81.46 worst=82.18 spread=1.8% attempts=1 discarded=0 ok
+AUDIT components pool floor-use allocs=- bytes=- ns=81.10 median=81.85 worst=82.50 spread=1.7% attempts=1 discarded=0 ok
+AUDITREG components allocs=18 (alloc 18 realloc 0) bytes=1284 frees=0
+AUDIT components pool m0 allocs=0 bytes=0 ns=8.93 median=8.97 worst=9.02 spread=1.0% attempts=1 discarded=0 ok
+AUDIT components pool m1 allocs=0 bytes=0 ns=17.69 median=17.74 worst=17.92 spread=1.3% attempts=1 discarded=0 ok
+AUDIT components pool m2 allocs=1 bytes=16 ns=24.89 median=25.31 worst=25.62 spread=2.9% attempts=1 discarded=0 ok
+AUDIT components pool m3 allocs=4 bytes=181 ns=59.78 median=60.62 worst=61.10 spread=2.2% attempts=1 discarded=0 ok
+AUDIT components pool m4 allocs=6 bytes=229 ns=79.52 median=79.69 worst=80.65 spread=1.4% attempts=1 discarded=0 ok
+AUDIT components pool plain allocs=2 bytes=101 ns=23.49 median=23.67 worst=23.86 spread=1.6% attempts=2 discarded=0 ok
+AUDIT components pool bare-window allocs=0 bytes=0 ns=3.43 median=3.46 worst=3.47 spread=1.2% attempts=1 discarded=0 ok
+AUDIT components pool m0-empty-registry allocs=0 bytes=0 ns=8.93 median=9.04 worst=9.12 spread=2.2% attempts=1 discarded=1 ok
+AUDIT components pool unmodded-small allocs=- bytes=- ns=3.02 median=3.05 worst=3.10 spread=2.6% attempts=1 discarded=0 ok
+AUDIT components pool unmodded-small-bare allocs=- bytes=- ns=0.44 median=0.44 worst=0.45 spread=1.1% attempts=1 discarded=0 ok
+AUDITSIZE components handle_bytes=80 window_bytes=48 plain_bytes=112
+AUDIT components pool plain-resize allocs=- bytes=- ns=0.68 median=0.69 worst=0.69 spread=1.2% attempts=1 discarded=0 ok
+AUDIT components pool di-resize allocs=- bytes=- ns=8.95 median=9.05 worst=9.18 spread=2.6% attempts=1 discarded=0 ok
+AUDIT components pool plain-render allocs=- bytes=- ns=80.66 median=82.18 worst=82.99 spread=2.9% attempts=1 discarded=0 ok
+AUDIT components pool di-render allocs=- bytes=- ns=100.00 median=100.45 worst=101.30 spread=1.3% attempts=1 discarded=0 ok
+AUDIT components pool plain-use allocs=- bytes=- ns=82.98 median=83.45 worst=83.92 spread=1.1% attempts=1 discarded=0 ok
+AUDIT components pool di-use allocs=- bytes=- ns=108.21 median=108.78 worst=109.98 spread=1.6% attempts=2 discarded=0 ok
+AUDIT components pool di-access allocs=- bytes=- ns=2.73 median=2.74 worst=2.75 spread=0.9% attempts=1 discarded=0 ok
+AUDITRENDER components di=`main 641x480 dark resizes=29622272 status[clock]` plain=`main 641x480 dark resizes=14942208 status[clock]`
+AUDITCAL components pool fastest_mul_per_1000=106.0 fastest_pair_ns=2.83 process_age_s=8.0 pair_ns_by_size_at_end 8:9.9 16:9.9 24:9.9 32:9.9 64:10.0 96:9.9 128:9.9
+RUN pass=1 candidate=slot mode=--sys priming=40 try=0 affinity=C0 extra=--spin at 16:01:16
+AUDITHEAP embedded-slot sys priming=40 pair_ns_by_size 8:39.6 16:35.4 24:35.3 32:35.5 64:36.1 96:36.0 128:36.2
+AUDIT embedded-slot sys floor allocs=2 bytes=101 ns=93.39 median=95.15 worst=97.80 spread=4.7% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys title-only allocs=- bytes=- ns=13.12 median=13.16 worst=14.21 spread=8.3% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys floor-resize allocs=- bytes=- ns=0.68 median=0.69 worst=0.69 spread=2.0% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys floor-render allocs=- bytes=- ns=108.53 median=112.18 worst=115.00 spread=6.0% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys floor-use allocs=- bytes=- ns=108.68 median=110.83 worst=112.55 spread=3.6% attempts=2 discarded=0 ok
+AUDITREG embedded-slot allocs=8 (alloc 8 realloc 0) bytes=476 frees=0
+AUDIT embedded-slot sys m0 allocs=0 bytes=0 ns=18.91 median=19.54 worst=20.04 spread=6.0% attempts=2 discarded=5 ok
+AUDIT embedded-slot sys m1 allocs=0 bytes=0 ns=23.24 median=23.65 worst=24.53 spread=5.5% attempts=1 discarded=5 ok
+AUDIT embedded-slot sys m2 allocs=1 bytes=32 ns=58.16 median=59.82 worst=63.04 spread=8.4% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys m3 allocs=4 bytes=197 ns=167.77 median=170.84 worst=176.43 spread=5.2% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys m4 allocs=5 bytes=229 ns=208.58 median=212.39 worst=215.90 spread=3.5% attempts=2 discarded=0 ok
+AUDIT embedded-slot sys plain allocs=2 bytes=101 ns=94.27 median=94.91 worst=97.78 spread=3.7% attempts=1 discarded=3 ok
+AUDIT embedded-slot sys bare-window allocs=0 bytes=0 ns=13.25 median=13.81 worst=14.29 spread=7.8% attempts=2 discarded=7 ok
+AUDIT embedded-slot sys m0-empty-registry allocs=0 bytes=0 ns=18.32 median=18.83 worst=19.06 spread=4.0% attempts=1 discarded=2 ok
+AUDIT embedded-slot sys unmodded-small allocs=- bytes=- ns=3.53 median=3.55 worst=4.11 spread=16.4% attempts=2 discarded=0 SPREAD
+AUDIT embedded-slot sys unmodded-small-bare allocs=- bytes=- ns=0.48 median=0.48 worst=0.51 spread=6.1% attempts=2 discarded=0 ok
+AUDITSIZE embedded-slot handle_bytes=64 window_bytes=64 plain_bytes=112
+AUDITSIZE2 embedded-slot bare_window_bytes=48 slot_bytes=16 small_bytes=24
+AUDIT embedded-slot sys plain-resize allocs=- bytes=- ns=0.64 median=0.64 worst=0.65 spread=1.6% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys di-resize allocs=- bytes=- ns=5.34 median=5.43 worst=5.55 spread=4.0% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys plain-render allocs=- bytes=- ns=108.17 median=108.77 worst=111.26 spread=2.9% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys di-render allocs=- bytes=- ns=111.30 median=111.77 worst=114.24 spread=2.6% attempts=1 discarded=0 ok
+AUDIT embedded-slot sys plain-use allocs=- bytes=- ns=108.60 median=109.78 worst=113.35 spread=4.4% attempts=1 discarded=2 ok
+AUDIT embedded-slot sys di-use allocs=- bytes=- ns=113.48 median=115.27 worst=117.20 spread=3.3% attempts=1 discarded=3 ok
+AUDIT embedded-slot sys di-access allocs=- bytes=- ns=2.60 median=2.64 worst=2.76 spread=6.0% attempts=1 discarded=0 ok
+AUDITRENDER embedded-slot di=`[main] 641x480 dark resizes=18087936 status[clock]` plain=`[main] 641x480 dark resizes=17039360 status[clock]`
+AUDITCAL embedded-slot sys fastest_mul_per_1000=102.0 fastest_pair_ns=33.17 process_age_s=19.7 pair_ns_by_size_at_end 8:34.0 16:33.3 24:33.8 32:34.4 64:34.3 96:34.1 128:34.1
+RUN pass=1 candidate=slot mode=--pool priming=40 try=0 affinity=C0 extra=--spin at 16:01:36
+AUDITHEAP embedded-slot sys priming=40 pair_ns_by_size 8:33.3 16:33.7 24:32.9 32:33.4 64:33.4 96:33.3 128:33.5
+AUDITHEAP embedded-slot pool pair_ns_by_size 8:9.5 16:9.4 24:9.4 32:9.4 64:9.4 96:9.5 128:9.4
+AUDIT embedded-slot pool floor allocs=2 bytes=101 ns=22.31 median=22.43 worst=22.61 spread=1.3% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool title-only allocs=- bytes=- ns=2.02 median=2.02 worst=2.03 spread=0.6% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool floor-resize allocs=- bytes=- ns=0.64 median=0.65 worst=0.65 spread=1.6% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool floor-render allocs=- bytes=- ns=80.83 median=81.10 worst=81.84 spread=1.3% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool floor-use allocs=- bytes=- ns=78.21 median=79.22 worst=81.32 spread=4.0% attempts=1 discarded=0 ok
+AUDITREG embedded-slot allocs=8 (alloc 8 realloc 0) bytes=476 frees=0
+AUDIT embedded-slot pool m0 allocs=0 bytes=0 ns=9.50 median=9.58 worst=9.64 spread=1.4% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool m1 allocs=0 bytes=0 ns=12.20 median=12.32 worst=12.38 spread=1.5% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool m2 allocs=1 bytes=32 ns=20.28 median=20.37 worst=20.80 spread=2.5% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool m3 allocs=4 bytes=197 ns=50.40 median=50.59 worst=50.68 spread=0.6% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool m4 allocs=5 bytes=229 ns=62.70 median=62.83 worst=66.07 spread=5.4% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool plain allocs=2 bytes=101 ns=30.04 median=30.10 worst=30.25 spread=0.7% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool bare-window allocs=0 bytes=0 ns=3.66 median=3.68 worst=3.81 spread=4.1% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool m0-empty-registry allocs=0 bytes=0 ns=9.49 median=9.51 worst=9.56 spread=0.7% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool unmodded-small allocs=- bytes=- ns=3.48 median=3.53 worst=3.81 spread=9.6% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool unmodded-small-bare allocs=- bytes=- ns=0.41 median=0.41 worst=0.42 spread=0.6% attempts=1 discarded=0 ok
+AUDITSIZE embedded-slot handle_bytes=64 window_bytes=64 plain_bytes=112
+AUDITSIZE2 embedded-slot bare_window_bytes=48 slot_bytes=16 small_bytes=24
+AUDIT embedded-slot pool plain-resize allocs=- bytes=- ns=0.64 median=0.64 worst=0.65 spread=2.6% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool di-resize allocs=- bytes=- ns=5.29 median=5.39 worst=5.48 spread=3.5% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool plain-render allocs=- bytes=- ns=79.39 median=79.88 worst=81.09 spread=2.1% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool di-render allocs=- bytes=- ns=84.55 median=85.03 worst=86.00 spread=1.7% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool plain-use allocs=- bytes=- ns=81.46 median=81.71 worst=82.84 spread=1.7% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool di-use allocs=- bytes=- ns=87.80 median=88.13 worst=91.16 spread=3.8% attempts=1 discarded=0 ok
+AUDIT embedded-slot pool di-access allocs=- bytes=- ns=2.58 median=2.59 worst=2.71 spread=4.9% attempts=1 discarded=0 ok
+AUDITRENDER embedded-slot di=`[main] 641x480 dark resizes=14942208 status[clock]` plain=`[main] 641x480 dark resizes=14942208 status[clock]`
+AUDITCAL embedded-slot pool fastest_mul_per_1000=102.0 fastest_pair_ns=9.10 process_age_s=5.9 pair_ns_by_size_at_end 8:9.6 16:9.6 24:9.6 32:9.6 64:9.6 96:9.6 128:9.6
+RUN pass=1 candidate=static mode=--sys priming=40 try=0 affinity=C0 extra=--spin at 16:01:42
+AUDITHEAP static sys priming=40 pair_ns_by_size 8:33.4 16:33.6 24:34.0 32:34.4 64:33.6 96:33.6 128:33.7
+AUDIT static sys floor allocs=2 bytes=101 ns=88.78 median=89.45 worst=90.68 spread=2.1% attempts=1 discarded=0 ok
+AUDIT static sys title-only allocs=- bytes=- ns=12.28 median=12.31 worst=13.12 spread=6.8% attempts=1 discarded=0 ok
+AUDIT static sys floor-resize allocs=- bytes=- ns=0.63 median=0.64 worst=0.64 spread=0.9% attempts=1 discarded=0 ok
+AUDIT static sys floor-render allocs=- bytes=- ns=108.00 median=109.79 worst=111.59 spread=3.3% attempts=1 discarded=0 ok
+AUDIT static sys floor-use allocs=- bytes=- ns=109.35 median=110.44 worst=111.59 spread=2.0% attempts=1 discarded=0 ok
+AUDITREG static allocs=0 (alloc 0 realloc 0) bytes=0 frees=0
+AUDIT static sys m0 allocs=0 bytes=0 ns=16.16 median=16.21 worst=16.42 spread=1.6% attempts=1 discarded=0 ok
+AUDIT static sys m1 allocs=0 bytes=0 ns=15.76 median=15.92 worst=16.84 spread=6.8% attempts=1 discarded=0 ok
+AUDIT static sys m2 allocs=0 bytes=0 ns=18.66 median=19.29 worst=19.36 spread=3.8% attempts=1 discarded=0 ok
+AUDIT static sys m3 allocs=2 bytes=101 ns=93.76 median=94.14 worst=95.25 spread=1.6% attempts=1 discarded=3 ok
+AUDIT static sys m4 allocs=2 bytes=101 ns=97.27 median=99.42 worst=100.50 spread=3.3% attempts=1 discarded=0 ok
+AUDIT static sys plain allocs=2 bytes=101 ns=94.40 median=95.25 worst=96.19 spread=1.9% attempts=1 discarded=2 ok
+AUDIT static sys bare-window allocs=0 bytes=0 ns=17.51 median=17.63 worst=17.80 spread=1.6% attempts=1 discarded=0 ok
+AUDIT static sys m0-empty-registry allocs=0 bytes=0 ns=16.07 median=16.24 worst=16.51 spread=2.7% attempts=1 discarded=0 ok
+AUDIT static sys unmodded-small allocs=- bytes=- ns=0.54 median=0.54 worst=0.54 spread=0.5% attempts=1 discarded=0 ok
+AUDIT static sys unmodded-small-bare allocs=- bytes=- ns=0.42 median=0.42 worst=0.42 spread=1.2% attempts=1 discarded=0 ok
+AUDITSIZE static handle_bytes=112 window_bytes=48 plain_bytes=112
+AUDITSIZE2 static registry_bytes=24 children_bytes=64
+AUDIT static sys plain-resize allocs=- bytes=- ns=0.64 median=0.65 worst=0.66 spread=2.3% attempts=1 discarded=0 ok
+AUDIT static sys di-resize allocs=- bytes=- ns=0.64 median=0.64 worst=0.65 spread=1.5% attempts=1 discarded=0 ok
+AUDIT static sys plain-render allocs=- bytes=- ns=256.80 median=259.53 worst=263.83 spread=2.7% attempts=1 discarded=0 ok
+AUDIT static sys di-render allocs=- bytes=- ns=259.08 median=262.53 worst=266.44 spread=2.8% attempts=1 discarded=2 ok
+AUDIT static sys plain-use allocs=- bytes=- ns=260.45 median=265.27 worst=277.83 spread=6.7% attempts=1 discarded=3 ok
+AUDIT static sys di-use allocs=- bytes=- ns=260.58 median=263.56 worst=285.03 spread=9.4% attempts=1 discarded=2 ok
+AUDIT static sys di-access allocs=- bytes=- ns=0.29 median=0.29 worst=0.32 spread=11.0% attempts=2 discarded=0 SPREAD
+AUDITRENDER static di=`main 641x480 dark resizes=17039360 status[clock]` plain=`main 641x480 dark resizes=18087936 status[clock]`
+AUDITCAL static sys fastest_mul_per_1000=101.5 fastest_pair_ns=32.58 process_age_s=17.8 pair_ns_by_size_at_end 8:33.7 16:33.4 24:33.6 32:33.6 64:33.4 96:33.7 128:33.6
+RUN pass=1 candidate=static mode=--pool priming=40 try=0 affinity=C0 extra=--spin at 16:02:00
+AUDITHEAP static sys priming=40 pair_ns_by_size 8:33.1 16:33.9 24:33.9 32:34.1 64:34.0 96:34.2 128:34.0
+AUDITHEAP static pool pair_ns_by_size 8:9.3 16:9.3 24:9.3 32:9.3 64:9.3 96:9.3 128:9.3
+AUDIT static pool floor allocs=2 bytes=101 ns=21.64 median=21.82 worst=22.03 spread=1.8% attempts=1 discarded=0 ok
+AUDIT static pool title-only allocs=- bytes=- ns=2.05 median=2.06 worst=2.06 spread=0.7% attempts=1 discarded=0 ok
+AUDIT static pool floor-resize allocs=- bytes=- ns=0.63 median=0.63 worst=0.64 spread=1.3% attempts=1 discarded=0 ok
+AUDIT static pool floor-render allocs=- bytes=- ns=82.16 median=82.43 worst=83.17 spread=1.2% attempts=1 discarded=0 ok
+AUDIT static pool floor-use allocs=- bytes=- ns=82.46 median=83.34 worst=86.21 spread=4.5% attempts=1 discarded=2 ok
+AUDITREG static allocs=0 (alloc 0 realloc 0) bytes=0 frees=0
+AUDIT static pool m0 allocs=0 bytes=0 ns=7.87 median=7.94 worst=8.09 spread=2.8% attempts=2 discarded=0 ok
+AUDIT static pool m1 allocs=0 bytes=0 ns=6.02 median=6.05 worst=6.38 spread=6.0% attempts=1 discarded=6 ok
+AUDIT static pool m2 allocs=0 bytes=0 ns=10.14 median=10.29 worst=10.36 spread=2.2% attempts=1 discarded=1 ok
+AUDIT static pool m3 allocs=2 bytes=101 ns=26.07 median=26.49 worst=27.19 spread=4.3% attempts=1 discarded=0 ok
+AUDIT static pool m4 allocs=2 bytes=101 ns=29.70 median=29.78 worst=31.10 spread=4.7% attempts=1 discarded=0 ok
+AUDIT static pool plain allocs=2 bytes=101 ns=25.94 median=26.10 worst=26.35 spread=1.6% attempts=1 discarded=0 ok
+AUDIT static pool bare-window allocs=0 bytes=0 ns=7.90 median=7.96 worst=8.32 spread=5.3% attempts=1 discarded=2 ok
+AUDIT static pool m0-empty-registry allocs=0 bytes=0 ns=7.73 median=7.82 worst=7.90 spread=2.2% attempts=1 discarded=0 ok
+AUDIT static pool unmodded-small allocs=- bytes=- ns=0.53 median=0.53 worst=0.53 spread=0.5% attempts=1 discarded=0 ok
+AUDIT static pool unmodded-small-bare allocs=- bytes=- ns=0.41 median=0.41 worst=0.42 spread=3.8% attempts=1 discarded=0 ok
+AUDITSIZE static handle_bytes=112 window_bytes=48 plain_bytes=112
+AUDITSIZE2 static registry_bytes=24 children_bytes=64
+AUDIT static pool plain-resize allocs=- bytes=- ns=0.63 median=0.63 worst=0.64 spread=1.3% attempts=1 discarded=0 ok
+AUDIT static pool di-resize allocs=- bytes=- ns=0.63 median=0.63 worst=0.64 spread=1.3% attempts=1 discarded=0 ok
+AUDIT static pool plain-render allocs=- bytes=- ns=116.05 median=117.53 worst=119.54 spread=3.0% attempts=1 discarded=0 ok
+AUDIT static pool di-render allocs=- bytes=- ns=115.81 median=117.03 worst=125.68 spread=8.5% attempts=2 discarded=7 DOUBTFUL
+AUDIT static pool plain-use allocs=- bytes=- ns=117.65 median=119.26 worst=122.57 spread=4.2% attempts=1 discarded=0 ok
+AUDIT static pool di-use allocs=- bytes=- ns=117.19 median=120.45 worst=124.21 spread=6.0% attempts=1 discarded=5 ok
+AUDIT static pool di-access allocs=- bytes=- ns=0.29 median=0.30 worst=0.30 spread=2.7% attempts=2 discarded=0 ok
+AUDITRENDER static di=`main 641x480 dark resizes=20185088 status[clock]` plain=`main 641x480 dark resizes=14942208 status[clock]`
+AUDITCAL static pool fastest_mul_per_1000=101.0 fastest_pair_ns=9.08 process_age_s=10.3 pair_ns_by_size_at_end 8:9.4 16:9.4 24:9.4 32:9.4 64:9.4 96:9.4 128:9.3
+RUN pass=1 candidate=lean mode=--sys priming=40 try=0 affinity=C0 extra=--spin at 16:02:10
+AUDITHEAP lean-erased sys priming=40 pair_ns_by_size 8:33.4 16:33.8 24:33.6 32:33.3 64:33.3 96:33.3 128:33.5
+AUDIT lean-erased sys floor allocs=2 bytes=101 ns=86.59 median=89.38 worst=91.78 spread=6.0% attempts=1 discarded=4 ok
+AUDIT lean-erased sys title-only allocs=- bytes=- ns=12.42 median=12.56 worst=12.61 spread=1.5% attempts=1 discarded=0 ok
+AUDIT lean-erased sys floor-resize allocs=- bytes=- ns=0.65 median=0.65 worst=0.66 spread=1.4% attempts=1 discarded=0 ok
+AUDIT lean-erased sys floor-render allocs=- bytes=- ns=104.62 median=106.28 worst=108.73 spread=3.9% attempts=1 discarded=2 ok
+AUDIT lean-erased sys floor-use allocs=- bytes=- ns=105.46 median=106.14 worst=113.76 spread=7.9% attempts=1 discarded=2 ok
+AUDITREG lean-erased allocs=10 (alloc 10 realloc 0) bytes=776 frees=2
+AUDIT lean-erased sys m0 allocs=0 bytes=0 ns=26.81 median=27.12 worst=27.69 spread=3.3% attempts=2 discarded=3 ok
+AUDIT lean-erased sys m1 allocs=0 bytes=0 ns=30.19 median=30.23 worst=30.55 spread=1.2% attempts=2 discarded=2 ok
+AUDIT lean-erased sys m2 allocs=6 bytes=200 ns=230.41 median=233.20 worst=238.00 spread=3.3% attempts=1 discarded=0 ok
+AUDIT lean-erased sys m3 allocs=7 bytes=293 ns=274.78 median=276.94 worst=284.14 spread=3.4% attempts=1 discarded=0 ok
+AUDIT lean-erased sys m4 allocs=12 bytes=429 ns=449.07 median=460.03 worst=508.39 spread=13.2% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys plain allocs=2 bytes=101 ns=94.47 median=96.55 worst=97.66 spread=3.4% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys bare-window allocs=0 bytes=0 ns=21.63 median=21.96 worst=24.04 spread=11.2% attempts=2 discarded=6 SPREAD
+AUDIT lean-erased sys m0-empty-registry allocs=0 bytes=0 ns=26.56 median=26.77 worst=28.21 spread=6.2% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys unmodded-small allocs=- bytes=- ns=3.71 median=3.79 worst=3.84 spread=3.6% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys unmodded-small-bare allocs=- bytes=- ns=0.51 median=0.52 worst=0.52 spread=1.9% attempts=2 discarded=7 DOUBTFUL
+AUDITSIZE lean-erased handle_bytes=112 window_bytes=96 plain_bytes=152
+AUDIT lean-erased sys plain-resize allocs=- bytes=- ns=1.76 median=1.79 worst=1.90 spread=8.1% attempts=2 discarded=4 ok
+AUDIT lean-erased sys di-resize allocs=- bytes=- ns=3.01 median=3.06 worst=3.11 spread=3.1% attempts=1 discarded=5 ok
+AUDIT lean-erased sys plain-render allocs=- bytes=- ns=251.16 median=275.97 worst=470.23 spread=87.2% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys di-render allocs=- bytes=- ns=253.28 median=258.40 worst=272.24 spread=7.5% attempts=2 discarded=5 ok
+AUDIT lean-erased sys plain-use allocs=- bytes=- ns=247.80 median=250.22 worst=276.22 spread=11.5% attempts=2 discarded=0 SPREAD
+AUDIT lean-erased sys di-use allocs=- bytes=- ns=254.15 median=255.77 worst=258.64 spread=1.8% attempts=1 discarded=2 ok
+AUDIT lean-erased sys plain-usebuf allocs=- bytes=- ns=78.60 median=78.80 worst=79.89 spread=1.6% attempts=1 discarded=0 ok
+AUDIT lean-erased sys di-usebuf allocs=- bytes=- ns=85.80 median=86.16 worst=87.05 spread=1.5% attempts=1 discarded=0 ok
+AUDIT lean-erased sys di-access allocs=- bytes=- ns=4.09 median=4.09 worst=4.27 spread=4.4% attempts=1 discarded=0 ok
+AUDITRENDER lean-erased di=`main 641x480 dark resizes=29753344 status[clock]` plain=`main 641x480 dark resizes=48627712 status[clock]`
+AUDITCAL lean-erased sys fastest_mul_per_1000=101.5 fastest_pair_ns=29.29 process_age_s=55.0 pair_ns_by_size_at_end 8:33.6 16:35.0 24:35.0 32:34.1 64:34.5 96:34.5 128:35.6
+RUN pass=1 candidate=lean mode=--pool priming=40 try=0 affinity=C0 extra=--spin at 16:03:05
+AUDITHEAP lean-erased sys priming=40 pair_ns_by_size 8:34.0 16:34.0 24:34.0 32:34.0 64:34.0 96:34.1 128:34.2
+AUDITHEAP lean-erased pool pair_ns_by_size 8:9.3 16:9.3 24:9.3 32:9.3 64:9.3 96:9.3 128:9.3
+AUDIT lean-erased pool floor allocs=2 bytes=101 ns=20.61 median=20.66 worst=20.69 spread=0.4% attempts=1 discarded=0 ok
+AUDIT lean-erased pool title-only allocs=- bytes=- ns=1.93 median=1.94 worst=1.96 spread=1.4% attempts=1 discarded=0 ok
+AUDIT lean-erased pool floor-resize allocs=- bytes=- ns=0.64 median=0.64 worst=0.65 spread=0.6% attempts=1 discarded=0 ok
+AUDIT lean-erased pool floor-render allocs=- bytes=- ns=78.78 median=79.27 worst=80.21 spread=1.8% attempts=1 discarded=0 ok
+AUDIT lean-erased pool floor-use allocs=- bytes=- ns=78.73 median=78.99 worst=79.50 spread=1.0% attempts=1 discarded=0 ok
+AUDITREG lean-erased allocs=10 (alloc 10 realloc 0) bytes=776 frees=2
+AUDIT lean-erased pool m0 allocs=0 bytes=0 ns=17.46 median=17.48 worst=17.50 spread=0.2% attempts=1 discarded=0 ok
+AUDIT lean-erased pool m1 allocs=0 bytes=0 ns=21.57 median=21.68 worst=21.82 spread=1.2% attempts=1 discarded=0 ok
+AUDIT lean-erased pool m2 allocs=6 bytes=200 ns=58.53 median=58.85 worst=59.99 spread=2.5% attempts=1 discarded=0 ok
+AUDIT lean-erased pool m3 allocs=7 bytes=293 ns=78.85 median=79.57 worst=81.29 spread=3.1% attempts=1 discarded=0 ok
+AUDIT lean-erased pool m4 allocs=12 bytes=429 ns=114.50 median=117.29 worst=122.18 spread=6.7% attempts=1 discarded=0 ok
+AUDIT lean-erased pool plain allocs=2 bytes=101 ns=25.54 median=25.62 worst=27.16 spread=6.4% attempts=1 discarded=0 ok
+AUDIT lean-erased pool bare-window allocs=0 bytes=0 ns=12.43 median=12.45 worst=12.46 spread=0.2% attempts=1 discarded=0 ok
+AUDIT lean-erased pool m0-empty-registry allocs=0 bytes=0 ns=17.38 median=17.43 worst=17.51 spread=0.8% attempts=1 discarded=0 ok
+AUDIT lean-erased pool unmodded-small allocs=- bytes=- ns=3.44 median=3.46 worst=3.48 spread=1.2% attempts=1 discarded=0 ok
+AUDIT lean-erased pool unmodded-small-bare allocs=- bytes=- ns=0.47 median=0.47 worst=0.47 spread=1.5% attempts=2 discarded=0 ok
+AUDITSIZE lean-erased handle_bytes=112 window_bytes=96 plain_bytes=152
+AUDIT lean-erased pool plain-resize allocs=- bytes=- ns=2.05 median=2.06 worst=2.10 spread=2.4% attempts=1 discarded=0 ok
+AUDIT lean-erased pool di-resize allocs=- bytes=- ns=2.98 median=2.99 worst=3.05 spread=2.3% attempts=1 discarded=0 ok
+AUDIT lean-erased pool plain-render allocs=- bytes=- ns=116.97 median=118.95 worst=123.46 spread=5.5% attempts=1 discarded=0 ok
+AUDIT lean-erased pool di-render allocs=- bytes=- ns=124.44 median=126.72 worst=129.84 spread=4.3% attempts=1 discarded=0 ok
+AUDIT lean-erased pool plain-use allocs=- bytes=- ns=117.49 median=119.29 worst=124.85 spread=6.3% attempts=1 discarded=0 ok
+AUDIT lean-erased pool di-use allocs=- bytes=- ns=126.05 median=130.37 worst=137.65 spread=9.2% attempts=1 discarded=0 ok
+AUDIT lean-erased pool plain-usebuf allocs=- bytes=- ns=78.08 median=78.52 worst=79.84 spread=2.2% attempts=1 discarded=0 ok
+AUDIT lean-erased pool di-usebuf allocs=- bytes=- ns=86.45 median=87.94 worst=90.80 spread=5.0% attempts=1 discarded=0 ok
+AUDIT lean-erased pool di-access allocs=- bytes=- ns=4.15 median=4.15 worst=4.35 spread=4.9% attempts=2 discarded=0 ok
+AUDITRENDER lean-erased di=`main 641x480 dark resizes=22413312 status[clock]` plain=`main 641x480 dark resizes=22413312 status[clock]`
+AUDITCAL lean-erased pool fastest_mul_per_1000=103.0 fastest_pair_ns=2.73 process_age_s=9.2 pair_ns_by_size_at_end 8:9.8 16:9.8 24:9.7 32:9.8 64:9.4 96:9.4 128:9.4
+DONE at 16:03:15

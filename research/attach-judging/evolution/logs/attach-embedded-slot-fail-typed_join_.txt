@@ -1,0 +1,54 @@
+    Checking evo-fail v0.1.0 (research/attach-judging/evolution\attach-embedded-slot\evo-fail)
+warning: unexpected `cfg` condition name: `control`
+  --> evo-fail\src\bin\typed_join.rs:12:15
+   |
+12 |     #[cfg(not(control))]
+   |               ^^^^^^^
+   |
+   = help: expected names are: `docsrs`, `feature`, and `test` and 34 more
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(control)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(control)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `control`
+  --> evo-fail\src\bin\typed_join.rs:19:11
+   |
+19 |     #[cfg(control)]
+   |           ^^^^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(control)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(control)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+error[E0271]: type mismatch resolving `<Window as Host>::Mod == dyn Any`
+  --> evo-fail\src\bin\typed_join.rs:13:5
+   |
+13 | /     sketches::join::join(
+14 | |         &mut registry,
+15 | |         |window: &mut Window| window.title.clone(),
+16 | |         |tab: &mut di::Hosted<Tab>| tab.0,
+17 | |         |window, tab| format!("{window}/{tab}"),
+18 | |     );
+   | |_____^ expected trait `Any`, found trait `WindowMod`
+   |
+   = note: expected trait object `(dyn Any + 'static)`
+              found trait object `(dyn WindowMod + 'static)`
+   = help: `(dyn WindowMod + 'static)` implements `Any` so you could box the found value and coerce it to the trait object `Box<dyn Any>`, you will have to change the expected type as well
+note: required by a bound in `sketches::join::join`
+  --> sketches\src\join.rs:78:13
+   |
+72 | pub fn join<A, B, LA, LB, C>(
+...
+78 |     A: Host<Mod = dyn Any>,
+   |             ^^^^^^^^^^^^^ required by this bound in `join`
+
+For more information about this error, try `rustc --explain E0271`.
+warning: `evo-fail` (bin "typed_join") generated 2 warnings
+error: could not compile `evo-fail` (bin "typed_join") due to 1 previous error; 2 warnings emitted

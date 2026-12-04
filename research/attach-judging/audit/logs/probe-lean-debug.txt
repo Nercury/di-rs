@@ -1,0 +1,11 @@
+PROBE lean-erased p1a panic-in-constructor OK: drops ["second", "first", "parent"], live after 0
+PROBE lean-erased p1b registry-usable-after-1001-panics OK: children 4, drops ["never", "third", "second", "first", "parent"], live 0
+PROBE lean-erased p1c nested-panic OK: drops ["inner-child-1", "inner", "outer-child-1", "outer"], live 0
+PROBE lean-erased p2 child-drop-panics OK: drops ["fourth", "third-bomb", "second", "first", "parent"], live 0
+PROBE lean-erased p2b child-drop-panics-in-into_parent OK: drops ["fourth", "third-bomb", "second", "first", "parent"], live 0
+PROBE lean-erased p4 mem::replace-through-DerefMut HOLE: compiles and runs: scope now holds parent `never-went-through-the-registry` with the child built for `a`; the old parent `a` left without its children
+PROBE lean-erased p5a one-closure-expression-three-captures REJECTED: Err("di: `probe::p5::{{closure}}::{{closure}}` is already registered as a mod of `probe::Named`")
+PROBE lean-erased p5b two-functions-as-fn-pointers REJECTED: Err("di: `fn(di::Cx<'_>, &'_ mut probe::Named) -> u32` is already registered as a mod of `probe::Named`")
+PROBE lean-erased p5c two-function-items ACCEPTED: Ok(2)
+PROBE lean-erased p5d same-registration-twice REJECTED: Err("di: `mod_theme::register::{{closure}}` is already registered as a mod of `core::Window`")
+PROBE lean-erased p11 strong-Rc-in-hook HAZARD: drops ["parent (its Drop impl)", "child-state"] (hook returned 11); the child outlives the parent's Drop and nothing reports it

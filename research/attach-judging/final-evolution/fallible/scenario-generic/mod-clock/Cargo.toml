@@ -1,0 +1,15 @@
+# A copy of research/attach/mod-clock with the changes that let an app with fallible constructors
+# (`di::Builder<AppError>`) use it. `run-all.sh` prints the diff against the build under test.
+[package]
+name = "generic-mod-clock"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "mod_clock"
+
+[dependencies]
+di = { package = "di-fallible", path = "../../di" }
+editor-core = { package = "generic-core", path = "../core" }
+mod-statusbar = { package = "generic-mod-statusbar", path = "../mod-statusbar" }

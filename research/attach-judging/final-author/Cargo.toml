@@ -1,0 +1,52 @@
+# Final judgement from the mod author's seat of the consolidated step-1 build in research/attach.
+#
+# This workspace depends on the build under test by relative path and never changes it.
+#
+# - mod-autosave: a stateful mod of `Window` that is itself a parent with one patch point.
+# - mod-backup:   a mod of the autosave value, from a second crate.
+#                 Both are the mods the earlier author judge wrote against the four candidates
+#                 (../author/attach-*), with the same behaviour and drop order.
+# - judge-app:    the main crate with all six registrations (theme, logger, statusbar, clock,
+#                 autosave, backup); `judge-plain` is the same run on the variant below.
+# - variant-exclusive: what the two mods look like when rendering is an exclusive event:
+#                 `ext-repaint`, a third crate that adds that event to core's `Window`, and the
+#                 two mods as plain structs.
+# - misuse:       the provoked mistakes. The library holds the ones the compiler stops (one
+#                 feature each, control-paired); src/bin holds the ones that compile and run.
+# - inference:    where a mod author has to write a type: the awkward shapes of constructors
+#                 and hooks, run as tests, and the forms the compiler rejects.
+# - cx-burden:    what passing the context by value costs, and what a handle that carries it
+#                 costs instead.
+#
+# How to run, from this directory:
+#
+#   bash run.sh           everything below, one line per finding; details in target/logs/
+#   bash count.sh         code lines and Rc / Weak / Cell of the two mods, all five builds
+#   bash suggestions.sh   the three small changes to di this judgement suggests, tried on a
+#                         scratch copy of the build below target/scratch
+#   cargo +stable run -p judge-app
+#   cargo +stable test --workspace
+#   cargo +stable check -p misuse --features wrong_parent_event      (one rejected mistake)
+#
+# The [workspace] table keeps cargo from walking up to the repository root. Everything that is
+# written while running (build output, logs, the scratch copy) goes below target/, which the
+# repository ignores.
+[workspace]
+members = [
+    "mod-autosave",
+    "mod-backup",
+    "judge-app",
+    "misuse",
+    "inference",
+    "cx-burden",
+    "variant-exclusive/ext-repaint",
+    "variant-exclusive/mod-autosave-plain",
+    "variant-exclusive/mod-backup-plain",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false

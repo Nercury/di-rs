@@ -1,0 +1,9 @@
+[package]
+name = "mod-backup"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../di" }
+mod-autosave = { path = "../mod-autosave" }

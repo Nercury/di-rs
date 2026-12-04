@@ -1,0 +1,16 @@
+# The calls of ../paths.rs against the research build, research/attach/di. A workspace of its
+# own, see `code-crate`.
+[workspace]
+
+[package]
+name = "code-research"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[lib]
+name = "paths"
+
+[dependencies]
+di = { path = "../../../../attach/di" }

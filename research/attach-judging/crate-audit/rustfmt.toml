@@ -1,0 +1,4 @@
+# The formatting of research/attach and of the earlier audits, whose sources are ported here
+# line by line.
+max_width = 120
+use_small_heuristics = "Max"

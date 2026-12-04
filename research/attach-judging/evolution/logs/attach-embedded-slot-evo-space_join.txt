@@ -1,0 +1,13 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests\space_join.rs (target\debug\build\evo/154c27b127a5d9e5\out\space_join-154c27b127a5d9e5.exe)
+
+running 1 test
+test s1_join_with_mut_access_to_both_parents ... 
+thread 's1_join_with_mut_access_to_both_parents' (28424) panicked at evo\tests\space_join.rs:53:13:
+the join constructor failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+S1 embedded-slot: removing the room: ["end hall/bob", "drop room-child", "room hall dropped"]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

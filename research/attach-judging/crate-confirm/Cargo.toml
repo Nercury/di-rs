@@ -1,0 +1,34 @@
+# Confirmation of the fix round on the `di` crate at the repository root (version 0.3.0).
+#
+# The suites of the two verifiers are re-run where they are (../crate-audit, ../crate-review);
+# `confirm.sh` drives them and keeps what they print below target/logs. This workspace holds
+# only what is new in this round:
+#
+# - probes    `allocs`: the allocations of the scenario rows, counted with an allocator of this
+#             directory on the scenario crates of ../crate-audit, on the scenario by hand and on
+#             examples/editor.rs of the crate; `stack`: what a level takes when scopes that own
+#             each other are dropped, for the two shapes the docs name and for others;
+#             tests/statements.rs: the sentences this round added to the docs, against behaviour.
+# - rejected  uses that must not compile, one cargo feature each, control-paired, for the same
+#             sentences.
+#
+# Everything depends on the crate by relative path and only reads it. Never format this
+# workspace with `cargo fmt --all`, and do not run `cargo fmt` at all without `--check`: path
+# dependencies and `#[path]` modules of the crate under test would be rewritten.
+#
+# The [workspace] table keeps cargo from walking up to the repository root. Build output and
+# logs go below target/, which the repository ignores.
+[workspace]
+members = ["probes", "rejected"]
+# The package that confirm.sh unpacks below target/ is a workspace of its own.
+exclude = ["target"]
+resolver = "3"
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[profile.release]
+# The default release profile: nothing is tuned, as in the builds this is compared with.

@@ -1,0 +1,15 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests\fallible_async.rs (target\debug\build\evo/072f4a4865df2608\out\fallible_async-072f4a4865df2608.exe)
+
+running 5 tests
+test f0_infallible_users_are_untouched ... ok
+test f1_fallible_mod_two_levels_down ... F1 static: error = Err(Last(Last(NoTimeSource)))
+F1 static: error type = core::result::Result<(), di::list::Failed<di::list::Failed<fallible_async::NoTimeSource, di::list::Never>, di::list::Never>>
+ok
+test f1b_nothing_fallible_costs_nothing ... ok
+test f2_async_mod_two_levels_down ... F2 static: the whole nested create is one unboxed future of 488 bytes
+ok
+test f3_the_future_of_generic_code_is_send_when_its_parts_are ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

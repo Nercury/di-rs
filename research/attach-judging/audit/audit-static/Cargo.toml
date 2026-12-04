@@ -1,0 +1,15 @@
+[package]
+name = "audit-static"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+di = { path = "../attach-static/di" }
+core = { path = "../attach-static/core" }
+mod-theme = { path = "../attach-static/mod-theme" }
+mod-logger = { path = "../attach-static/mod-logger" }
+mod-statusbar = { path = "../attach-static/mod-statusbar" }
+mod-clock = { path = "../attach-static/mod-clock" }

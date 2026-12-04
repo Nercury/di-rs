@@ -1,0 +1,29 @@
+# Fallible and async constructors on the new di, and what they do to the crates around it.
+[package]
+name = "fallible-probe"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+di = { package = "di-fallible", path = "../di" }
+# The scenario's crates, unchanged ...
+editor-core = { package = "fallible-core", path = "../scenario/core" }
+mod-theme = { package = "fallible-mod-theme", path = "../scenario/mod-theme" }
+mod-logger = { package = "fallible-mod-logger", path = "../scenario/mod-logger" }
+mod-statusbar = { package = "fallible-mod-statusbar", path = "../scenario/mod-statusbar" }
+mod-clock = { package = "fallible-mod-clock", path = "../scenario/mod-clock" }
+# ... and with the changes an app with fallible constructors needs of them.
+generic_core = { package = "generic-core", path = "../scenario-generic/core" }
+generic_theme = { package = "generic-mod-theme", path = "../scenario-generic/mod-theme" }
+generic_logger = { package = "generic-mod-logger", path = "../scenario-generic/mod-logger" }
+generic_statusbar = { package = "generic-mod-statusbar", path = "../scenario-generic/mod-statusbar" }
+generic_clock = { package = "generic-mod-clock", path = "../scenario-generic/mod-clock" }
+# ... and written against a registration trait and a context trait (../registrar).
+registrar = { path = "../registrar" }
+trait_core = { package = "trait-core", path = "../scenario-trait/core" }
+trait_theme = { package = "trait-mod-theme", path = "../scenario-trait/mod-theme" }
+trait_logger = { package = "trait-mod-logger", path = "../scenario-trait/mod-logger" }
+trait_statusbar = { package = "trait-mod-statusbar", path = "../scenario-trait/mod-statusbar" }
+trait_clock = { package = "trait-mod-clock", path = "../scenario-trait/mod-clock" }

@@ -1,0 +1,16 @@
+error: future cannot be sent between threads safely
+  --> async_send.rs:27:13
+   |
+27 |             Box::pin(async move { (self.0)(parent).await })
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ future created by async block is not `Send`
+   |
+   = help: within `{async block@async_send.rs:27:22: 27:32}`, the trait `Send` is not implemented for `<F as AsyncFnMut<(&mut P,)>>::CallRefFuture<'_>`
+note: future is not `Send` as it awaits another future which is not `Send`
+  --> async_send.rs:27:35
+   |
+27 |             Box::pin(async move { (self.0)(parent).await })
+   |                                   ^^^^^^^^^^^^^^^^ await occurs here on type `<F as AsyncFnMut<(&mut P,)>>::CallRefFuture<'_>`, which is not `Send`
+   = note: required for the cast from `Pin<Box<{async block@async_send.rs:27:22: 27:32}>>` to `Pin<Box<dyn Future<Output = u32> + Send>>`
+
+error: aborting due to 1 previous error
+

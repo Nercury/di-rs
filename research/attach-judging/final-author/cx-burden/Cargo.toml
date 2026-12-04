@@ -1,0 +1,22 @@
+[package]
+name = "cx-burden"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../attach/di" }
+editor-core = { path = "../../../attach/core" }
+mod-theme = { path = "../../../attach/mod-theme" }
+mod-logger = { path = "../../../attach/mod-logger" }
+mod-statusbar = { path = "../../../attach/mod-statusbar" }
+mod-clock = { path = "../../../attach/mod-clock" }
+mod-autosave = { path = "../mod-autosave" }
+mod-backup = { path = "../mod-backup" }
+
+# What passing the context by value costs the three roles, and what a scope that carries its
+# registry would cost instead. `cargo run -p cx-burden` prints the findings as `CX` lines.
+# The feature switches one item to a form the compiler rejects; `run.sh` keeps the output.
+[features]
+bound_as_child = []

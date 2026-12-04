@@ -1,0 +1,23 @@
+[package]
+name = "probes"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+# `many` instantiates 10,000 child types: a quarter of a minute to build unoptimized, minutes in
+# the release profile. Building the workspace does not build it; `run-probes.sh` does.
+many = []
+
+[[bin]]
+name = "many"
+path = "src/bin/many.rs"
+required-features = ["many"]
+
+[dependencies]
+di = { path = "../../../attach/di" }
+editor-core = { path = "../../../attach/core" }
+mod-theme = { path = "../../../attach/mod-theme" }
+mod-logger = { path = "../../../attach/mod-logger" }
+mod-statusbar = { path = "../../../attach/mod-statusbar" }
+mod-clock = { path = "../../../attach/mod-clock" }

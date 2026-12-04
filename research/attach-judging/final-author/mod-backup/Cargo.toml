@@ -1,0 +1,13 @@
+[package]
+name = "mod-backup"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../attach/di" }
+mod-autosave = { path = "../mod-autosave" }
+
+[dev-dependencies]
+editor-core = { path = "../../../attach/core" }

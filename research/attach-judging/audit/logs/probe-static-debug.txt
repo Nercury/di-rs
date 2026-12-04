@@ -1,0 +1,7 @@
+PROBE static p1a panic-in-constructor OK: drops ["second", "first", "parent"], live after 0
+PROBE static p1b registry-usable-after-1001-panics OK: drops ["never", "third", "second", "first", "parent"], live 0
+PROBE static p1c nested-panic OK: drops ["inner-child-1", "inner", "outer-child-1", "outer"], live 0
+PROBE static p2 child-drop-panics OK: drops ["fourth", "third-bomb", "second", "first", "parent"], live 0
+PROBE static p2b child-drop-panics-in-into_parent OK: drops ["fourth", "third-bomb", "second", "first", "parent"], live 0
+PROBE static p4 mem::replace-through-DerefMut HOLE: compiles and runs: scope now holds parent `never-went-through-the-registry` with the child built for `a`; the old parent `a` left without its children
+PROBE static p5 same-mod-twice ACCEPTED: two registrations of one mod type give 32 bytes of children (two Tags); by-type lookup of Tag is then a compile error (E0283)

@@ -1,0 +1,66 @@
+# Regression and cost audit of the `di` crate at the repository root (version 0.3.0), after the
+# step-1 design moved into it from research/attach with two decisions applied: `Send + Sync` on
+# what the registry stores, and no methods on `Scope`.
+#
+# The question: did the move and the two decisions change behaviour or cost, and do the new
+# guarantees hold? Everything here depends on the crate by relative path and never changes it.
+#
+# What is here, and the script that runs it (each writes its transcript below target/logs):
+#
+# - suite.sh     the crate's own tests (debug and release), example, clippy, rustdoc and fmt from
+#                clean, on stable and nightly.
+# - scenario     the editor scenario of research/attach (core, the four mods), ported to the call
+#                forms of the crate and to a `Send + Sync` test sink, nothing else changed: the
+#                same types, the same sizes, the same hooks.
+# - probes       the attack probes of ../final-audit/probes ported to the crate (`probe`, `stack`,
+#                `many`), with what the move added (`decisions`: the duplicate report, a scope
+#                without methods, panics at every position; `example`: the counts the crate docs
+#                state about examples/editor.rs). `probes.sh` runs them in both profiles next to
+#                the unchanged probes of the research build and compares what the two print
+#                (`tools/compare_probes.py`).
+# - harness      the adapter of the crate for the uniform timing harness of the earlier audits
+#                (../audit/common/common.rs), a port of ../final-audit/harness line by line.
+#                `campaign.ps1` runs it in turns with the unchanged adapter of research/attach,
+#                each in three link layouts; `tools/compare.py` puts the two side by side.
+# - code         two libraries that make the same calls, one against the crate and one against
+#                the research build. `code.sh` compiles both to assembly and compares the
+#                instructions function by function (`tools/asmdiff.py`), and does the same for
+#                the two adapters of the harness.
+# - threads      decision 1 at run time: the islands tests, and `threads`, the create+drop and
+#                emit timings on 1 to 8 threads with one shared registry against a registry per
+#                thread. `threads.sh` runs both (`tools/threads.py` tabulates).
+# - fixtures     uses that must not compile, one cargo feature each, control-paired;
+#                `fixtures.sh [toolchain]` checks them and keeps what the compiler said.
+# - legacy.sh    the research build of the 0.2 defects against its copy of the old crate.
+#
+# Formatting: `cargo +stable fmt`, never with `--all`. `--all` also formats path dependencies,
+# and those are the crate under test and research/attach. The two modules that live outside this
+# directory (the example of the crate in `probes`, the harness of the earlier audit in `harness`)
+# are marked `rustfmt::skip` for the same reason.
+#
+# The [workspace] table keeps cargo from walking up to the repository root. Everything that is
+# written while running (build output, logs) goes below target/, which the repository ignores.
+[workspace]
+members = [
+    "scenario/core",
+    "scenario/mod-theme",
+    "scenario/mod-logger",
+    "scenario/mod-statusbar",
+    "scenario/mod-clock",
+    "harness",
+    "probes",
+    "threads",
+    "fixtures",
+]
+# Workspaces of their own: two libraries of one name, see code/crate/Cargo.toml.
+exclude = ["code/crate", "code/research"]
+resolver = "3"
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[profile.release]
+# The default release profile, as in the build this is compared with: nothing is tuned here.

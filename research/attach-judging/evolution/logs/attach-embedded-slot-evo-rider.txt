@@ -1,0 +1,10 @@
+   Compiling evo v0.1.0 (research/attach-judging/evolution\attach-embedded-slot\evo)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.35s
+     Running tests\rider.rs (target\debug\build\evo/e682730a6403becf\out\rider-e682730a6403becf.exe)
+
+running 1 test
+test a_foreign_value_rides_in_a_typed_slot ... RIDER embedded-slot: a non-contract value rides in Slot<dyn PanelMod>; size_of Slot = 16
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,14 @@
+PROBE components p1a panic-in-constructor OK: drops ["second", "first", "parent"], live after 0
+PROBE components p1b registry-usable-after-1001-panics OK: children 4, drops ["never", "third", "second", "first", "parent"], live 0
+PROBE components p1d register-after-panics OK: Ok(())
+PROBE components p1c nested-panic OK: drops ["inner-child-1", "inner", "outer-child-1", "outer"], live 0
+PROBE components p1e fresh-registry OK: Ok(1)
+PROBE components p2 child-drop-panics DEFECT: drops ["fourth", "third-bomb", "first", "second", "parent"], live 0
+PROBE components p2b child-drop-panics-in-into_parent DEFECT: drops ["fourth", "third-bomb", "first", "second", "parent"], live 0
+PROBE components p4 mem::replace-through-DerefMut HOLE: compiles and runs: scope now holds parent `never-went-through-the-registry` with the component built for `a`; the old parent `a` left without its components
+PROBE components p4b field-write-bypasses-hooks NOTE: after `window.size = (1,1)`: `w 1x1 light resizes=0`; after resize(2,2): `w 2x2 light resizes=1`
+PROBE components p5a one-closure-expression-three-captures REJECTED: Err("di: `probe::Tag` is already attached to `probe::Named`")
+PROBE components p5b two-mods-same-component-type REJECTED: Err("di: `alloc::string::String` is already attached to `probe::Named`")
+PROBE components p5d same-patch-twice ACCEPTED: Ok(2) (the patch ran this many times)
+PROBE components p6a register-while-scope-alive (type had mods) REJECTED: Err("di: cannot register a mod of `editor_core::Window` while one of its scopes is alive")
+PROBE components p6b register-while-scope-alive (type had no mods yet) ACCEPTED-SILENTLY: registration Ok("ok"); the scope that was alive renders `early 10x10 light` (theme Light, 0 components), a new one has theme Dark and 1 components

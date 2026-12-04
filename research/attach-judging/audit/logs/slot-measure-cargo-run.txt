@@ -1,0 +1,49 @@
+DETAIL render di="[main] 800x600 dark resizes=0 status[clock]" plain="[main] 800x600 dark resizes=0 status[clock]"
+DETAIL render di="[main] 1024x768 dark resizes=1 status[clock]" plain="[main] 1024x768 dark resizes=1 status[clock]"
+DETAIL render di="[main] 640x480 dark resizes=2 status[clock]" plain="[main] 640x480 dark resizes=2 status[clock]"
+DETAIL machine calibration=97 at full speed (ns per 1000 dependent multiply-add steps)
+DETAIL alloc-pair ns: best=19.00 median=19.07 worst=19.18 spread=0.4% calibration=100/101 child_ms=134 sets=5 counting=5 (best of each set: 19.5 19.3 19.5 19.1 19.0)
+DETAIL floor ns: best=2.28 median=2.32 worst=2.33 spread=1.7% calibration=99/101 child_ms=17 sets=5 counting=5 (best of each set: 2.3 2.3 2.3 2.3 2.3)
+DETAIL m0 allocs=0 reallocs=0 frees=0 bytes=0 ns: best=8.16 median=8.19 worst=8.21 spread=0.3% calibration=99/100 child_ms=58 sets=5 counting=5 (best of each set: 8.4 8.2 8.2 8.2 8.2)
+DETAIL m1 allocs=0 reallocs=0 frees=0 bytes=0 ns: best=8.57 median=8.69 worst=8.74 spread=1.4% calibration=99/101 child_ms=61 sets=5 counting=5 (best of each set: 8.7 8.6 8.6 8.6 8.7)
+DETAIL m2 allocs=1 reallocs=0 frees=1 bytes=32 ns: best=29.45 median=29.65 worst=29.66 spread=0.7% calibration=99/102 child_ms=208 sets=5 counting=5 (best of each set: 31.4 30.4 29.4 30.2 29.6)
+DETAIL m3 allocs=4 reallocs=0 frees=4 bytes=197 ns: best=101.22 median=101.33 worst=101.39 spread=0.1% calibration=100/101 child_ms=710 sets=5 counting=5 (best of each set: 105.3 102.2 102.2 101.2 101.7)
+DETAIL m4 allocs=5 reallocs=0 frees=5 bytes=229 ns: best=124.56 median=124.99 worst=125.15 spread=0.3% calibration=99/101 child_ms=875 sets=5 counting=4 (best of each set: 124.8 124.6 132.1 132.6 126.1)
+DETAIL plain allocs=2 reallocs=0 frees=2 bytes=101 ns: best=57.27 median=57.35 worst=57.41 spread=0.1% calibration=98/100 child_ms=402 sets=5 counting=5 (best of each set: 57.6 57.8 57.3 57.6 57.9)
+DETAIL use plain ns: best=64.25 median=64.82 worst=65.09 spread=0.9% calibration=99/102 child_ms=454 sets=5 counting=5 (best of each set: 65.5 64.3 64.7 66.0 65.0)
+DETAIL use di ns: best=69.92 median=70.47 worst=70.57 spread=0.8% calibration=100/102 child_ms=493 sets=5 counting=5 (best of each set: 70.1 69.9 71.8 72.9 70.1)
+DETAIL resize plain ns: best=0.60 median=0.60 worst=0.60 spread=0.7% calibration=100/100 child_ms=5 sets=5 counting=5 (best of each set: 0.6 0.6 0.6 0.6 0.6)
+DETAIL resize di ns: best=3.04 median=3.08 worst=3.13 spread=1.5% calibration=99/101 child_ms=22 sets=5 counting=5 (best of each set: 3.0 3.0 3.0 3.0 3.1)
+DETAIL render plain ns: best=62.11 median=62.33 worst=62.50 spread=0.4% calibration=99/102 child_ms=437 sets=5 counting=5 (best of each set: 63.8 63.0 62.2 62.1 64.1)
+DETAIL render di ns: best=66.12 median=66.38 worst=66.54 spread=0.4% calibration=100/102 child_ms=465 sets=5 counting=5 (best of each set: 66.3 66.1 66.2 66.4 68.6)
+DETAIL after-3s floor ns=3.7 with calibration=160/160 (1.64x the full-speed calibration)
+DETAIL after-3s m4 ns=195.0 with calibration=160/152 (1.56x the full-speed calibration)
+DETAIL after-3s plain ns=89.3 with calibration=162/152 (1.56x the full-speed calibration)
+DETAIL size slot_bytes=16 window_bytes=64 plain_window_bytes=48 plain_editor_bytes=112 registry_bytes=40
+DETAIL registration allocs=8 reallocs=0 bytes=476
+VARIANT slot chain      mods=1 allocs=1 bytes=24 slot_bytes=16 create_drop_ns=21.8 dispatch_ns=1.61
+VARIANT slot vec-of-box mods=1 allocs=2 bytes=72 slot_bytes=24 create_drop_ns=40.6 dispatch_ns=1.61
+VARIANT slot one-or-vec mods=1 allocs=1 bytes=8 slot_bytes=24 create_drop_ns=21.2 dispatch_ns=1.61
+VARIANT slot chain      mods=2 allocs=2 bytes=48 slot_bytes=16 create_drop_ns=42.2 dispatch_ns=2.78
+VARIANT slot vec-of-box mods=2 allocs=3 bytes=80 slot_bytes=24 create_drop_ns=60.4 dispatch_ns=2.81
+VARIANT slot one-or-vec mods=2 allocs=3 bytes=48 slot_bytes=24 create_drop_ns=59.7 dispatch_ns=2.79
+VARIANT slot chain      mods=4 allocs=4 bytes=96 slot_bytes=16 create_drop_ns=84.8 dispatch_ns=5.65
+VARIANT slot vec-of-box mods=4 allocs=5 bytes=96 slot_bytes=24 create_drop_ns=100.6 dispatch_ns=5.59
+VARIANT slot one-or-vec mods=4 allocs=6 bytes=96 slot_bytes=24 create_drop_ns=125.9 dispatch_ns=5.76
+VARIANT lookup hashmap-siphash  types=2 hit_ns=5.21 miss_ns=4.46
+VARIANT lookup hashmap-identity types=2 hit_ns=1.34 miss_ns=0.80
+VARIANT lookup vec-linear       types=2 hit_ns=0.80 miss_ns=0.80
+VARIANT lookup hashmap-siphash  types=32 hit_ns=5.21 miss_ns=4.47
+VARIANT lookup hashmap-identity types=32 hit_ns=1.34 miss_ns=0.79
+VARIANT lookup vec-linear       types=32 hit_ns=7.36 miss_ns=7.48
+VARIANT dispatch split-borrow mods=2 ns=2.42
+VARIANT dispatch lend         mods=2 ns=5.42
+RESULT m0 allocs=0 bytes=0 ns=8.2
+RESULT m1 allocs=0 bytes=0 ns=8.6
+RESULT m2 allocs=1 bytes=32 ns=29.4
+RESULT m3 allocs=4 bytes=197 ns=101.2
+RESULT m4 allocs=5 bytes=229 ns=124.6
+RESULT plain allocs=2 bytes=101 ns=57.3
+RESULT size handle_bytes=64 window_bytes=64
+RESULT registration allocs=8 bytes=476
+RESULT use plain_ns=64.3 di_ns=69.9

@@ -1,0 +1,4 @@
+# The formatting of the earlier audits, whose probes these stand beside. Format single files
+# with `rustfmt`, never the workspace with `cargo fmt`: see Cargo.toml.
+max_width = 120
+use_small_heuristics = "Max"

@@ -1,0 +1,2 @@
+   Compiling di v0.0.0 (research/attach-judging/evolution\attach-components\di)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.53s

@@ -1,0 +1,26 @@
+# The attack probes of ../final-audit/probes, ported to the `di` crate at the repository root,
+# and the probes of what the move added (`decisions`). `../probes.sh` runs them.
+[package]
+name = "probes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# `many` instantiates 10,000 child types: a quarter of a minute to build unoptimized, minutes in
+# the release profile. Building the workspace does not build it; `probes.sh` does.
+many = []
+
+[[bin]]
+name = "many"
+path = "src/bin/many.rs"
+required-features = ["many"]
+
+[dependencies]
+di = { path = "../../../.." }
+editor-core = { path = "../scenario/core" }
+mod-theme = { path = "../scenario/mod-theme" }
+mod-logger = { path = "../scenario/mod-logger" }
+mod-statusbar = { path = "../scenario/mod-statusbar" }
+mod-clock = { path = "../scenario/mod-clock" }

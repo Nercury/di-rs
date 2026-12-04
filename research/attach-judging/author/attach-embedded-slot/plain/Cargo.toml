@@ -1,0 +1,10 @@
+[package]
+name = "plain"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+# For `Theme` and the drop-recording scaffolding only: this crate does not use di.
+core.workspace = true

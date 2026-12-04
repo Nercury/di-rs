@@ -1,0 +1,16 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+default-run = "app"
+
+[dependencies]
+di = { path = "../di" }
+core = { path = "../core" }
+mod-theme = { path = "../mod-theme" }
+mod-logger = { path = "../mod-logger" }
+mod-statusbar = { path = "../mod-statusbar" }
+mod-clock = { path = "../mod-clock" }
+# Only its library: the counting allocator, which lets the checks count allocations.
+measure = { path = "../measure", default-features = false }

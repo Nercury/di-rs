@@ -1,0 +1,19 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.43s
+     Running `target\debug\app.exe`
+  first render:  main 800x600 dark resizes=0 status[clock]
+  second render: main 640x480 dark resizes=2 status[clock]
+  after the drop: ["clock", "statusbar", "logger: closed after 2 resizes", "window"]
+  c6: a parent without mods costs one TypeId lookup that misses; its scope is 32 bytes larger than the parent
+  c8: a constructor cycle panics after 64 nested creates: di: creating `app::c8_reentrancy::Node` nests 64 creates deep; a mod constructor creates its own parent type without end
+  c11: registering a component type twice panics: di: `mod_logger::Logger` is already attached to `editor_core::Window`
+PASS c1 decoupling
+PASS c2 patch
+PASS c3 live state
+PASS c4 nested
+PASS c5 dying
+PASS c6 unused costs nothing
+PASS c7 panic safety
+PASS c8 re-entrancy
+PASS c9 access
+PASS c10 no unsafe
+PASS c11 order

@@ -1,0 +1,18 @@
+# Islands: one locked registry shared by several threads, every thread with its own scopes.
+[package]
+name = "islands-probe"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { package = "di-islands", path = "../di" }
+
+[dev-dependencies]
+# The scenario with a `Send + Sync` test sink: its four mod crates are unchanged.
+editor-core = { package = "islands-core", path = "../scenario-sync/core" }
+mod-theme = { package = "islands-mod-theme", path = "../scenario-sync/mod-theme" }
+mod-logger = { package = "islands-mod-logger", path = "../scenario-sync/mod-logger" }
+mod-statusbar = { package = "islands-mod-statusbar", path = "../scenario-sync/mod-statusbar" }
+mod-clock = { package = "islands-mod-clock", path = "../scenario-sync/mod-clock" }

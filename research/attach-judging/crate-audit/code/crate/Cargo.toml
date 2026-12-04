@@ -1,0 +1,20 @@
+# The calls of ../paths.rs against the `di` crate at the repository root. `../../code.sh`
+# compiles this to assembly, and `code-research` beside it.
+#
+# A workspace of its own, like `code-research`: the two libraries have the same name, so that
+# the mangled names and the type names in their code differ in hashes only, and two libraries
+# of one name cannot be built into one target directory.
+[workspace]
+
+[package]
+name = "code-crate"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[lib]
+name = "paths"
+
+[dependencies]
+di = { path = "../../../../.." }

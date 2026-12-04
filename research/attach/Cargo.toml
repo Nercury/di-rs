@@ -1,0 +1,24 @@
+# Research build: the consolidated design of step 1 in plans/di-core.md. What it demonstrates,
+# its guarantees, its measured costs and its commands are in the crate docs of `di`
+# (di/src/lib.rs). The `[workspace]` table keeps cargo from walking up to the repository root.
+# `versus/` is not a member: it is a workspace of its own, because it also builds the sibling
+# directory research/attach-components.
+[workspace]
+members = [
+    "di",
+    "core",
+    "mod-theme",
+    "mod-logger",
+    "mod-statusbar",
+    "mod-clock",
+    "app",
+    "fixtures",
+    "measure",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false

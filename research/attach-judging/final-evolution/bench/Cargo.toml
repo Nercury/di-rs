@@ -1,0 +1,57 @@
+# Timings for the evolution probes, release profile. One binary holds the same loops against the
+# unchanged di and against the patched copies, so that the numbers of one run can be compared.
+#
+#   cargo +stable build --release -p evo-bench
+#   target/release/threads.exe     create+drop and use on 1, 2, 4 and 8 threads, one registry shared
+#   target/release/single.exe      what each patch costs a single-threaded user, on one fast core
+[package]
+name = "evo-bench"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+# The build under test, unchanged.
+di = { path = "../../../attach/di" }
+editor-core = { path = "../../../attach/core" }
+mod-theme = { path = "../../../attach/mod-theme" }
+mod-logger = { path = "../../../attach/mod-logger" }
+mod-statusbar = { path = "../../../attach/mod-statusbar" }
+mod-clock = { path = "../../../attach/mod-clock" }
+# Islands: the copy with `Send + Sync` registrations, and the scenario with a `Send + Sync` sink.
+di_islands = { package = "di-islands", path = "../islands/di" }
+editor_core_islands = { package = "islands-core", path = "../islands/scenario-sync/core" }
+mod_theme_islands = { package = "islands-mod-theme", path = "../islands/scenario-sync/mod-theme" }
+mod_logger_islands = { package = "islands-mod-logger", path = "../islands/scenario-sync/mod-logger" }
+mod_statusbar_islands = { package = "islands-mod-statusbar", path = "../islands/scenario-sync/mod-statusbar" }
+mod_clock_islands = { package = "islands-mod-clock", path = "../islands/scenario-sync/mod-clock" }
+# The copy with the mode parameter, and the unchanged scenario against it.
+di_modes = { package = "di-modes", path = "../modes/di" }
+editor_core_modes = { package = "modes-core", path = "../modes/scenario/core" }
+mod_theme_modes = { package = "modes-mod-theme", path = "../modes/scenario/mod-theme" }
+mod_logger_modes = { package = "modes-mod-logger", path = "../modes/scenario/mod-logger" }
+mod_statusbar_modes = { package = "modes-mod-statusbar", path = "../modes/scenario/mod-statusbar" }
+mod_clock_modes = { package = "modes-mod-clock", path = "../modes/scenario/mod-clock" }
+# The copy whose children are `Send`.
+di_sendable = { package = "di-sendable", path = "../sendable/di" }
+# The copy with fallible and async constructors: the unchanged scenario against it, and the
+# scenario written against the registration and context traits.
+di_fallible = { package = "di-fallible", path = "../fallible/di" }
+editor_core_fallible = { package = "fallible-core", path = "../fallible/scenario/core" }
+mod_theme_fallible = { package = "fallible-mod-theme", path = "../fallible/scenario/mod-theme" }
+mod_logger_fallible = { package = "fallible-mod-logger", path = "../fallible/scenario/mod-logger" }
+mod_statusbar_fallible = { package = "fallible-mod-statusbar", path = "../fallible/scenario/mod-statusbar" }
+mod_clock_fallible = { package = "fallible-mod-clock", path = "../fallible/scenario/mod-clock" }
+editor_core_trait = { package = "trait-core", path = "../fallible/scenario-trait/core" }
+mod_theme_trait = { package = "trait-mod-theme", path = "../fallible/scenario-trait/mod-theme" }
+mod_logger_trait = { package = "trait-mod-logger", path = "../fallible/scenario-trait/mod-logger" }
+mod_statusbar_trait = { package = "trait-mod-statusbar", path = "../fallible/scenario-trait/mod-statusbar" }
+mod_clock_trait = { package = "trait-mod-clock", path = "../fallible/scenario-trait/mod-clock" }
+# The copy with keys, and the unchanged scenario against it.
+di_keys = { package = "di-keys", path = "../keys/di" }
+editor_core_keys = { package = "keys-core", path = "../keys/scenario/core" }
+mod_theme_keys = { package = "keys-mod-theme", path = "../keys/scenario/mod-theme" }
+mod_logger_keys = { package = "keys-mod-logger", path = "../keys/scenario/mod-logger" }
+mod_statusbar_keys = { package = "keys-mod-statusbar", path = "../keys/scenario/mod-statusbar" }
+mod_clock_keys = { package = "keys-mod-clock", path = "../keys/scenario/mod-clock" }

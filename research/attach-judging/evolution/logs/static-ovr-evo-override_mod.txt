@@ -1,0 +1,10 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running tests\override_mod.rs (target\debug\build\evo/e01442f64b949a1f\out\override_mod-e01442f64b949a1f.exe)
+
+running 2 tests
+test o1_remove_and_replace_by_mod_type_after_the_registrations ... O1 static: registry type after replacing = di::Registry<(di::list::Slot<mod_statusbar::StatusBar, (mod_clock::AttachClock, ())>, (di::list::Slot<core::Window, (mod_statusbar::AttachStatusBar, (override_mod::LoudLogger, (mod_theme::DarkTheme, ())))>, ()))>
+ok
+test o2_stranded_dependents ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

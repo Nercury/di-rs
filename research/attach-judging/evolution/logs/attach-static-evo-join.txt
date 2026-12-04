@@ -1,0 +1,23 @@
+   Compiling evo v0.1.0 (research/attach-judging/evolution\attach-static\evo)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.46s
+     Running tests\join.rs (target\debug\build\evo/4defd43e26960167\out\join-4defd43e26960167.exe)
+
+running 5 tests
+test j1_lifecycle ... J1 static registry type: di::Registry<(di::list::Slot<join::Guest, (evo::join::JoinB<&str, &str, join::Visit, join::j1_lifecycle::{{closure}}, join::visit::{{closure}}>, ())>, (di::list::Slot<join::Room, (evo::join::JoinA<&str, &str, join::Visit, join::j1_lifecycle::{{closure}}, join::visit::{{closure}}>, ())>, ()))>
+J1 static registry size: 32 bytes
+ok
+test j2_drop_order_of_the_older_parent ... J2 static drop order of the older parent: ["drop r2 (registered after the join)", "end hall/ann", "drop r1 (registered before the join)"]
+ok
+test j3_panic_in_a_product_constructor ... 
+thread 'j3_panic_in_a_product_constructor' (35516) panicked at evo\tests\join.rs:38:13:
+the product constructor failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+J3 static: log=["begin hall/bomb", "end hall/bomb"] hall=0 den=0
+ok
+test j5_self_join ... J5 static self-join pairs: ["pair x+x", "pair y+x", "pair x+y", "pair y+y"]
+ok
+test j7_types_outside_the_join ... J7 static: scope of a type outside the join = 1 byte(s); scope of a joined Room = 24 bytes (Room alone 16)
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

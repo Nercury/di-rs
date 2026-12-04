@@ -1,0 +1,18 @@
+INFO method runs=7 max_spread=10% attempts<=12; ns = fastest run, per create+drop
+RESULT m0 allocs=0 bytes=0 ns=3.96
+INFO m0 iterations=20000000 spread=5.8% attempt=1 | by hand: allocs=0 bytes=0 ns=3.68 spread=9.8%
+RESULT m1 allocs=0 bytes=0 ns=5.98
+INFO m1 iterations=20000000 spread=6.2% attempt=1 | by hand: allocs=0 bytes=0 ns=5.99 spread=3.3%
+RESULT m2 allocs=0 bytes=0 ns=10.75
+INFO m2 iterations=20000000 spread=3.7% attempt=5 | by hand: allocs=0 bytes=0 ns=10.77 spread=3.4%
+RESULT m3 allocs=2 bytes=101 ns=110.42
+INFO m3 iterations=2000000 spread=7.0% attempt=6 | by hand: allocs=2 bytes=101 ns=114.24 spread=7.8%
+RESULT m4 allocs=2 bytes=101 ns=112.08
+INFO m4 iterations=2000000 spread=5.6% attempt=7 | by hand: allocs=2 bytes=101 ns=115.72 spread=8.6%
+RESULT plain allocs=2 bytes=101 ns=115.72
+RESULT size handle_bytes=112 window_bytes=48
+INFO size registry_bytes=24 plain_bytes=112 children_bytes=64
+RESULT registration allocs=0 bytes=0
+RESULT use plain_ns=257.23 di_ns=261.79
+INFO use iterations=2000000 spread: plain 6.4% di 6.3% attempt=1; one render allocates its String
+INFO title m4 with title "main" ns=156.19 (spread 4.1%); Window::new("main") + drop alone ns=49.63 (spread 8.0%); attempt=4

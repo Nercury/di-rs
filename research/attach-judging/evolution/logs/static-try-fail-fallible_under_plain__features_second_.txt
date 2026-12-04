@@ -1,0 +1,25 @@
+    Checking evo-fail v0.1.0 (research/attach-judging/evolution\static-try\evo-fail)
+error[E0277]: the trait bound `(Try<FallibleClock>, ()): Mods<StatusBar, Registry<(_, _)>, _>` is not satisfied
+   --> evo-fail\src\bin\fallible_under_plain.rs:25:22
+    |
+ 25 |     let _ = registry.try_create(Window::new("main"));
+    |                      ^^^^^^^^^^ unsatisfied trait bound
+    |
+    = help: the trait `Mods<StatusBar, Registry<(Slot<StatusBar, (di::Try<FallibleClock>, ())>, (Slot<Window, (Plain<AttachStatusBar>, ())>, ()))>, _>` is not implemented for `(di::Try<FallibleClock>, ())`
+help: the following other types implement trait `Mods<P, C, I>`
+   --> di\src\list.rs:108:1
+    |
+108 |   impl<P, C> Mods<P, C, ()> for () {
+    |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `()` implements `Mods<P, C, ()>`
+...
+121 | / impl<P, C, M, Earlier, IM, IE> Mods<P, C, (IM, IE)> for (Plain<M>, Earlier)
+122 | | where
+123 | |     Earlier: Mods<P, C, IE>,
+124 | |     M: Mod<P, C, IM>,
+    | |_____________________^ `(Plain<M>, Earlier)` implements `Mods<P, C, (IM, IE)>`
+    = note: required for `Registry<(Slot<StatusBar, (Try<FallibleClock>, ())>, (_, ()))>` to implement `Create<StatusBar, (Here, _)>`
+    = note: the full name for the type has been written to 'research/attach-judging/evolution\static-try\target\debug\build\evo-fail/b22f44d8838780ef\out\fallible_under_plain-b22f44d8838780ef.long-type-10865314556581208246.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `evo-fail` (bin "fallible_under_plain") due to 1 previous error

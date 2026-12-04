@@ -1,0 +1,15 @@
+# The UNCHANGED mod-statusbar of research/attach, compiled against `di-fallible`: the source file is the one in
+# the build under test, only this manifest is here.
+[package]
+name = "fallible-mod-statusbar"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "mod_statusbar"
+path = "../../../../../attach/mod-statusbar/src/lib.rs"
+
+[dependencies]
+di = { package = "di-fallible", path = "../../di" }
+editor-core = { package = "fallible-core", path = "../core" }

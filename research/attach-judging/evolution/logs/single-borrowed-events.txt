@@ -1,0 +1,1 @@
+borrowed event ok: main resizes=2 (main)

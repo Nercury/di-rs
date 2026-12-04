@@ -1,0 +1,11 @@
+# What a newcomer writes when leaving the path the docs show. Every example is one wrong turn
+# (or one question); `wrong_turns.sh` checks each on its own and keeps what the compiler said
+# in target/logs/wrong_turns. The examples named ok_* have to compile and run.
+[package]
+name = "wrong_turns"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di.workspace = true

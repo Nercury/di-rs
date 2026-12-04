@@ -1,0 +1,33 @@
+# Final audit (cost and soundness) of the consolidated step-1 build in research/attach.
+#
+# This workspace depends on the build under test by relative path and never changes it.
+#
+# - harness:  the adapter of research/attach for the uniform timing harness of the earlier audit
+#             (../audit/common/common.rs). `campaign.ps1` runs it next to the earlier adapters of
+#             the four candidates, which it builds into this directory's target/; `layouts.ps1`
+#             repeats selected rows for the same sources linked at other addresses; `tabulate.py`
+#             turns the logs of both into tables.
+# - probes:   the attack probes (`probe`, `many`, `stack`). `run-probes.sh` runs them all, checks
+#             the fixtures, prints the dependency trees and the static counts.
+# - fixtures: uses that must not compile, one cargo feature each; `run-probes.sh` checks them.
+# - islands:  not a member (it has its own [workspace]): a scratch check of the thread hunch,
+#             run by `islands.sh` against a patched copy of di that lives under target/.
+#
+# How the timings were taken: `pwsh -File campaign.ps1 -Build` on a quiet machine (the log says
+# how busy the machine was before every run), and once more as the earlier audit did it,
+# `pwsh -File campaign.ps1 -Tag s1 -Affinity C0 -Extra --spin`; then
+# `python tabulate.py target/logs/campaign-*.txt --max-load 30`.
+#
+# The [workspace] table keeps cargo from walking up to the repository root. Everything that is
+# written while running (build output, logs) goes below target/, which the repository ignores.
+[workspace]
+members = ["harness", "probes", "fixtures"]
+resolver = "3"
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[profile.release]
+# The same as the default release profile of the build under test: nothing is tuned here.

@@ -1,0 +1,15 @@
+# Scratch check for the owner's hunch about threads: single-threaded scope "islands" that share
+# one locked registry. `../islands.sh` copies the di crate of the build under test into
+# ../target/islands/lib.rs, adds `Send + Sync` to what the registry stores (ten places, nothing
+# else), and runs the test of this package against the copy. The build under test is not changed.
+[package]
+name = "islands"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lib]
+name = "di"
+path = "../target/islands/lib.rs"

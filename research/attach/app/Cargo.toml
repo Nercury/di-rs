@@ -1,0 +1,27 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+default-run = "app"
+
+[features]
+# The scale probe of check r2 has 10,000 child types: its release build takes minutes. The check
+# builds it with this feature; building the workspace does not.
+scale = []
+
+[[bin]]
+name = "scale"
+path = "src/bin/scale.rs"
+required-features = ["scale"]
+
+[dependencies]
+di = { path = "../di" }
+editor-core = { path = "../core" }
+mod-theme = { path = "../mod-theme" }
+mod-logger = { path = "../mod-logger" }
+mod-statusbar = { path = "../mod-statusbar" }
+mod-clock = { path = "../mod-clock" }
+# Only its library: the counting allocator, which lets the checks count allocations.
+measure = { path = "../measure", default-features = false }

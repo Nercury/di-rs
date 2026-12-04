@@ -1,0 +1,16 @@
+# The UNCHANGED mod-clock of research/attach, compiled against `di-fallible`: the source file is the one in
+# the build under test, only this manifest is here.
+[package]
+name = "fallible-mod-clock"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "mod_clock"
+path = "../../../../../attach/mod-clock/src/lib.rs"
+
+[dependencies]
+di = { package = "di-fallible", path = "../../di" }
+editor-core = { package = "fallible-core", path = "../core" }
+mod-statusbar = { package = "fallible-mod-statusbar", path = "../mod-statusbar" }

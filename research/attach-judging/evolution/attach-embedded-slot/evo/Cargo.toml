@@ -1,0 +1,18 @@
+[package]
+name = "evo"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di.workspace = true
+core.workspace = true
+mod-theme.workspace = true
+mod-logger.workspace = true
+mod-statusbar.workspace = true
+mod-clock.workspace = true
+sketches = { path = "../sketches" }
+di-rider = { path = "../di-rider" }
+di-mode = { path = "../di-mode" }
+space = { path = "../../space" }

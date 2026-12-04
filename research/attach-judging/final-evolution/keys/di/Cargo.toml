@@ -1,0 +1,17 @@
+# A copy of research/attach/di in which the app can disable or replace one mod: `Attached::key`,
+# `Builder::disable`, `Builder::disable_child` and `Builder::replace`. `run-all.sh` prints the diff
+# against the build under test. The behaviour tests of the build under test run against this copy
+# unchanged.
+[package]
+name = "di-keys"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "di"
+
+[[test]]
+name = "behaviour"
+path = "../../../../attach/di/tests/behaviour.rs"

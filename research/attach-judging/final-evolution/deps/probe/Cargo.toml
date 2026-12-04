@@ -1,0 +1,10 @@
+# Dependencies other than the parent, on the new di.
+[package]
+name = "deps-probe"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+di = { package = "di-deps", path = "../di" }

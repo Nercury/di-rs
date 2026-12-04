@@ -1,0 +1,3 @@
+# Formatting for every crate in this build dir, fixtures included.
+max_width = 120
+use_small_heuristics = "Max"

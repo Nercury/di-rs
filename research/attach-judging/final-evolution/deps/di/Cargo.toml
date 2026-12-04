@@ -1,0 +1,18 @@
+# A copy of research/attach/di with two kinds of dependency other than the parent: values the
+# registry owns, lent through `Cx` (`Builder::provide`, `Cx::get`), and the children attached
+# earlier, lent to a constructor (`Builder::attach_with`). `run-all.sh` prints the diff against
+# the build under test. The behaviour tests of the build under test run against this copy
+# unchanged.
+[package]
+name = "di-deps"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "di"
+
+[[test]]
+name = "behaviour"
+path = "../../../../attach/di/tests/behaviour.rs"

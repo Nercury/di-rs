@@ -1,0 +1,18 @@
+# Keys and override on the new di: the app disables or replaces one mod.
+[package]
+name = "keys-probe"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+di = { package = "di-keys", path = "../di" }
+# The scenario's crates, unchanged ...
+editor-core = { package = "keys-core", path = "../scenario/core" }
+mod-theme = { package = "keys-mod-theme", path = "../scenario/mod-theme" }
+mod-logger = { package = "keys-mod-logger", path = "../scenario/mod-logger" }
+mod-statusbar = { package = "keys-mod-statusbar", path = "../scenario/mod-statusbar" }
+mod-clock = { package = "keys-mod-clock", path = "../scenario/mod-clock" }
+# ... and the theme mod with a published key.
+keyed-mod-theme = { path = "../keyed-mod-theme" }

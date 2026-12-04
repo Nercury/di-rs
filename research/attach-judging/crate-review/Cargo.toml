@@ -1,0 +1,36 @@
+# Probes of the crate review. A workspace of its own: it depends on the crate under test by
+# relative path and builds into ./target.
+[workspace]
+resolver = "3"
+# Packages that probes unpack or generate below ./target are workspaces of their own.
+exclude = ["target"]
+members = [
+    "newcomer/notes_core",
+    "newcomer/mod_history",
+    "newcomer/mod_outline",
+    "newcomer/mod_outline_count",
+    "newcomer/app",
+    "wrong_turns",
+    "claims",
+]
+# Most examples of wrong_turns are there to be rejected by the compiler, one at a time, by
+# wrong_turns.sh. A plain `cargo build` or `cargo test` in this directory leaves them alone.
+default-members = [
+    "newcomer/notes_core",
+    "newcomer/mod_history",
+    "newcomer/mod_outline",
+    "newcomer/mod_outline_count",
+    "newcomer/app",
+    "claims",
+]
+
+[workspace.package]
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+di = { path = "../../.." }
+notes_core = { path = "newcomer/notes_core" }
+mod_history = { path = "newcomer/mod_history" }
+mod_outline = { path = "newcomer/mod_outline" }
+mod_outline_count = { path = "newcomer/mod_outline_count" }

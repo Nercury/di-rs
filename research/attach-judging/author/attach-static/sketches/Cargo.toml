@@ -1,0 +1,13 @@
+[package]
+name = "sketches"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+di = { path = "../di" }
+core = { path = "../core" }
+mod-logger = { path = "../mod-logger" }
+mod-statusbar = { path = "../mod-statusbar" }
+mod-clock = { path = "../mod-clock" }

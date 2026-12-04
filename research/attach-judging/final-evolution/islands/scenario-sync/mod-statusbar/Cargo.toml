@@ -1,0 +1,15 @@
+# The UNCHANGED mod-statusbar of research/attach, compiled against `di-islands` and the base crate
+# whose sink is `Send + Sync`: the source file is the one in the build under test.
+[package]
+name = "islands-mod-statusbar"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "mod_statusbar"
+path = "../../../../../attach/mod-statusbar/src/lib.rs"
+
+[dependencies]
+di = { package = "di-islands", path = "../../di" }
+editor-core = { package = "islands-core", path = "../core" }

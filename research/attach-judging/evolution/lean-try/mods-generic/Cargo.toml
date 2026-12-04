@@ -1,0 +1,9 @@
+[package]
+name = "mods-generic"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../di" }
+core = { path = "../core" }

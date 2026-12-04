@@ -1,0 +1,15 @@
+[package]
+name = "judge-app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../di" }
+core = { path = "../core" }
+mod-theme = { path = "../mod-theme" }
+mod-logger = { path = "../mod-logger" }
+mod-statusbar = { path = "../mod-statusbar" }
+mod-clock = { path = "../mod-clock" }
+mod-autosave = { path = "../mod-autosave" }
+mod-backup = { path = "../mod-backup" }

@@ -1,0 +1,16 @@
+[package]
+name = "confirm-probes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../attach/di" }
+editor-core = { path = "../../../attach/core" }
+mod-logger = { path = "../../../attach/mod-logger" }
+mod-statusbar = { path = "../../../attach/mod-statusbar" }
+mod-clock = { path = "../../../attach/mod-clock" }
+# A second crate whose name is `di` and that has a `Scope<P>` of its own: the candidate design
+# next door (package version 0.0.0, so both link into one program, as in research/attach/versus).
+components-di = { package = "di", path = "../../../attach-components/di" }

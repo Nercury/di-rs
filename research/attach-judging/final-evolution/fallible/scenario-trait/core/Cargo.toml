@@ -1,0 +1,15 @@
+# A copy of research/attach/core written against the registration and context traits of
+# ../../registrar instead of `di::Builder` and `di::Cx<'_>`: what the crate would look like if
+# those traits were in step 1. `run-all.sh` prints the diff against the build under test.
+[package]
+name = "trait-core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "editor_core"
+
+[dependencies]
+di = { package = "di-fallible", path = "../../di" }
+registrar = { path = "../../registrar" }

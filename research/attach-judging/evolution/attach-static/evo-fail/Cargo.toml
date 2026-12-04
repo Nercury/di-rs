@@ -1,0 +1,18 @@
+[package]
+name = "evo-fail"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../di" }
+core = { path = "../core" }
+mod-theme = { path = "../mod-theme" }
+mod-logger = { path = "../mod-logger" }
+mod-statusbar = { path = "../mod-statusbar" }
+mod-clock = { path = "../mod-clock" }
+evo = { path = "../evo" }
+
+[features]
+control = ["evo/window-hook"]

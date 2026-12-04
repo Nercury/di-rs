@@ -1,0 +1,13 @@
+[package]
+name = "core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+# Not `core`: that name would shadow the standard `core` crate in every dependent.
+name = "editor_core"
+
+[dependencies]
+di.workspace = true

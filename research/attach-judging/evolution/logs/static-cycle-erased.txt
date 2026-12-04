@@ -1,0 +1,24 @@
+    Checking fixtures v0.1.0 (research/attach-judging/evolution\attach-static\fixtures)
+error[E0275]: overflow evaluating the requirement `_: Sized`
+  --> fixtures\src\bin\cycle_erased.rs:42:25
+   |
+42 |     let node = registry.create(Node(3));
+   |                         ^^^^^^
+   |
+   = help: consider increasing the recursion limit by adding a `#![recursion_limit = "256"]` attribute to your crate (`cycle_erased`)
+   = note: required for `Registry<(Slot<Leaf, ()>, (Slot<Node, (Nest, ())>, ()))>` to implement `Create<Node, (_, _)>`
+note: required for `Nest` to implement `Mod<Node, Registry<(Slot<Leaf, ()>, (Slot<Node, (Nest, ())>, ()))>, (_, _)>`
+  --> fixtures\src\bin\cycle_erased.rs:20:12
+   |
+20 | impl<C, I> Mod<Node, C, I> for Nest
+   |            ^^^^^^^^^^^^^^^     ^^^^
+...
+23 |     C::Children: 'static,
+   |                  ------- unsatisfied trait bound introduced here
+   = note: 31 redundant requirements hidden
+   = note: required for `Nest` to implement `Mod<Node, Registry<(Slot<Leaf, ()>, (Slot<Node, (Nest, ())>, ()))>, _>`
+   = note: the full name for the type has been written to 'research/attach-judging/evolution\attach-static\target\debug\build\fixtures/770d0c07acfe8b36\out\cycle_erased-770d0c07acfe8b36.long-type-3009869404763207446.txt'
+   = note: consider using `--verbose` to print the full type name to the console
+
+For more information about this error, try `rustc --explain E0275`.
+error: could not compile `fixtures` (bin "cycle_erased") due to 1 previous error

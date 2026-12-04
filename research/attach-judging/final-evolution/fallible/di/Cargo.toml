@@ -1,0 +1,18 @@
+# A copy of research/attach/di with fallible and async constructors: an error type parameter with
+# a default (`Builder<X = !>`, `Registry<X = !>`, `Cx<'r, X = !>`), `try_attach`, `Cx::try_create`,
+# `attach_async`, `try_attach_async` and `Cx::create_async`. `run-all.sh` prints the diff against
+# the build under test. The behaviour tests of the build under test run against this copy
+# unchanged.
+[package]
+name = "di-fallible"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "di"
+
+[[test]]
+name = "behaviour"
+path = "../../../../attach/di/tests/behaviour.rs"

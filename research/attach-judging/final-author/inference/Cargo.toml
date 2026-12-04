@@ -1,0 +1,21 @@
+[package]
+name = "inference"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../attach/di" }
+
+# Where a mod author has to write a type. Without features the crate holds the shapes that
+# compile, each written with as few annotations as the compiler accepts; `cargo test -p inference`
+# runs them. A feature switches one shape to a form the compiler rejects; `run.sh` keeps the
+# compiler output.
+[features]
+collect_borrow_of_parent = []
+hook_returns_value = []
+hook_borrows_config = []
+closure_in_variable = []
+closure_through_helper = []
+fn_item_wrong_mutability = []

@@ -1,0 +1,85 @@
+START t1 at 15:49:25
+RUN pass=0 candidate=lean mode=--sys priming=48 try=0 at 15:49:25
+AUDITHEAP lean-erased sys priming=48 pair_ns_by_size 8:31.4 16:32.0 24:31.6 32:31.3 64:34.9 96:35.0 128:36.9
+AUDIT lean-erased sys floor allocs=2 bytes=101 ns=64.22 median=68.01 worst=77.32 spread=20.4% attempts=2 discarded=3 SPREAD
+AUDIT lean-erased sys title-only allocs=- bytes=- ns=9.44 median=9.92 worst=10.57 spread=12.0% attempts=2 discarded=6 SPREAD
+AUDIT lean-erased sys floor-resize allocs=- bytes=- ns=0.62 median=0.62 worst=0.63 spread=1.6% attempts=1 discarded=2 ok
+AUDIT lean-erased sys floor-render allocs=- bytes=- ns=65.09 median=71.39 worst=90.07 spread=38.4% attempts=2 discarded=5 SPREAD
+AUDIT lean-erased sys floor-use allocs=- bytes=- ns=66.63 median=69.15 worst=75.45 spread=13.2% attempts=2 discarded=0 SPREAD
+AUDITREG lean-erased allocs=10 (alloc 10 realloc 0) bytes=776 frees=2
+AUDIT lean-erased sys m0 allocs=0 bytes=0 ns=22.50 median=23.24 worst=25.48 spread=13.3% attempts=2 discarded=3 SPREAD
+AUDIT lean-erased sys m1 allocs=0 bytes=0 ns=26.91 median=28.42 worst=31.17 spread=15.8% attempts=2 discarded=1 SPREAD
+AUDIT lean-erased sys m2 allocs=6 bytes=200 ns=181.56 median=203.45 worst=216.96 spread=19.5% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys m3 allocs=7 bytes=293 ns=197.02 median=214.46 worst=245.00 spread=24.4% attempts=2 discarded=5 SPREAD
+AUDIT lean-erased sys m4 allocs=12 bytes=429 ns=321.83 median=346.94 worst=460.20 spread=43.0% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys plain allocs=2 bytes=101 ns=68.62 median=70.77 worst=75.04 spread=9.4% attempts=2 discarded=2 ok
+AUDIT lean-erased sys bare-window allocs=0 bytes=0 ns=18.00 median=18.62 worst=19.27 spread=7.1% attempts=1 discarded=3 ok
+AUDIT lean-erased sys m0-empty-registry allocs=0 bytes=0 ns=22.57 median=23.05 worst=23.65 spread=4.8% attempts=1 discarded=0 ok
+AUDIT lean-erased sys unmodded-small allocs=- bytes=- ns=2.60 median=2.68 worst=3.19 spread=22.6% attempts=2 discarded=4 SPREAD
+AUDIT lean-erased sys unmodded-small-bare allocs=- bytes=- ns=0.34 median=0.35 worst=0.39 spread=13.0% attempts=2 discarded=2 SPREAD
+AUDITSIZE lean-erased handle_bytes=112 window_bytes=96 plain_bytes=152
+AUDIT lean-erased sys plain-resize allocs=- bytes=- ns=1.09 median=1.14 worst=1.43 spread=30.3% attempts=2 discarded=2 SPREAD
+AUDIT lean-erased sys di-resize allocs=- bytes=- ns=2.07 median=2.13 worst=2.15 spread=4.0% attempts=2 discarded=5 ok
+AUDIT lean-erased sys plain-render allocs=- bytes=- ns=171.89 median=174.31 worst=175.86 spread=2.3% attempts=1 discarded=5 ok
+AUDIT lean-erased sys di-render allocs=- bytes=- ns=189.12 median=193.30 worst=229.06 spread=21.1% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys plain-use allocs=- bytes=- ns=202.41 median=209.72 worst=238.90 spread=18.0% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys di-use allocs=- bytes=- ns=186.76 median=208.01 worst=223.38 spread=19.6% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys plain-usebuf allocs=- bytes=- ns=47.31 median=54.91 worst=59.49 spread=25.7% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys di-usebuf allocs=- bytes=- ns=54.64 median=63.77 worst=99.59 spread=82.3% attempts=2 discarded=7 DOUBTFUL
+AUDITABORT lean-erased sys the allocator went slow: pair 34.5 ns against 19.5 ns at best, after 62.8 s
+RUN pass=0 candidate=lean mode=--sys priming=56 try=1 at 15:50:28
+AUDITHEAP lean-erased sys priming=56 pair_ns_by_size 8:39.6 16:41.1 24:42.2 32:40.0 64:40.0 96:40.2 128:40.6
+AUDIT lean-erased sys floor allocs=2 bytes=101 ns=66.94 median=81.06 worst=95.65 spread=42.9% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys title-only allocs=- bytes=- ns=9.99 median=11.07 worst=12.97 spread=29.7% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys floor-resize allocs=- bytes=- ns=0.62 median=0.64 worst=0.83 spread=32.4% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys floor-render allocs=- bytes=- ns=72.92 median=93.25 worst=113.19 spread=55.2% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys floor-use allocs=- bytes=- ns=100.80 median=114.62 worst=119.53 spread=18.6% attempts=2 discarded=7 DOUBTFUL
+AUDITREG lean-erased allocs=10 (alloc 10 realloc 0) bytes=776 frees=2
+AUDITABORT lean-erased sys the allocator went slow: pair 34.4 ns against 19.9 ns at best, after 11.5 s
+RUN pass=0 candidate=lean mode=--sys priming=44 try=2 at 15:50:40
+AUDITHEAP lean-erased sys priming=44 pair_ns_by_size 8:37.8 16:37.3 24:37.7 32:38.7 64:38.8 96:38.9 128:38.8
+AUDIT lean-erased sys floor allocs=2 bytes=101 ns=102.17 median=104.39 worst=114.10 spread=11.7% attempts=2 discarded=2 SPREAD
+AUDIT lean-erased sys title-only allocs=- bytes=- ns=14.04 median=14.90 worst=16.17 spread=15.1% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys floor-resize allocs=- bytes=- ns=0.75 median=0.83 worst=0.84 spread=13.1% attempts=2 discarded=0 SPREAD
+AUDIT lean-erased sys floor-render allocs=- bytes=- ns=121.37 median=122.04 worst=123.33 spread=1.6% attempts=1 discarded=2 ok
+AUDIT lean-erased sys floor-use allocs=- bytes=- ns=121.09 median=123.18 worst=130.06 spread=7.4% attempts=2 discarded=7 DOUBTFUL
+AUDITREG lean-erased allocs=10 (alloc 10 realloc 0) bytes=776 frees=2
+AUDIT lean-erased sys m0 allocs=0 bytes=0 ns=26.37 median=27.80 worst=29.31 spread=11.2% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys m1 allocs=0 bytes=0 ns=29.52 median=30.34 worst=34.49 spread=16.8% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys m2 allocs=6 bytes=200 ns=261.11 median=278.46 worst=294.72 spread=12.9% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys m3 allocs=7 bytes=293 ns=277.67 median=292.51 worst=308.26 spread=11.0% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys m4 allocs=12 bytes=429 ns=441.78 median=447.93 worst=488.66 spread=10.6% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys plain allocs=2 bytes=101 ns=79.53 median=88.58 worst=96.01 spread=20.7% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys bare-window allocs=0 bytes=0 ns=17.90 median=20.75 worst=26.06 spread=45.6% attempts=2 discarded=7 DOUBTFUL
+AUDITABORT lean-erased sys the allocator went slow: pair 37.2 ns against 19.6 ns at best, after 51.4 s
+RUN pass=0 candidate=lean mode=--sys priming=40 try=3 at 15:51:31
+AUDITHEAP lean-erased sys priming=40 pair_ns_by_size 8:31.2 16:31.6 24:31.7 32:31.3 64:31.4 96:31.4 128:31.5
+AUDIT lean-erased sys floor allocs=2 bytes=101 ns=67.38 median=70.19 worst=82.29 spread=22.1% attempts=2 discarded=2 SPREAD
+AUDIT lean-erased sys title-only allocs=- bytes=- ns=9.68 median=9.97 worst=10.11 spread=4.4% attempts=1 discarded=2 ok
+AUDIT lean-erased sys floor-resize allocs=- bytes=- ns=0.61 median=0.61 worst=0.66 spread=8.1% attempts=1 discarded=4 ok
+AUDIT lean-erased sys floor-render allocs=- bytes=- ns=72.17 median=88.37 worst=102.35 spread=41.8% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys floor-use allocs=- bytes=- ns=70.59 median=93.43 worst=107.90 spread=52.8% attempts=2 discarded=7 DOUBTFUL
+AUDITREG lean-erased allocs=10 (alloc 10 realloc 0) bytes=776 frees=2
+AUDIT lean-erased sys m0 allocs=0 bytes=0 ns=22.42 median=22.89 worst=28.62 spread=27.7% attempts=2 discarded=3 SPREAD
+AUDIT lean-erased sys m1 allocs=0 bytes=0 ns=26.66 median=27.15 worst=32.18 spread=20.7% attempts=2 discarded=1 SPREAD
+AUDIT lean-erased sys m2 allocs=6 bytes=200 ns=174.74 median=186.07 worst=199.78 spread=14.3% attempts=2 discarded=7 SPREAD
+AUDIT lean-erased sys m3 allocs=7 bytes=293 ns=229.98 median=256.10 worst=287.77 spread=25.1% attempts=2 discarded=4 SPREAD
+AUDIT lean-erased sys m4 allocs=12 bytes=429 ns=336.70 median=355.19 worst=408.38 spread=21.3% attempts=2 discarded=6 SPREAD
+AUDIT lean-erased sys plain allocs=2 bytes=101 ns=72.74 median=75.65 worst=109.23 spread=50.2% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys bare-window allocs=0 bytes=0 ns=17.15 median=18.55 worst=19.72 spread=15.0% attempts=2 discarded=4 SPREAD
+AUDIT lean-erased sys m0-empty-registry allocs=0 bytes=0 ns=23.46 median=24.35 worst=26.42 spread=12.6% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys unmodded-small allocs=- bytes=- ns=2.58 median=2.62 worst=3.92 spread=51.7% attempts=2 discarded=5 SPREAD
+AUDIT lean-erased sys unmodded-small-bare allocs=- bytes=- ns=0.34 median=0.35 worst=0.37 spread=7.4% attempts=1 discarded=1 ok
+AUDITSIZE lean-erased handle_bytes=112 window_bytes=96 plain_bytes=152
+AUDIT lean-erased sys plain-resize allocs=- bytes=- ns=1.09 median=1.17 worst=2.12 spread=94.7% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys di-resize allocs=- bytes=- ns=2.10 median=2.11 worst=2.15 spread=2.6% attempts=1 discarded=5 ok
+AUDIT lean-erased sys plain-render allocs=- bytes=- ns=190.39 median=205.98 worst=218.97 spread=15.0% attempts=2 discarded=6 SPREAD
+AUDIT lean-erased sys di-render allocs=- bytes=- ns=227.18 median=245.83 worst=251.75 spread=10.8% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys plain-use allocs=- bytes=- ns=209.61 median=230.84 worst=242.73 spread=15.8% attempts=2 discarded=7 DOUBTFUL
+AUDIT lean-erased sys di-use allocs=- bytes=- ns=195.13 median=203.86 worst=231.08 spread=18.4% attempts=2 discarded=2 SPREAD
+AUDIT lean-erased sys plain-usebuf allocs=- bytes=- ns=47.63 median=47.88 worst=52.63 spread=10.5% attempts=2 discarded=0 SPREAD
+AUDIT lean-erased sys di-usebuf allocs=- bytes=- ns=50.15 median=51.99 worst=60.06 spread=19.8% attempts=2 discarded=3 SPREAD
+AUDIT lean-erased sys di-access allocs=- bytes=- ns=2.27 median=2.66 worst=2.67 spread=17.9% attempts=2 discarded=2 SPREAD
+AUDITRENDER lean-erased di=`main 641x480 dark resizes=62259200 status[clock]` plain=`main 641x480 dark resizes=74842112 status[clock]`
+AUDITCAL lean-erased sys fastest_mul_per_1000=100.5 fastest_pair_ns=19.12 process_age_s=67.4 pair_ns_by_size_at_end 8:31.4 16:31.4 24:38.5 32:38.4 64:31.2 96:31.3 128:38.4
+DONE at 15:52:39

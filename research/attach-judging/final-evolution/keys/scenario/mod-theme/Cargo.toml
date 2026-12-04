@@ -1,0 +1,15 @@
+# The UNCHANGED mod-theme of research/attach, compiled against `di-keys`: the source file is the one in
+# the build under test, only this manifest is here.
+[package]
+name = "keys-mod-theme"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "mod_theme"
+path = "../../../../../attach/mod-theme/src/lib.rs"
+
+[dependencies]
+di = { package = "di-keys", path = "../../di" }
+editor-core = { package = "keys-core", path = "../core" }

@@ -1,0 +1,67 @@
+TEST attach-lean-erased -p evo --test join: test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+J3 lean-erased guard first: log=["begin hall/bomb", "end hall/bomb"] hall=Some(0) den=Some(0)
+J3 lean-erased sketch order (guard last): log=["begin hall/bomb"] hall=Some(1) den=Some(0)
+J6 lean-erased guard_first=false: ["begin hall/ann"]
+TEST attach-components -p evo --test join: test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+J3 components: log=["begin hall/bomb", "end hall/bomb after 0 pings"] hall=Some(0) den=Some(0)
+J6 components: registering a join for Room while a Room scope is alive -> panic (rejected)
+TEST attach-embedded-slot -p evo --test join: test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+J3 embedded-slot (builder's sketch): log=["begin hall/bomb"] hall=Some(1) den=Some(0)
+TEST attach-static -p evo --test join: test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+J1 static registry size: 32 bytes
+J3 static: log=["begin hall/bomb", "end hall/bomb"] hall=0 den=0
+CHECK attach-embedded-slot -p evo-fail --bin typed_join : exit 101; first error: error[E0271]: type mismatch resolving `<Window as Host>::Mod == dyn Any`
+CHECK attach-static -p evo-fail --bin typed_join : exit 101; first error: error[E0277]: `Membership<String, String>` is attached to a `Window` but does not implement `WindowMod`
+CHECK attach-static -p evo-fail --bin typed_join --features control: exit 0; first error: 
+TEST attach-embedded-slot -p evo --test rider: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+TEST attach-lean-erased -p evo --test space_join: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+S1 lean-erased: removing the room: ["end hall/bob", "drop room-child", "room hall dropped"]
+TEST attach-components -p evo --test space_join: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+S1 components: removing the room: ["end hall/bob", "drop room-child", "room hall dropped"]
+TEST attach-embedded-slot -p evo --test space_join: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+S1 embedded-slot: removing the room: ["end hall/bob", "drop room-child", "room hall dropped"]
+TEST attach-static -p evo --test space_join: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+S1 static: removing the room: ["end hall/bob", "drop room-child", "room hall dropped"]
+TEST attach-lean-erased -p sketch-threads (builder's): test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+TEST attach-lean-erased -p evo-threads --test modes: test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+CHECK attach-lean-erased -p evo-fail --bin generic_attach : exit 101; first error: error[E0277]: the trait bound `Ctor<_, _>: CtorOf<M, _>` is not satisfied
+CHECK attach-lean-erased -p evo-fail --bin rc_logger_shared : exit 101; first error: error[E0277]: `Rc<Cell<u32>>` cannot be sent between threads safely
+TEST attach-components -p evo --test modes: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+TEST attach-embedded-slot -p evo --test modes: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+TEST attach-static -p evo --test threads: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+CHECK attach-static -p evo-fail --bin scenario_registry_sync : exit 101; first error: error[E0277]: `Rc<RefCell<Vec<String>>>` cannot be shared between threads safely
+CHECK attach-static -p evo-fail --bin scenario_registry_sync --features control: exit 0; first error: 
+TEST lean-try -p evo --test fallible_async: test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+F2 lean: sync create of a parent with an async mod -> panic
+F3 lean: Some("di: `mod_statusbar::StatusBar` has an async mod; create it with `create_async`")
+CHECK lean-try -p evo-fail --bin fallible_app_old_mods : exit 101; first error: error[E0308]: mismatched types
+TEST comp-try -p evo --test fallible: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+TEST slot-try -p evo --test fallible_async: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+F2 embedded-slot: sync open_window with an async mod registered -> panic
+TEST static-try -p evo --test fallible_async: test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+F1 static: error type = core::result::Result<(), di::list::Failed<di::list::Failed<fallible_async::NoTimeSource, di::list::Never>, di::list::Never>>
+CHECK static-try -p evo-fail --bin fallible_under_plain : exit 101; first error: error[E0277]: the trait bound `(Try<FallibleClock>, ()): Mods<StatusBar, Registry<(_, _)>, _>` is not satisfied
+CHECK static-try -p evo-fail --bin fallible_under_plain --features second: exit 101; first error: error[E0277]: the trait bound `(Try<FallibleClock>, ()): Mods<StatusBar, Registry<(_, _)>, _>` is not satisfied
+TEST lean-ovr -p evo --test override_mod: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+O3 lean: Some("di: disabled, but never registered: [\"override_mod::o3_what_di_cannot_see::Typo\"]")
+TEST comp-ovr -p evo --test override_mod: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+TEST slot-ovr -p evo --test override_mod: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+TEST static-ovr -p evo --test override_mod: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+CHECK static-ovr -p evo-fail --bin remove_twice_registered : exit 101; first error: error[E0283]: type annotations needed
+CHECK attach-embedded-slot -p evo-fail --bin parent_traits : exit 101; first error: error[E0277]: the trait bound `Slot<dyn Any>: Clone` is not satisfied
+CHECK attach-static fixtures cycle_erased (builder's fixture): first error: error[E0275]: overflow evaluating the requirement `_: Sized`
+RUSTC single/async_send.rs --cfg closure: exit 1; error: future cannot be sent between threads safely
+RUSTC single/async_send.rs --cfg boxed: exit 0; 
+RUSTC single/async_send.rs --cfg by_trait: exit 0; 
+RUSTC single/overlap.rs: exit 1; error[E0119]: conflicting implementations of trait `TryMods<_>` for type `(Try<_>, _)`
+RUSTC+RUN single/borrowed_events.rs: exit 0; borrowed event ok: main resizes=2 (main)
+RUSTC+RUN single/registrar.rs: exit 0; registrar ok: one set of mod functions served Builder<!> and Builder<AppError> (main)
+CONTEND (release, run directly, shared machine) first pass:
+CONTEND components Shared (Arc plan per scope) threads=1 ns_per_create_drop=52.1
+CONTEND components Shared (Arc plan per scope) threads=2 ns_per_create_drop=78.7
+CONTEND components Shared (Arc plan per scope) threads=4 ns_per_create_drop=115.2
+CONTEND components Shared (Arc plan per scope) threads=8 ns_per_create_drop=212.2
+CONTEND lean-erased Shared (no pointer in the scope) threads=1 ns_per_create_drop=37.4
+CONTEND lean-erased Shared (no pointer in the scope) threads=2 ns_per_create_drop=39.1
+CONTEND lean-erased Shared (no pointer in the scope) threads=4 ns_per_create_drop=58.5
+CONTEND lean-erased Shared (no pointer in the scope) threads=8 ns_per_create_drop=69.7

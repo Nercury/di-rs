@@ -1,0 +1,22 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests\fallible_async.rs (target\debug\build\evo/f4a8f0a19a1a3f7c\out\fallible_async-f4a8f0a19a1a3f7c.exe)
+
+running 4 tests
+test f0_infallible_users_are_untouched ... F0 lean: size_of Result<Scope<u64>, !> = 24 (Scope<u64> = 24), Result<Scope<u64>, AppError> = 32
+ok
+test f1_a_failed_create_rolls_back_in_reverse_order ... F1 lean: error = Err(Clock(NoTimeSource)); rollback log = ["statusbar dropped", "logger: closed after 0 resizes"]
+ok
+test f2_async_constructors ... 
+thread 'f2_async_constructors' (7892) panicked at di\src\lib.rs:304:5:
+di: `core::Window` has an async mod; create it with `create_async`
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+F2 lean: sync create of a parent with an async mod -> panic
+ok
+test f3_an_async_mod_two_levels_down_breaks_an_unchanged_sync_mod ... 
+thread 'f3_an_async_mod_two_levels_down_breaks_an_unchanged_sync_mod' (11852) panicked at di\src\lib.rs:304:5:
+di: `mod_statusbar::StatusBar` has an async mod; create it with `create_async`
+F3 lean: Some("di: `mod_statusbar::StatusBar` has an async mod; create it with `create_async`")
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

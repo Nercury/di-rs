@@ -1,0 +1,17 @@
+# Thread modes on the new di: the unchanged scenario in the default mode, islands, moving scopes.
+[package]
+name = "modes-probe"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { package = "di-modes", path = "../di" }
+
+[dev-dependencies]
+editor-core = { package = "modes-core", path = "../scenario/core" }
+mod-theme = { package = "modes-mod-theme", path = "../scenario/mod-theme" }
+mod-logger = { package = "modes-mod-logger", path = "../scenario/mod-logger" }
+mod-statusbar = { package = "modes-mod-statusbar", path = "../scenario/mod-statusbar" }
+mod-clock = { package = "modes-mod-clock", path = "../scenario/mod-clock" }

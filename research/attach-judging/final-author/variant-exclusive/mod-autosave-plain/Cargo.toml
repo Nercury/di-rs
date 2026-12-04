@@ -1,0 +1,11 @@
+[package]
+name = "mod-autosave-plain"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../../attach/di" }
+editor-core = { path = "../../../../attach/core" }
+ext-repaint = { path = "../ext-repaint" }

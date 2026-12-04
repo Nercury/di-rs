@@ -1,0 +1,15 @@
+[package]
+name = "audit-lean"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+di = { path = "../attach-lean-erased/di" }
+core = { path = "../attach-lean-erased/core" }
+mod-theme = { path = "../attach-lean-erased/mod-theme" }
+mod-logger = { path = "../attach-lean-erased/mod-logger" }
+mod-statusbar = { path = "../attach-lean-erased/mod-statusbar" }
+mod-clock = { path = "../attach-lean-erased/mod-clock" }

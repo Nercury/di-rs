@@ -1,0 +1,32 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running `target\release\measure.exe`
+INFO timing create+drop: worst spread 15.6% (ABOVE 10% in every set); 8 sets ran, 0 within 10%
+RESULT m0 allocs=0 bytes=0 ns=7.3
+INFO m0 components=0 drop_frees_all=true spread=2.0%
+RESULT m1 allocs=0 bytes=0 ns=13.5
+INFO m1 components=0 drop_frees_all=true spread=2.5%
+RESULT m2 allocs=1 bytes=16 ns=38.4
+INFO m2 components=1 drop_frees_all=true spread=5.7%
+RESULT m3 allocs=4 bytes=181 ns=113.1
+INFO m3 components=1 drop_frees_all=true spread=5.1%
+RESULT m4 allocs=6 bytes=229 ns=154.8
+INFO m4 components=2 drop_frees_all=true spread=6.7%
+INFO m0-empty allocs=0 bytes=0 ns=7.4
+INFO m0-empty components=0 drop_frees_all=true spread=4.1%
+RESULT plain allocs=2 bytes=101 ns=56.8
+INFO plain spread=15.6%
+INFO m0-small-parent ns=5.9 (an 8-byte parent without mods; spread 3.0%)
+RESULT size handle_bytes=80 window_bytes=48
+INFO size plain_bytes=112 registry_bytes=40 scope_of_unit_bytes=32 logger_bytes=16 statusbar_scope_bytes=64 clock_bytes=16
+RESULT registration allocs=18 bytes=1284
+INFO use render="main 1024x768 dark resizes=1 status[clock]"
+INFO timing use (resize + render): worst spread 23.6% (ABOVE 10% in every set); 8 sets ran, 0 within 10%
+RESULT use plain_ns=96.6 di_ns=123.6
+INFO use spread plain=12.9% di=12.5%
+INFO timing resize only: worst spread 3.5% (within 10%); 4 sets ran, 1 within 10%
+VARIANT component-by-type-in-hook resize_ns=17.08 (the logger's hook looks its component up on every call; spread 0.9%)
+INFO resize-only plain_ns=1.48 di_ns=16.29 (spread plain=1.9% di=0.8%)
+INFO resize-by-typed-access di_ns=5.47 (Scope::parts and Components::get_mut::<Logger>, no hook; spread 3.5%)
+INFO timing render only: worst spread 15.4% (ABOVE 10% in every set); 8 sets ran, 0 within 10%
+INFO render-only plain_ns=96.1 di_ns=113.9 (spread plain=3.2% di=3.6%)
+VARIANT resolved-in-advance use_ns=111.6 resize_ns=9.31 render_ns=107.0 (spread 23.6% 1.2% 15.4%)

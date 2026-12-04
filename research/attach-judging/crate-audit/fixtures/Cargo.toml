@@ -1,0 +1,33 @@
+# Uses of the `di` crate that must not compile, one module each, control-paired: without
+# features every module is in a form that compiles; the feature named after a module switches it
+# to the form the compiler must reject. `../fixtures.sh` checks the crate without features and
+# once per feature, and keeps what the compiler said in target/logs/fixtures/.
+[package]
+name = "fixtures"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../.." }
+
+[features]
+captures_cell = []
+captures_rc_attach = []
+captures_rc_attached_on = []
+captures_rc_attached_on_mut = []
+captures_rc_builder_on = []
+captures_rc_builder_on_mut = []
+captures_rc_sink = []
+children_sent_to_scoped_thread = []
+must_use_statement = []
+old_call_forms = []
+parent_method_by_value = []
+registry_registers = []
+scope_in_mutex_to_thread = []
+scope_in_static = []
+scope_moved_to_thread = []
+scope_sent_through_channel = []
+scope_shared_with_scoped_thread = []
+scope_trait_method_hides = []

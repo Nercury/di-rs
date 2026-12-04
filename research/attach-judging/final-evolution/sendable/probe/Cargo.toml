@@ -1,0 +1,10 @@
+# Moving a whole scope to another thread when all its values are `Send`.
+[package]
+name = "sendable-probe"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+di = { package = "di-sendable", path = "../di" }

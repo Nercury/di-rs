@@ -1,0 +1,16 @@
+# The UNCHANGED mod-clock of research/attach, compiled against `di-modes`: the source file is the one in
+# the build under test, only this manifest is here.
+[package]
+name = "modes-mod-clock"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "mod_clock"
+path = "../../../../../attach/mod-clock/src/lib.rs"
+
+[dependencies]
+di = { package = "di-modes", path = "../../di" }
+editor-core = { package = "modes-core", path = "../core" }
+mod-statusbar = { package = "modes-mod-statusbar", path = "../mod-statusbar" }

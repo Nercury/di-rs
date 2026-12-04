@@ -1,0 +1,10 @@
+[package]
+name = "mod-clock"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../di" }
+core = { path = "../core" }
+mod-statusbar = { path = "../mod-statusbar" }

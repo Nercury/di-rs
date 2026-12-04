@@ -1,0 +1,174 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running `target\release\measure.exe`
+measure: alloc-pair                   best=19.49    spread=  1.6% calibration=99/104 priming=32 busy_pauses=0
+measure: floor                        best=2.35     spread=  1.8% calibration=101/104 priming=32 busy_pauses=0
+measure: m0                           best=8.37     spread=  0.6% calibration=103/102 priming=32 busy_pauses=0
+measure: m1                           best=8.73     spread=  6.4% calibration=100/105 priming=32 busy_pauses=0
+measure: m2                           best=31.36    spread=  0.4% calibration=103/103 priming=32 busy_pauses=0
+measure: m3                           best=105.26   spread=  0.2% calibration=102/101 priming=32 busy_pauses=0
+measure: m4                           best=124.78   spread=  0.1% calibration=99/101 priming=32 busy_pauses=0
+measure: plain                        best=57.56    spread=  0.3% calibration=99/100 priming=32 busy_pauses=0
+measure: use plain                    best=65.53    spread=  0.8% calibration=99/102 priming=32 busy_pauses=0
+measure: use di                       best=70.06    spread=  0.5% calibration=99/102 priming=32 busy_pauses=0
+measure: resize plain                 best=0.60     spread=  0.5% calibration=100/100 priming=32 busy_pauses=0
+measure: resize di                    best=3.05     spread=  1.4% calibration=99/101 priming=32 busy_pauses=0
+measure: render plain                 best=63.82    spread=  0.2% calibration=99/102 priming=32 busy_pauses=0
+measure: render di                    best=66.33    spread=  0.4% calibration=99/102 priming=32 busy_pauses=0
+measure: alloc-pair                   best=19.28    spread=  0.5% calibration=99/101 priming=36 busy_pauses=0
+measure: floor                        best=2.29     spread=  1.2% calibration=99/101 priming=36 busy_pauses=0
+measure: m0                           best=8.17     spread=  0.1% calibration=99/100 priming=36 busy_pauses=0
+measure: m1                           best=8.62     spread=  1.1% calibration=98/101 priming=36 busy_pauses=0
+measure: m2                           best=30.41    spread=  0.2% calibration=99/101 priming=36 busy_pauses=0
+measure: m3                           best=102.24   spread=  0.2% calibration=98/101 priming=36 busy_pauses=0
+measure: m4                           best=124.56   spread=  0.3% calibration=99/101 priming=36 busy_pauses=0
+measure: plain                        best=57.82    spread=  0.2% calibration=99/100 priming=36 busy_pauses=0
+measure: use plain                    best=64.25    spread=  0.9% calibration=99/102 priming=36 busy_pauses=0
+measure: use di                       best=69.92    spread=  0.8% calibration=100/102 priming=36 busy_pauses=0
+measure: resize plain                 best=0.60     spread=  0.7% calibration=100/100 priming=36 busy_pauses=0
+measure: resize di                    best=3.04     spread=  1.5% calibration=99/101 priming=36 busy_pauses=0
+measure: render plain                 best=63.02    spread=  0.5% calibration=99/102 priming=36 busy_pauses=0
+measure: render di                    best=66.12    spread=  0.4% calibration=100/102 priming=36 busy_pauses=0
+measure: alloc-pair                   best=19.54    spread=  0.4% calibration=100/101 priming=40 busy_pauses=0
+measure: floor                        best=2.28     spread=  1.7% calibration=99/101 priming=40 busy_pauses=0
+measure: m0                           best=8.16     spread=  0.3% calibration=99/100 priming=40 busy_pauses=0
+measure: m1                           best=8.57     spread=  1.4% calibration=99/101 priming=40 busy_pauses=0
+measure: m2                           best=29.45    spread=  0.7% calibration=99/102 priming=40 busy_pauses=0
+measure: m3                           best=102.17   spread=  0.2% calibration=99/101 priming=40 busy_pauses=0
+measure: m4                           best=132.07   spread=119.9% calibration=100/101 priming=40 busy_pauses=0
+measure: plain                        best=57.27    spread=  0.1% calibration=98/100 priming=40 busy_pauses=0
+measure: use plain                    best=64.72    spread=  1.0% calibration=99/102 priming=40 busy_pauses=0
+measure: use di                       best=71.79    spread=  0.4% calibration=100/102 priming=40 busy_pauses=0
+measure: resize plain                 best=0.60     spread=  0.5% calibration=100/100 priming=40 busy_pauses=0
+measure: resize di                    best=3.04     spread=  3.8% calibration=99/103 priming=40 busy_pauses=0
+measure: render plain                 best=62.23    spread=  0.1% calibration=101/102 priming=40 busy_pauses=0
+measure: render di                    best=66.22    spread=  0.2% calibration=100/102 priming=40 busy_pauses=0
+measure: alloc-pair                   best=19.13    spread=  0.2% calibration=100/101 priming=48 busy_pauses=0
+measure: floor                        best=2.29     spread=  3.0% calibration=99/103 priming=48 busy_pauses=0
+measure: m0                           best=8.20     spread=  0.3% calibration=101/100 priming=48 busy_pauses=0
+measure: m1                           best=8.59     spread=  1.5% calibration=99/101 priming=48 busy_pauses=0
+measure: m2                           best=30.18    spread=  0.6% calibration=99/102 priming=48 busy_pauses=0
+measure: m3                           best=101.22   spread=  0.1% calibration=100/101 priming=48 busy_pauses=0
+measure: m4                           best=132.65   spread=  0.1% calibration=99/101 priming=48 busy_pauses=0
+measure: plain                        best=57.60    spread=  0.3% calibration=99/101 priming=48 busy_pauses=0
+measure: use plain                    best=66.02    spread=  0.8% calibration=99/102 priming=48 busy_pauses=0
+measure: use di                       best=72.93    spread=  0.5% calibration=100/102 priming=48 busy_pauses=0
+measure: resize plain                 best=0.60     spread=  0.3% calibration=100/99 priming=48 busy_pauses=0
+measure: resize di                    best=3.04     spread=  1.9% calibration=99/101 priming=48 busy_pauses=0
+measure: render plain                 best=62.11    spread=  0.4% calibration=99/102 priming=48 busy_pauses=0
+measure: render di                    best=66.37    spread=  0.3% calibration=100/102 priming=48 busy_pauses=0
+measure: alloc-pair                   best=19.00    spread=  0.4% calibration=100/101 priming=64 busy_pauses=0
+measure: floor                        best=2.29     spread=  1.4% calibration=99/101 priming=64 busy_pauses=0
+measure: m0                           best=8.18     spread=  0.3% calibration=99/100 priming=64 busy_pauses=0
+measure: m1                           best=8.73     spread=  2.6% calibration=99/103 priming=64 busy_pauses=0
+measure: m2                           best=29.56    spread=  0.1% calibration=102/102 priming=64 busy_pauses=0
+measure: m3                           best=101.66   spread=  0.3% calibration=100/101 priming=64 busy_pauses=0
+measure: m4                           best=126.07   spread=  0.1% calibration=99/101 priming=64 busy_pauses=0
+measure: plain                        best=57.88    spread=  0.2% calibration=99/101 priming=64 busy_pauses=0
+measure: use plain                    best=64.96    spread=  0.9% calibration=99/102 priming=64 busy_pauses=0
+measure: use di                       best=70.06    spread=  0.4% calibration=97/102 priming=64 busy_pauses=0
+measure: resize plain                 best=0.60     spread=  0.9% calibration=100/100 priming=64 busy_pauses=0
+measure: resize di                    best=3.06     spread=  2.6% calibration=99/101 priming=64 busy_pauses=0
+measure: render plain                 best=64.08    spread=  0.7% calibration=100/103 priming=64 busy_pauses=0
+measure: render di                    best=68.59    spread=  0.9% calibration=103/103 priming=64 busy_pauses=0
+measure: chain x1 create+drop         best=22.95    spread=  0.4% calibration=103/103 priming=32 busy_pauses=0
+measure: chain x1 dispatch            best=1.68     spread=  0.4% calibration=103/104 priming=32 busy_pauses=0
+measure: vec-of-box x1 create+drop    best=41.12    spread=  0.5% calibration=103/103 priming=32 busy_pauses=0
+measure: vec-of-box x1 dispatch       best=1.66     spread=  0.3% calibration=103/103 priming=32 busy_pauses=0
+measure: one-or-vec x1 create+drop    best=21.52    spread=  0.6% calibration=103/103 priming=32 busy_pauses=0
+measure: one-or-vec x1 dispatch       best=1.64     spread=  0.4% calibration=103/102 priming=32 busy_pauses=0
+measure: chain x2 create+drop         best=42.23    spread=  0.3% calibration=103/102 priming=32 busy_pauses=0
+measure: chain x2 dispatch            best=2.82     spread=  0.4% calibration=100/101 priming=32 busy_pauses=0
+measure: vec-of-box x2 create+drop    best=61.05    spread=  0.1% calibration=100/101 priming=32 busy_pauses=0
+measure: vec-of-box x2 dispatch       best=2.81     spread=  0.9% calibration=100/100 priming=32 busy_pauses=0
+measure: one-or-vec x2 create+drop    best=61.43    spread=  0.3% calibration=99/101 priming=32 busy_pauses=0
+measure: one-or-vec x2 dispatch       best=2.84     spread=  1.4% calibration=101/103 priming=32 busy_pauses=0
+measure: chain x4 create+drop         best=84.79    spread=  0.1% calibration=101/102 priming=32 busy_pauses=0
+measure: chain x4 dispatch            best=5.65     spread=  0.7% calibration=100/101 priming=32 busy_pauses=0
+measure: vec-of-box x4 create+drop    best=100.73   spread=  0.2% calibration=99/101 priming=32 busy_pauses=0
+measure: vec-of-box x4 dispatch       best=5.60     spread=  0.3% calibration=99/100 priming=32 busy_pauses=0
+measure: one-or-vec x4 create+drop    best=125.86   spread=  0.1% calibration=99/102 priming=32 busy_pauses=0
+measure: one-or-vec x4 dispatch       best=5.76     spread=  0.7% calibration=100/101 priming=32 busy_pauses=0
+measure: hashmap-siphash 2 hit        best=5.21     spread=  0.2% calibration=99/99 priming=32 busy_pauses=0
+measure: hashmap-siphash 2 miss       best=4.46     spread=  1.1% calibration=98/99 priming=32 busy_pauses=0
+measure: hashmap-identity 2 hit       best=1.34     spread=  1.8% calibration=98/101 priming=32 busy_pauses=0
+measure: hashmap-identity 2 miss      best=0.80     spread=  0.7% calibration=100/100 priming=32 busy_pauses=0
+measure: vec-linear 2 hit             best=0.80     spread=  1.3% calibration=99/101 priming=32 busy_pauses=0
+measure: vec-linear 2 miss            best=0.80     spread=  0.7% calibration=100/100 priming=32 busy_pauses=0
+measure: hashmap-siphash 32 hit       best=5.21     spread=  0.1% calibration=99/99 priming=32 busy_pauses=0
+measure: hashmap-siphash 32 miss      best=4.47     spread=  0.4% calibration=98/99 priming=32 busy_pauses=0
+measure: hashmap-identity 32 hit      best=1.38     spread=  1.5% calibration=98/101 priming=32 busy_pauses=0
+measure: hashmap-identity 32 miss     best=0.79     spread=  1.0% calibration=99/101 priming=32 busy_pauses=0
+measure: vec-linear 32 hit            best=7.36     spread=  0.5% calibration=99/100 priming=32 busy_pauses=0
+measure: vec-linear 32 miss           best=7.48     spread=  0.8% calibration=98/100 priming=32 busy_pauses=0
+measure: dispatch split-borrow        best=2.42     spread=  1.7% calibration=99/102 priming=32 busy_pauses=0
+measure: dispatch lend                best=5.42     spread=  0.4% calibration=100/101 priming=32 busy_pauses=0
+measure: chain x1 create+drop         best=21.99    spread=  0.6% calibration=99/102 priming=36 busy_pauses=0
+measure: chain x1 dispatch            best=1.61     spread=  1.2% calibration=98/100 priming=36 busy_pauses=0
+measure: vec-of-box x1 create+drop    best=41.01    spread=  0.4% calibration=99/102 priming=36 busy_pauses=0
+measure: vec-of-box x1 dispatch       best=1.61     spread=  0.4% calibration=100/100 priming=36 busy_pauses=0
+measure: one-or-vec x1 create+drop    best=21.18    spread=  1.0% calibration=98/102 priming=36 busy_pauses=0
+measure: one-or-vec x1 dispatch       best=1.61     spread=  0.1% calibration=101/101 priming=36 busy_pauses=0
+measure: chain x2 create+drop         best=42.65    spread=  0.5% calibration=100/102 priming=36 busy_pauses=0
+measure: chain x2 dispatch            best=2.78     spread=  1.4% calibration=99/101 priming=36 busy_pauses=0
+measure: vec-of-box x2 create+drop    best=63.38    spread=  0.1% calibration=99/104 priming=36 busy_pauses=0
+measure: vec-of-box x2 dispatch       best=2.86     spread=  0.3% calibration=102/101 priming=36 busy_pauses=0
+measure: one-or-vec x2 create+drop    best=59.65    spread=  0.5% calibration=98/102 priming=36 busy_pauses=0
+measure: one-or-vec x2 dispatch       best=2.81     spread=  0.8% calibration=100/101 priming=36 busy_pauses=0
+measure: chain x4 create+drop         best=85.01    spread=  0.3% calibration=98/102 priming=36 busy_pauses=0
+measure: chain x4 dispatch            best=5.72     spread=  0.2% calibration=102/101 priming=36 busy_pauses=0
+measure: vec-of-box x4 create+drop    best=100.61   spread=  1.2% calibration=100/103 priming=36 busy_pauses=0
+measure: vec-of-box x4 dispatch       best=5.71     spread=  0.3% calibration=102/103 priming=36 busy_pauses=0
+measure: one-or-vec x4 create+drop    best=128.83   spread=  0.2% calibration=103/102 priming=36 busy_pauses=0
+measure: one-or-vec x4 dispatch       best=5.79     spread=  3.2% calibration=101/104 priming=36 busy_pauses=0
+measure: hashmap-siphash 2 hit        best=5.24     spread=  1.0% calibration=102/101 priming=36 busy_pauses=0
+measure: hashmap-siphash 2 miss       best=4.56     spread=  1.0% calibration=101/101 priming=36 busy_pauses=0
+measure: hashmap-identity 2 hit       best=1.36     spread=  1.1% calibration=100/102 priming=36 busy_pauses=0
+measure: hashmap-identity 2 miss      best=0.81     spread=  0.2% calibration=101/101 priming=36 busy_pauses=0
+measure: vec-linear 2 hit             best=0.81     spread=  0.9% calibration=101/102 priming=36 busy_pauses=0
+measure: vec-linear 2 miss            best=0.80     spread=  1.2% calibration=100/100 priming=36 busy_pauses=0
+measure: hashmap-siphash 32 hit       best=5.28     spread=  1.0% calibration=101/102 priming=36 busy_pauses=0
+measure: hashmap-siphash 32 miss      best=5.34     spread=  0.1% calibration=101/101 priming=36 busy_pauses=0
+measure: hashmap-identity 32 hit      best=1.42     spread=  0.5% calibration=102/102 priming=36 busy_pauses=0
+measure: hashmap-identity 32 miss     best=0.80     spread=  0.3% calibration=100/101 priming=36 busy_pauses=0
+measure: vec-linear 32 hit            best=7.38     spread=  1.3% calibration=100/100 priming=36 busy_pauses=0
+measure: vec-linear 32 miss           best=7.54     spread=  0.2% calibration=99/100 priming=36 busy_pauses=0
+measure: dispatch split-borrow        best=2.42     spread=  2.9% calibration=99/102 priming=36 busy_pauses=0
+measure: dispatch lend                best=5.62     spread=  0.6% calibration=101/102 priming=36 busy_pauses=0
+measure: chain x1 create+drop         best=21.75    spread=  0.7% calibration=100/102 priming=40 busy_pauses=0
+measure: chain x1 dispatch            best=1.64     spread=  0.2% calibration=101/102 priming=40 busy_pauses=0
+measure: vec-of-box x1 create+drop    best=40.56    spread=  0.1% calibration=102/102 priming=40 busy_pauses=0
+measure: vec-of-box x1 dispatch       best=1.63     spread=  0.3% calibration=101/101 priming=40 busy_pauses=0
+measure: one-or-vec x1 create+drop    best=21.28    spread=  0.8% calibration=99/102 priming=40 busy_pauses=0
+measure: one-or-vec x1 dispatch       best=1.62     spread=  0.1% calibration=102/102 priming=40 busy_pauses=0
+measure: chain x2 create+drop         best=43.82    spread=  0.2% calibration=101/101 priming=40 busy_pauses=0
+measure: chain x2 dispatch            best=2.80     spread=  0.7% calibration=100/101 priming=40 busy_pauses=0
+measure: vec-of-box x2 create+drop    best=60.40    spread=  0.3% calibration=99/102 priming=40 busy_pauses=0
+measure: vec-of-box x2 dispatch       best=2.83     spread=  0.6% calibration=100/101 priming=40 busy_pauses=0
+measure: one-or-vec x2 create+drop    best=59.91    spread=  0.4% calibration=99/100 priming=40 busy_pauses=0
+measure: one-or-vec x2 dispatch       best=2.79     spread=  0.8% calibration=98/101 priming=40 busy_pauses=0
+measure: chain x4 create+drop         best=86.24    spread=  0.4% calibration=99/102 priming=40 busy_pauses=0
+measure: chain x4 dispatch            best=5.67     spread=  0.6% calibration=100/101 priming=40 busy_pauses=0
+measure: vec-of-box x4 create+drop    best=103.41   spread=  0.0% calibration=100/101 priming=40 busy_pauses=0
+measure: vec-of-box x4 dispatch       best=5.59     spread=  0.8% calibration=99/100 priming=40 busy_pauses=0
+measure: one-or-vec x4 create+drop    best=126.55   spread=  0.1% calibration=98/102 priming=40 busy_pauses=0
+measure: one-or-vec x4 dispatch       best=5.81     spread=  0.2% calibration=100/101 priming=40 busy_pauses=0
+measure: hashmap-siphash 2 hit        best=5.22     spread=  0.0% calibration=99/99 priming=40 busy_pauses=0
+measure: hashmap-siphash 2 miss       best=4.47     spread=  0.5% calibration=99/99 priming=40 busy_pauses=0
+measure: hashmap-identity 2 hit       best=1.34     spread=  2.6% calibration=98/103 priming=40 busy_pauses=0
+measure: hashmap-identity 2 miss      best=0.81     spread=  0.6% calibration=101/101 priming=40 busy_pauses=0
+measure: vec-linear 2 hit             best=0.80     spread=  0.5% calibration=100/102 priming=40 busy_pauses=0
+measure: vec-linear 2 miss            best=0.81     spread=  0.5% calibration=101/101 priming=40 busy_pauses=0
+measure: hashmap-siphash 32 hit       best=5.22     spread=  0.3% calibration=100/99 priming=40 busy_pauses=0
+measure: hashmap-siphash 32 miss      best=4.49     spread=  0.3% calibration=98/99 priming=40 busy_pauses=0
+measure: hashmap-identity 32 hit      best=1.34     spread=  1.1% calibration=98/101 priming=40 busy_pauses=0
+measure: hashmap-identity 32 miss     best=0.80     spread=  0.5% calibration=100/100 priming=40 busy_pauses=0
+measure: vec-linear 32 hit            best=7.36     spread=  0.3% calibration=99/100 priming=40 busy_pauses=0
+measure: vec-linear 32 miss           best=7.49     spread=  0.6% calibration=99/100 priming=40 busy_pauses=0
+measure: dispatch split-borrow        best=2.42     spread=  2.4% calibration=99/102 priming=40 busy_pauses=0
+measure: dispatch lend                best=5.60     spread=  0.3% calibration=100/101 priming=40 busy_pauses=0
+measure: floor                        best=3.68     spread=  4.6% calibration=160/160 priming=32 busy_pauses=0
+measure: m4                           best=190.06   spread=  2.2% calibration=223/151 priming=32 busy_pauses=0
+measure: plain                        best=88.17    spread=  1.8% calibration=258/152 priming=32 busy_pauses=0
+measure: floor                        best=3.71     spread=  1.8% calibration=160/161 priming=36 busy_pauses=0
+measure: m4                           best=195.01   spread=  2.5% calibration=160/152 priming=36 busy_pauses=0
+measure: plain                        best=89.33    spread=  3.4% calibration=162/152 priming=36 busy_pauses=0

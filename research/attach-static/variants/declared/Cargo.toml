@@ -1,0 +1,6 @@
+[package]
+name = "di-declared"
+version = "0.3.0-research"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true

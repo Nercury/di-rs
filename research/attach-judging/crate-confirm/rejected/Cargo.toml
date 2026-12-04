@@ -1,0 +1,18 @@
+# Uses that must not compile, for the sentences the fix round added to the docs. As in the
+# fixtures of the crate: without features this package holds the control forms and compiles, and
+# the feature named after a module switches that module to the form the compiler rejects.
+# `../confirm.sh` checks the control forms and each feature.
+[package]
+name = "confirm-rejected"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../.." }
+
+[features]
+clone_through_shared_ref = []
+clone_through_shared_ref_lint = []
+registry_under_catch_unwind = []

@@ -1,0 +1,3 @@
+# The same formatting as the build under test.
+max_width = 120
+use_small_heuristics = "Max"

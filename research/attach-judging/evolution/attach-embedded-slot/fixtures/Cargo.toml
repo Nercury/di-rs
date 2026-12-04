@@ -1,0 +1,19 @@
+[package]
+name = "fixtures"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# Each feature replaces one compiling control in src/lib.rs with the code that must not compile.
+[features]
+not_a_mod = []
+undeclared_contract = []
+whole_parent = []
+forged_slot = []
+slotless_parent = []
+not_send = []
+
+[dependencies]
+di.workspace = true
+core.workspace = true

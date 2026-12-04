@@ -1,0 +1,16 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running tests\fallible_async.rs (target\debug\build\evo/2b3ccac977774ad5\out\fallible_async-2b3ccac977774ad5.exe)
+
+running 3 tests
+test f0_infallible_users_are_untouched ... ok
+test f1_fallible_mod_two_levels_down ... F1 embedded-slot: error = Err(NoSensor); rollback = ["panel p dropped", "drop first"]
+ok
+test f2_async_mod_of_the_scenario_window ... 
+thread 'f2_async_mod_of_the_scenario_window' (11192) panicked at di\src\registry.rs:133:21:
+di: `editor_core::Window` has an async mod; build it with `build_async`
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+F2 embedded-slot: sync open_window with an async mod registered -> panic
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

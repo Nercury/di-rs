@@ -1,0 +1,20 @@
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running `target\release\measure.exe`
+INFO method runs=7 max_spread=10% attempts<=12; ns = fastest run, per create+drop
+RESULT m0 allocs=0 bytes=0 ns=5.87
+INFO m0 iterations=20000000 spread=14.0% attempt=11 | by hand: allocs=0 bytes=0 ns=5.52 spread=5.4%
+RESULT m1 allocs=0 bytes=0 ns=9.19
+INFO m1 iterations=20000000 spread=10.1% attempt=7 | by hand: allocs=0 bytes=0 ns=9.19 spread=7.3%
+RESULT m2 allocs=0 bytes=0 ns=10.82
+INFO m2 iterations=20000000 spread=4.2% attempt=3 | by hand: allocs=0 bytes=0 ns=10.75 spread=9.5%
+RESULT m3 allocs=2 bytes=101 ns=112.04
+INFO m3 iterations=2000000 spread=4.8% attempt=1 | by hand: allocs=2 bytes=101 ns=112.62 spread=5.8%
+RESULT m4 allocs=2 bytes=101 ns=113.37
+INFO m4 iterations=2000000 spread=3.0% attempt=10 | by hand: allocs=2 bytes=101 ns=116.36 spread=3.3%
+RESULT plain allocs=2 bytes=101 ns=116.36
+RESULT size handle_bytes=112 window_bytes=48
+INFO size registry_bytes=24 plain_bytes=112 children_bytes=64
+RESULT registration allocs=0 bytes=0
+RESULT use plain_ns=262.35 di_ns=272.31
+INFO use iterations=2000000 spread: plain 3.7% di 4.6% attempt=2; one render allocates its String
+INFO title m4 with title "main" ns=160.16 (spread 2.7%); Window::new("main") + drop alone ns=49.68 (spread 9.6%); attempt=1

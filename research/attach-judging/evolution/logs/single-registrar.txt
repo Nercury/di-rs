@@ -1,0 +1,1 @@
+registrar ok: one set of mod functions served Builder<!> and Builder<AppError> (main)

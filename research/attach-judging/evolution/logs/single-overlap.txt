@@ -1,0 +1,13 @@
+error[E0119]: conflicting implementations of trait `TryMods<_>` for type `(Try<_>, _)`
+ --> overlap.rs:8:1
+  |
+7 | impl<P, M: Mod<P>, E: TryMods<P>> TryMods<P> for (M, E) {}
+  | ------------------------------------------------------- first implementation here
+8 | impl<P, M: TryMod<P>, E: TryMods<P>> TryMods<P> for (Try<M>, E) {}
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ conflicting implementation for `(Try<_>, _)`
+  |
+  = note: downstream crates may implement trait `Mod<_>` for type `Try<_>`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0119`.

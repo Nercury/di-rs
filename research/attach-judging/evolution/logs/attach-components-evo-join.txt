@@ -1,0 +1,39 @@
+   Compiling evo v0.0.0 (research/attach-judging/evolution\attach-components\evo)
+warning: field `0` is never read
+  --> evo\tests\join.rs:34:14
+   |
+34 | struct Note2(Note);
+   |        ----- ^^^^
+   |        |
+   |        field in this struct
+   |
+   = help: consider removing this field
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `evo` (test "join") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.72s
+     Running tests\join.rs (target\debug\build\evo/6d17e949f4435df2\out\join-6d17e949f4435df2.exe)
+
+running 7 tests
+test j1_lifecycle_and_behaviour_through_both_parents ... ok
+test j2_drop_order_of_the_older_parent ... J2 components drop order of the older parent: ["drop r2 (registered after the join)", "end hall/ann after 0 pings", "drop r1 (registered before the join)"]
+ok
+test j3_panic_in_a_product_constructor ... 
+thread 'j3_panic_in_a_product_constructor' (15312) panicked at evo\tests\join.rs:51:17:
+the product constructor failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+J3 components: log=["begin hall/bomb", "end hall/bomb after 0 pings"] hall=Some(0) den=Some(0)
+ok
+test j4_garbage_in_a_long_lived_parent ... J4 components: live products=0 cells held=10000
+ok
+test j5_self_join ... J5 components self-join pairs: ["pair x+x", "pair y+x", "pair x+y", "pair y+y"]
+ok
+test j6_registering_a_second_join_while_instances_live ... 
+thread 'j6_registering_a_second_join_while_instances_live' (33120) panicked at evo\src\join.rs:83:29:
+di: cannot register a mod of `join::Room` while one of its scopes is alive
+J6 components: registering a join for Room while a Room scope is alive -> panic (rejected)
+ok
+test j7_types_outside_the_join ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

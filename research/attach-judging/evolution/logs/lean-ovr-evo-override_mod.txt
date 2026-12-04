@@ -1,0 +1,15 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests\override_mod.rs (target\debug\build\evo/59343fd4162bbf64\out\override_mod-59343fd4162bbf64.exe)
+
+running 3 tests
+test o1_disable_one_mod_before_or_after_its_registration ... ok
+test o2_replace_keeps_the_position_in_the_order ... ok
+test o3_what_di_cannot_see ... 
+thread 'o3_what_di_cannot_see' (12932) panicked at di\src\lib.rs:289:9:
+di: disabled, but never registered: ["override_mod::o3_what_di_cannot_see::Typo"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+O3 lean: Some("di: disabled, but never registered: [\"override_mod::o3_what_di_cannot_see::Typo\"]")
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

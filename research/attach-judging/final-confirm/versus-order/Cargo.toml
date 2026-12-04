@@ -1,0 +1,26 @@
+[package]
+name = "versus-order"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+# The timing loop, the counting allocator and the pinned start of the build's own harness.
+measure = { path = "../../../attach/measure", default-features = false }
+
+# The build under test and its scenario crates (packages at version 0.1.0).
+di = { path = "../../../attach/di" }
+editor-core = { path = "../../../attach/core" }
+mod-theme = { path = "../../../attach/mod-theme" }
+mod-logger = { path = "../../../attach/mod-logger" }
+mod-statusbar = { path = "../../../attach/mod-statusbar" }
+mod-clock = { path = "../../../attach/mod-clock" }
+
+# The candidate and its scenario crates (the same names at version 0.0.0).
+components-di = { package = "di", path = "../../../attach-components/di" }
+components-core = { package = "editor-core", path = "../../../attach-components/core" }
+components-mod-theme = { package = "mod-theme", path = "../../../attach-components/mod-theme" }
+components-mod-logger = { package = "mod-logger", path = "../../../attach-components/mod-logger" }
+components-mod-statusbar = { package = "mod-statusbar", path = "../../../attach-components/mod-statusbar" }
+components-mod-clock = { package = "mod-clock", path = "../../../attach-components/mod-clock" }

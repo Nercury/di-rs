@@ -1,0 +1,56 @@
+# Uses that must not compile, one cargo feature each. Without features the crate holds the
+# control forms and compiles; the feature named after a fixture switches it to the form the
+# compiler must reject. `run-all.sh` checks the control and every feature and records the error.
+#
+# By hand: `cargo +stable check -p evo-fixtures` compiles;
+#          `cargo +stable check -p evo-fixtures --features islands_rc_capture_ctor` shows one rejection.
+[package]
+name = "evo-fixtures"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../attach/di" }
+di_islands = { package = "di-islands", path = "../islands/di" }
+di_sendable = { package = "di-sendable", path = "../sendable/di" }
+di_modes = { package = "di-modes", path = "../modes/di" }
+modes_core = { package = "modes-core", path = "../modes/scenario/core" }
+modes_mod_theme = { package = "modes-mod-theme", path = "../modes/scenario/mod-theme" }
+di_fallible = { package = "di-fallible", path = "../fallible/di" }
+fallible_core = { package = "fallible-core", path = "../fallible/scenario/core" }
+fallible_mod_theme = { package = "fallible-mod-theme", path = "../fallible/scenario/mod-theme" }
+registrar = { path = "../fallible/registrar" }
+trait_core = { package = "trait-core", path = "../fallible/scenario-trait/core" }
+
+[features]
+# the unchanged build under test
+step1_registry_shared = []
+step1_registry_static = []
+step1_borrowed_parent = []
+# di-islands
+islands_rc_capture_ctor = []
+islands_rc_capture_hook = []
+islands_scope_leaves = []
+islands_worker_from_cx = []
+# di-sendable
+sendable_rc_child = []
+sendable_scope_shared_without_lock = []
+# di-modes
+modes_generic_mod = []
+modes_unchanged_mod_in_islands = []
+modes_unchanged_core_in_islands = []
+modes_rc_capture_in_islands = []
+modes_rc_child_in_sendable = []
+modes_blanket_registrar = []
+# di-fallible
+fallible_app_old_mods = []
+fallible_app_old_core = []
+fallible_create_in_generic_mod = []
+fallible_emit_async_holds_scope = []
+fallible_async_hook_through_sync_event = []
+# the registration trait over di-fallible
+registrar_wrong_parent_hook = []
+registrar_handle_trait_not_imported = []
+registrar_create_in_portable_mod = []

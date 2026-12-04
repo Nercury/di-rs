@@ -1,0 +1,10 @@
+   Compiling evo v0.1.0 (research/attach-judging/evolution\attach-embedded-slot\evo)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.53s
+     Running tests\modes.rs (target\debug\build\evo/03d2a51070c0be61\out\modes-03d2a51070c0be61.exe)
+
+running 2 tests
+test t1_shared_registry_and_a_send_contract ... ok
+test t2_a_parent_generic_over_its_contract ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

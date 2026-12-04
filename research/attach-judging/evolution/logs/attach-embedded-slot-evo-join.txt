@@ -1,0 +1,23 @@
+   Compiling evo v0.1.0 (research/attach-judging/evolution\attach-embedded-slot\evo)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.52s
+     Running tests\join.rs (target\debug\build\evo/51d6f0f8691f8e23\out\join-51d6f0f8691f8e23.exe)
+
+running 6 tests
+test j2_drop_order_of_the_older_parent ... J2 embedded-slot drop order of the older parent: ["drop r2 (registered after the join)", "end hall/ann", "drop r1 (registered before the join)"]
+ok
+test j3_zombie_after_a_failed_create_in_the_builders_sketch ... 
+thread 'j3_zombie_after_a_failed_create_in_the_builders_sketch' (35700) panicked at evo\tests\join.rs:43:17:
+the product constructor failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+J3 embedded-slot (builder's sketch): log=["begin hall/bomb"] hall=Some(1) den=Some(0)
+ok
+test j4_garbage_in_a_long_lived_parent ... J4 embedded-slot (builder's sketch): live products=0 cells held=10000
+ok
+test j5_self_join ... J5 embedded-slot self-join pairs: ["pair x+x", "pair y+x", "pair x+y", "pair y+y"]
+ok
+test j6_join_registered_after_an_instance_exists ... J6 embedded-slot: join registered after the hall exists, then a guest arrives: [] hall membership=None
+ok
+test j7_types_outside_the_join ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

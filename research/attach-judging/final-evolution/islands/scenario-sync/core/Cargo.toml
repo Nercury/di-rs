@@ -1,0 +1,14 @@
+# The base crate of the scenario with ONE change against research/attach/core: its test sink `Log`
+# is `Arc<Mutex<..>>` instead of `Rc<RefCell<..>>` (4 lines; `run-all.sh` prints the diff). With
+# that, the four mod crates compile UNCHANGED against `di-islands`.
+[package]
+name = "islands-core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "editor_core"
+
+[dependencies]
+di = { package = "di-islands", path = "../../di" }

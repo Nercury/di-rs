@@ -1,0 +1,43 @@
+# Research build: the embedded-slot candidate of step 1 in plans/di-core.md. What it demonstrates
+# and its commands are in the crate docs of `di` (di/src/lib.rs) and `app` (app/src/main.rs).
+# The `[workspace]` table keeps cargo from walking up to the repository root.
+[workspace]
+resolver = "3"
+members = [
+    # the product
+    "di",
+    # the editor scenario: base crate, four mods, the app that collects them
+    "core",
+    "mod-theme",
+    "mod-logger",
+    "mod-statusbar",
+    "mod-clock",
+    "app",
+    # measurements: the m4 behaviour written by hand without di, and the harness
+    "plain",
+    "measure",
+    # what must not compile, with controls; compiled sketches of the axes this step leaves out
+    "fixtures",
+    "sketches",
+    "evo",
+    "evo-fail",
+    "di-rider",
+    "di-mode",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[workspace.dependencies]
+di = { path = "di" }
+# The package is called `core` as in the scenario; its library is `editor_core`, because a crate
+# named `core` would shadow the standard one in every crate that depends on it.
+core = { path = "core" }
+mod-theme = { path = "mod-theme" }
+mod-logger = { path = "mod-logger" }
+mod-statusbar = { path = "mod-statusbar" }
+mod-clock = { path = "mod-clock" }
+plain = { path = "plain" }

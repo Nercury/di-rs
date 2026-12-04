@@ -1,0 +1,30 @@
+INFO timing create+drop: worst spread 13.0% (ABOVE 10% in every set); 8 sets ran, 0 within 10%
+RESULT m0 allocs=0 bytes=0 ns=10.9
+INFO m0 components=0 drop_frees_all=true spread=5.0%
+RESULT m1 allocs=0 bytes=0 ns=20.2
+INFO m1 components=0 drop_frees_all=true spread=1.9%
+RESULT m2 allocs=1 bytes=16 ns=55.2
+INFO m2 components=1 drop_frees_all=true spread=13.0%
+RESULT m3 allocs=4 bytes=181 ns=690.7
+INFO m3 components=1 drop_frees_all=true spread=2.5%
+RESULT m4 allocs=6 bytes=229 ns=752.4
+INFO m4 components=2 drop_frees_all=true spread=2.0%
+INFO m0-empty allocs=0 bytes=0 ns=11.0
+INFO m0-empty components=0 drop_frees_all=true spread=0.7%
+RESULT plain allocs=2 bytes=101 ns=328.9
+INFO plain spread=3.7%
+INFO m0-small-parent ns=8.7 (an 8-byte parent without mods; spread 2.2%)
+RESULT size handle_bytes=80 window_bytes=48
+INFO size plain_bytes=112 registry_bytes=40 scope_of_unit_bytes=32 logger_bytes=16 statusbar_scope_bytes=64 clock_bytes=16
+RESULT registration allocs=18 bytes=1284
+INFO use render="main 1024x768 dark resizes=1 status[clock]"
+INFO timing use (resize + render): worst spread 5.8% (within 10%); 6 sets ran, 1 within 10%
+RESULT use plain_ns=95.8 di_ns=120.5
+INFO use spread plain=1.6% di=2.1%
+INFO timing resize only: worst spread 8.9% (within 10%); 3 sets ran, 1 within 10%
+VARIANT component-by-type-in-hook resize_ns=8.91 (the logger's hook looks its component up on every call; spread 8.0%)
+INFO resize-only plain_ns=0.91 di_ns=8.05 (spread plain=1.1% di=4.4%)
+INFO resize-by-typed-access di_ns=2.43 (Scope::parts and Components::get_mut::<Logger>, no hook; spread 4.5%)
+INFO timing render only: worst spread 3.5% (within 10%); 3 sets ran, 1 within 10%
+INFO render-only plain_ns=95.5 di_ns=112.4 (spread plain=1.8% di=3.5%)
+VARIANT resolved-in-advance use_ns=110.9 resize_ns=4.87 render_ns=106.9 (spread 5.8% 8.9% 2.7%)

@@ -1,0 +1,24 @@
+[package]
+name = "confirm-fixtures"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../attach/di" }
+
+# Each feature switches one function of the library from its control form, which compiles, to the
+# form under test. `probes.sh` checks the control once and every feature, and prints whether the
+# compiler rejected it and with what.
+[features]
+# The wrong kind of event on the emitting side and for a hook without a child: the fix worded
+# the error for `on` / `on_mut` on an attached mod; the crate docs promise it for `emit` too.
+emit_wrong_kind = []
+bare_hook_wrong_kind = []
+not_an_event = []
+# What `must_use` on `Scope` reaches when a constructor ends in a stray `;`.
+stray_semicolon_option = []
+stray_semicolon_box = []
+stray_semicolon_plain_child = []
+discarded_create = []

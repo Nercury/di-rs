@@ -1,0 +1,12 @@
+# A registration trait and a context trait over `di-fallible`, written outside di on its public
+# API: what mod crates and base crates would name instead of `di::Builder` and `di::Cx<'_>`, so
+# that a parameter the registry gains later (here the error type) does not reach their signatures.
+[package]
+name = "registrar"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { package = "di-fallible", path = "../di" }

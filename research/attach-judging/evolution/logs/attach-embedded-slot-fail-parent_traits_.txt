@@ -1,0 +1,33 @@
+    Checking evo-fail v0.1.0 (research/attach-judging/evolution\attach-embedded-slot\evo-fail)
+error[E0277]: the trait bound `Slot<dyn Any>: Clone` is not satisfied
+ --> evo-fail\src\bin\parent_traits.rs:7:5
+  |
+5 | #[derive(Clone, Default)]
+  |          ----- in this derive macro expansion
+6 | pub struct Panel {
+7 |     mods: Slot,
+  |     ^^^^^^^^^^ the trait `Clone` is not implemented for `Slot<dyn Any>`
+
+error[E0277]: the trait bound `Slot<dyn Any>: Default` is not satisfied
+ --> evo-fail\src\bin\parent_traits.rs:7:5
+  |
+5 | #[derive(Clone, Default)]
+  |                 ------- in this derive macro expansion
+6 | pub struct Panel {
+7 |     mods: Slot,
+  |     ^^^^^^^^^^ the trait `Default` is not implemented for `Slot<dyn Any>`
+
+error[E0624]: associated function `new` is private
+  --> evo-fail\src\bin\parent_traits.rs:12:33
+   |
+12 |     let _ = Panel { mods: Slot::new(), title: String::new() };
+   |                                 ^^^ private associated function
+   |
+  ::: di\src\slot.rs:51:5
+   |
+51 |     pub(crate) fn new() -> Self {
+   |     --------------------------- private associated function defined here
+
+Some errors have detailed explanations: E0277, E0624.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `evo-fail` (bin "parent_traits") due to 3 previous errors

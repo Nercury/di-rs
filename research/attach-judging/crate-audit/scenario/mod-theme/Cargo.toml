@@ -1,0 +1,10 @@
+[package]
+name = "mod-theme"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../../.." }
+editor-core = { path = "../core" }

@@ -1,0 +1,12 @@
+[package]
+name = "mod-statusbar"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+path = "../../../../../attach/mod-statusbar/src/lib.rs"
+
+[dependencies]
+di = { package = "di-islands", path = "../../di" }
+editor-core = { path = "../core" }

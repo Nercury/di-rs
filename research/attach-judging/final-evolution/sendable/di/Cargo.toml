@@ -1,0 +1,13 @@
+# A copy of research/attach/di in which a whole scope can move to another thread: the islands
+# change (the registry stores `Send + Sync` closures) plus children stored as `dyn Any + Send`.
+# Unconditional on purpose: this copy shows the least that moving a scope needs, and what that
+# takes away from a single-threaded user. `run-all.sh` prints the diff.
+[package]
+name = "di-sendable"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "di"

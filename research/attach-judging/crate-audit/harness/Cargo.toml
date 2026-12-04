@@ -1,0 +1,17 @@
+# The adapter of the `di` crate at the repository root for the uniform timing harness. The
+# adapter of research/attach is `audit-attach` of ../final-audit, which campaign.ps1 builds
+# unchanged into this directory's target/.
+[package]
+name = "audit-crate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+di = { path = "../../../.." }
+editor-core = { path = "../scenario/core" }
+mod-theme = { path = "../scenario/mod-theme" }
+mod-logger = { path = "../scenario/mod-logger" }
+mod-statusbar = { path = "../scenario/mod-statusbar" }
+mod-clock = { path = "../scenario/mod-clock" }

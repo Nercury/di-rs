@@ -1,0 +1,54 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.43s
+     Running `target\debug\app.exe`
+scenario: theme, logger, statusbar and clock registered, window "main"
+  first render : [main] 800x600 dark resizes=0 status[clock]
+  second render: [main] 640x480 dark resizes=2 status[clock]
+  after drop   : clock dropped | statusbar dropped | logger: closed after 2 resizes | window dropped
+cargo tree --package core --edges normal
+  core v0.1.0 (research/attach-judging/audit\attach-embedded-slot\core)
+  └── di v0.1.0 (research/attach-judging/audit\attach-embedded-slot\di)
+cargo tree --package mod-clock --edges normal
+  mod-clock v0.1.0 (research/attach-judging/audit\attach-embedded-slot\mod-clock)
+  ├── core v0.1.0 (research/attach-judging/audit\attach-embedded-slot\core)
+  │   └── di v0.1.0 (research/attach-judging/audit\attach-embedded-slot\di)
+  ├── di v0.1.0 (research/attach-judging/audit\attach-embedded-slot\di)
+  └── mod-statusbar v0.1.0 (research/attach-judging/audit\attach-embedded-slot\mod-statusbar)
+      ├── core v0.1.0 (research/attach-judging/audit\attach-embedded-slot\core) (*)
+      └── di v0.1.0 (research/attach-judging/audit\attach-embedded-slot\di)
+cargo tree --package app --edges normal
+  app v0.1.0 (research/attach-judging/audit\attach-embedded-slot\app)
+  ├── core v0.1.0 (research/attach-judging/audit\attach-embedded-slot\core)
+  │   └── di v0.1.0 (research/attach-judging/audit\attach-embedded-slot\di)
+  ├── di v0.1.0 (research/attach-judging/audit\attach-embedded-slot\di)
+  ├── mod-clock v0.1.0 (research/attach-judging/audit\attach-embedded-slot\mod-clock)
+  │   ├── core v0.1.0 (research/attach-judging/audit\attach-embedded-slot\core) (*)
+  │   ├── di v0.1.0 (research/attach-judging/audit\attach-embedded-slot\di)
+  │   └── mod-statusbar v0.1.0 (research/attach-judging/audit\attach-embedded-slot\mod-statusbar)
+  │       ├── core v0.1.0 (research/attach-judging/audit\attach-embedded-slot\core) (*)
+  │       └── di v0.1.0 (research/attach-judging/audit\attach-embedded-slot\di)
+  ├── mod-logger v0.1.0 (research/attach-judging/audit\attach-embedded-slot\mod-logger)
+  │   ├── core v0.1.0 (research/attach-judging/audit\attach-embedded-slot\core) (*)
+  │   └── di v0.1.0 (research/attach-judging/audit\attach-embedded-slot\di)
+  ├── mod-statusbar v0.1.0 (research/attach-judging/audit\attach-embedded-slot\mod-statusbar) (*)
+  └── mod-theme v0.1.0 (research/attach-judging/audit\attach-embedded-slot\mod-theme)
+      ├── core v0.1.0 (research/attach-judging/audit\attach-embedded-slot\core) (*)
+      └── di v0.1.0 (research/attach-judging/audit\attach-embedded-slot\di)
+PASS c1 decoupling
+  note c2: the slot stays empty; the allocation count (0) is `RESULT m1` of measure
+PASS c2 patch
+PASS c3 live state
+PASS c4 nested
+PASS c5 dying
+  note c6: the slot stays empty; the allocation count (0) and the time are `RESULT m0` of measure
+PASS c6 unused costs nothing
+PASS c7 panic safety
+  note c8: 128 nested builds used 752 bytes of stack each in this build profile
+PASS c8 re-entrancy
+PASS c9 access
+PASS c10 no unsafe
+PASS c11 order
+PASS x1 foreign parent
+PASS x2 parent with drop
+PASS x3 during build
+PASS x4 lend
+PASS x5 hooks without contract

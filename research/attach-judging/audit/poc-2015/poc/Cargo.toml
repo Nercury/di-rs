@@ -1,0 +1,12 @@
+[package]
+name = "poc2015"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+sync_wrapper = "1.0.2"
+
+# Every target of this package (library, check binaries) is compiled with unsafe code forbidden.
+[lints.rust]
+unsafe_code = "forbid"

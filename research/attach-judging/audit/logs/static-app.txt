@@ -1,0 +1,48 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.05s
+     Running `target\debug\app.exe`
+render 1: main 800x600 dark resizes=0 status[clock]
+render 2: main 640x480 dark resizes=2 status[clock]
+window:   di::Scope<core::Window, (mod_statusbar::Attached<(mod_clock::Clock, ())>, (mod_logger::ResizeLog, ((), ())))>
+registry: di::Registry<(di::list::Slot<mod_statusbar::StatusBar, (mod_clock::AttachClock, ())>, (di::list::Slot<core::Window, (mod_statusbar::AttachStatusBar, (mod_logger::Logger, (mod_theme::DarkTheme, ())))>, ()))>
+sink:     ["clock", "statusbar", "logger: closed after 2 resizes", "window"]
+PASS c1 decoupling
+     di -> []
+     core -> ["di"]
+     mod-theme -> ["di", "core"]
+     mod-logger -> ["di", "core"]
+     mod-statusbar -> ["di", "core"]
+     mod-clock -> ["di", "mod-statusbar"]
+     app -> ["di", "core", "mod-theme", "mod-logger", "mod-statusbar", "mod-clock", "measure"]
+     registration: main() folds core::register(), mod_theme::register(), mod_logger::register(..), mod_statusbar::register(..), mod_clock::register(..) into the registry, in this order
+PASS c2 patch
+     without the theme: "w 800x600 light"; with it: "w 800x600 dark"
+     create + drop with the theme: 0 allocations; its child is `()`: children take 0 bytes, the handle is 48 bytes like Window; the registry holding the theme is 0 bytes
+PASS c3 live state
+     render 1: "main 800x600 dark resizes=0 status[clock]"
+     render 2: "main 640x480 dark resizes=2 status[clock]"
+PASS c4 nested
+     the window's child `Attached<_>` holds a Scope<StatusBar, _> with segments ["clock"] and a `Clock` child; without mod_clock::register the render is "w 800x600 light status[]"
+PASS c5 dying
+     sink after the drop: ["clock", "statusbar", "logger: closed after 2 resizes", "window"]
+PASS c6 unused costs nothing
+     0 allocations; Scope<Tab, ()> is 8 bytes like Tab, Scope<Window, ()> is 48 bytes like Window
+     what it still costs: nothing at run time (the slot is found by the compiler, there is no lookup); the parent type has to be declared with di::parent(), else `create` does not compile (fixture missing_parent)
+PASS c7 panic safety
+     mods a, b built, mod c panicked: drops ["b", "a", "job"] (2 children + the parent built, 3 values dropped); of the 4 allocations of the failed create, the 3 that are still live are the lines in the sink
+     the same registry then created and dropped a job: ["c", "b", "a", "job"]
+PASS c8 re-entrancy
+     a mod of Session opened a window through the registry while the session was built: "inner 800x600 dark resizes=0 status[clock]"
+     a constructor cycle (a mod of X that creates an X) does not compile, even one that would end at run time: E0275 (fixtures cycle, cycle_erased)
+PASS c9 access
+     read and wrote Window fields through Deref/DerefMut; resized through `&mut dyn OpenWindow`; read and wrote the logger's ResizeLog with child::<ResizeLog, _>() / child_mut(): "w-renamed 10x20 light resizes=40 status[clock]"
+     into_parent() dropped the children first ["clock", "statusbar", "logger: closed after 40 resizes"] and returned the Window, which was dropped later
+PASS c10 no unsafe
+     #![forbid(unsafe_code)] is in the crate root of di, core, mod-theme, mod-logger, mod-statusbar, mod-clock and app
+PASS c11 order
+     dark then light -> Light; light then dark -> Dark: the later registration patches later
+     the same mod registered twice is attached twice, in order: "w 1x1 light resizes=1 resizes=1"
+PASS x1 conditional mod
+     a mod registered as Option<DarkTheme> is decided at run time: Some -> Dark, None -> Light; its child is Option<()>, 8 extra byte(s) in the handle
+PASS x2 generic spread
+     fn open_pair<C, I>(cx: &C) where C: Create<Window, I>, C::Children: WindowMod; struct Editor<W: OpenWindow>: "left 1920x1080 dark resizes=1"
+     without type parameters: &dyn OpenWindow by reference for free, Box<dyn OpenWindow> to store (1 allocation of 64 bytes)

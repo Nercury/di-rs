@@ -1,0 +1,51 @@
+    Checking space v0.1.0 (research/attach-judging/evolution\space)
+    Checking evo v0.1.0 (research/attach-judging/evolution\attach-static\evo)
+    Checking evo-fail v0.1.0 (research/attach-judging/evolution\attach-static\evo-fail)
+error[E0277]: `Membership<String, String>` is attached to a `Window` but does not implement `WindowMod`
+   --> evo-fail\src\bin\typed_join.rs:17:36
+    |
+ 17 |     let window = core::open_window(&registry, "main");
+    |                  ----------------- ^^^^^^^^^ a child of `Window` that is not a `WindowMod`
+    |                  |
+    |                  required by a bound introduced by this call
+    |
+    = help: the trait `WindowMod` is not implemented for `Membership<String, String>`
+    = note: every value a mod attaches to a `Window` implements `core::WindowMod`; `impl WindowMod for Membership<String, String> {}` hooks nothing
+help: the following other types implement trait `WindowMod`
+   --> core\src\lib.rs:91:1
+    |
+ 91 | impl WindowMod for () {}
+    | ^^^^^^^^^^^^^^^^^^^^^ `()`
+...
+ 94 | impl<Last: WindowMod, Earlier: WindowMod> WindowMod for (Last, Earlier) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `(Last, Earlier)`
+...
+107 | impl<T: WindowMod> WindowMod for Option<T> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Option<T>`
+    = note: required for `(Membership<String, String>, ((), ()))` to implement `WindowMod`
+note: required by a bound in `open_window`
+   --> core\src\lib.rs:164:18
+    |
+161 | pub fn open_window<C, I>(cx: &C, title: &str) -> Scope<Window, C::Children>
+...
+164 |     C::Children: WindowMod,
+    |                  ^^^^^^^^^ required by this bound in `open_window`
+
+error[E0599]: the method `render` exists for struct `di::Scope<Window, (Membership<String, String>, ((), ()))>`, but its trait bounds were not satisfied
+   --> evo-fail\src\bin\typed_join.rs:19:27
+    |
+ 19 |     println!("{}", window.render());
+    |                           ^^^^^^
+    |
+   ::: di\src\lib.rs:293:1
+    |
+293 | pub struct Scope<P, K> {
+    | ---------------------- doesn't satisfy `_: OpenWindow`
+    |
+    = note: the following trait bounds were not satisfied:
+            `(Membership<String, String>, ((), ())): WindowMod`
+            which is required by `di::Scope<Window, (Membership<String, String>, ((), ()))>: OpenWindow`
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `evo-fail` (bin "typed_join") due to 2 previous errors

@@ -1,0 +1,52 @@
+# Confirmation of the fixes made to the consolidated step-1 build in research/attach.
+#
+# This workspace depends on the build under test by relative path and never changes it. Most of
+# the confirmation is a re-run of what exists: the build's own checks and measurements, and the
+# probe suites of the three verifiers (../final-audit, ../final-author, ../final-evolution).
+# What is new here is only what those could not show after the fixes:
+#
+# - probes:       `confirm` attacks the fixed registration checks (a depth limit of zero, the two
+#                 forms of the duplicate message, the rejection of a mod of a scope).
+#                 `stack_limit` is the `limit` part of ../final-audit/probes/src/bin/stack.rs,
+#                 adapted: the original stops where `max_depth(0)` now panics, so its lines after
+#                 that never print. The second half of the author's `mod_of_nothing`, which now
+#                 stops at registration, is line k3e of `confirm`.
+# - fixtures:     uses the compiler must reject or accept, one cargo feature each: the wrong
+#                 kind of event on the emitting side, and what `must_use` on `Scope` reaches.
+# - versus-order: a second build of the comparison that research/attach/versus makes (a resize
+#                 plus a rendering here and in attach-components), written apart from it, with
+#                 the order of its measurements on the command line.
+# - suggestion:   the one change this confirmation suggests, as a patch for a scratch copy of di
+#                 (the duplicate report told apart by the constructor, not by the call site).
+#
+# How to run, from this directory:
+#
+#   bash build-checks.sh    the build's own tests, lints and app checks, from clean, into ./target
+#   bash probes.sh          the probes and fixtures of this directory
+#   bash suites.sh          the three verifiers' suites, in their own directories (their last
+#                           transcripts are copied to ./target/logs/suites before and after)
+#   bash suggestion.sh      the suggested change on a scratch copy below ./target/scratch
+#   bash relink.sh          what the build's `layouts` way of relinking does on this toolchain
+#                           (nothing: the code is the same), and builds of both comparison
+#                           programs with other type ids and with every function moved
+#   pwsh -File timings.ps1 -Passes 3    measure.exe and versus.exe of the build (see the header
+#                           of the script for the other programs); the load of the machine is
+#                           written before and during every run
+#   pwsh -File campaign.ps1 -Build      the audit's uniform harness on the build as it is, on the
+#                           harness binary the auditor built before the fixes, and on
+#                           attach-components
+#   python tools/summarize.py target/logs/timings/*.txt     ranges over the runs of timings.ps1
+#   python tools/sides.py c1 --max-load 30                   the campaign, side by side
+#
+# The [workspace] table keeps cargo from walking up to the repository root. Everything that is
+# written while running (build output, logs, the scratch copy) goes below target/, which the
+# repository ignores.
+[workspace]
+members = ["probes", "fixtures", "versus-order"]
+resolver = "3"
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false

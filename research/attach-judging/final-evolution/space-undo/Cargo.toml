@@ -1,0 +1,9 @@
+# A copy of ../../evolution/space (the design-independent arena with a pair table), patched with
+# what the arena route turned out to lack once products take part in the parents' behaviour: a
+# callback that runs when a product ends, with `&mut` to both parents, which are both still alive
+# at that point. `run-all.sh` prints the patch.
+[package]
+name = "space-undo"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true

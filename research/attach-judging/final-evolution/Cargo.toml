@@ -1,0 +1,97 @@
+# Final evolution probes for the consolidated step-1 build in research/attach.
+#
+# The question: does the design take on the next problems of plans/di-core.md without being
+# redesigned? Every answer here is a compiled probe. The build under test is used by relative
+# path and never changed. Where a probe needs a changed `di`, the crate was copied into this
+# directory and the copy patched; `run-all.sh` prints the size of every patch against the build
+# under test (`diff ../../attach/di/src/lib.rs <copy>/di/src/lib.rs` shows it).
+#
+# Each `<name>/di` is one patched copy (package `di-<name>`, library `di`). Each
+# `<name>/scenario/*` is a manifest only: its `[lib] path` is the UNCHANGED source file of the
+# scenario crate in research/attach, compiled against that copy.
+#
+# - base:      probes on the UNCHANGED di: a join as two ordinary mods with a weak index, the
+#              arena route (crate `space` of ../evolution), failing hooks, corners.
+# - space-undo: the arena of ../evolution with the one thing a clean join lacked.
+# - islands:   `Send + Sync` on what the registry stores (10 lines): one registry shared by
+#              threads, nested islands. `islands/scenario-sync` is the scenario with a
+#              `Send + Sync` test sink; `islands/scenario` (a workspace of its own, expected to
+#              fail in part) is the scenario and the build's tests exactly as they are.
+# - sendable:  the same plus `Send` children: a whole scope moves between threads.
+# - modes:     the same two as a mode parameter with a default, so that a single-threaded user
+#              keeps step 1.
+# - fallible:  fallible and async constructors (`Builder<X = !>`), async hooks; the scenario
+#              rewritten for an app with errors (`scenario-generic`), a registration trait and
+#              the scenario written against it (`registrar`, `scenario-trait`).
+# - keys:      the app disables or replaces one mod.
+# - deps:      dependencies other than the parent.
+# - fixtures:  uses that must not compile, one cargo feature each.
+# - bench:     timings (release): `threads` and `single`.
+#
+# Run everything: `bash run-all.sh` (logs under target/logs, summary on stdout).
+# Timings: `bash timings.sh 3`, then `python tools/tabulate.py target/logs/timings-*.txt
+# --max-load 30`; they need a machine that does nothing else. `tools/diffstat.py` counts the lines
+# of a patch.
+#
+# The [workspace] table keeps cargo from walking up to the repository root. Everything written
+# while running goes below target/, which the repository ignores.
+[workspace]
+members = [
+    "base",
+    "space-undo",
+    "islands/di",
+    "islands/probe",
+    "islands/scenario-sync/core",
+    "islands/scenario-sync/mod-theme",
+    "islands/scenario-sync/mod-logger",
+    "islands/scenario-sync/mod-statusbar",
+    "islands/scenario-sync/mod-clock",
+    "sendable/di",
+    "sendable/probe",
+    "modes/di",
+    "modes/scenario/core",
+    "modes/scenario/mod-theme",
+    "modes/scenario/mod-logger",
+    "modes/scenario/mod-statusbar",
+    "modes/scenario/mod-clock",
+    "modes/probe",
+    "fallible/di",
+    "fallible/scenario/core",
+    "fallible/scenario/mod-theme",
+    "fallible/scenario/mod-logger",
+    "fallible/scenario/mod-statusbar",
+    "fallible/scenario/mod-clock",
+    "fallible/scenario-generic/core",
+    "fallible/scenario-generic/mod-theme",
+    "fallible/scenario-generic/mod-logger",
+    "fallible/scenario-generic/mod-statusbar",
+    "fallible/scenario-generic/mod-clock",
+    "fallible/registrar",
+    "fallible/scenario-trait/core",
+    "fallible/scenario-trait/mod-theme",
+    "fallible/scenario-trait/mod-logger",
+    "fallible/scenario-trait/mod-statusbar",
+    "fallible/scenario-trait/mod-clock",
+    "fallible/probe",
+    "keys/di",
+    "keys/scenario/core",
+    "keys/scenario/mod-theme",
+    "keys/scenario/mod-logger",
+    "keys/scenario/mod-statusbar",
+    "keys/scenario/mod-clock",
+    "keys/keyed-mod-theme",
+    "keys/probe",
+    "deps/di",
+    "deps/probe",
+    "fixtures",
+    "bench",
+]
+# Its own workspace: the unchanged scenario against di-islands, which is expected not to compile.
+exclude = ["islands/scenario"]
+resolver = "3"
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
